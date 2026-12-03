@@ -1,0 +1,1 @@
+/root/autodl-tmp/piper-round01/envs/r1/bin/python scripts/r1/causal.py --src /root/autodl-tmp/piper-round01/upstream/neuralactuator/NeuralActuator --out /root/autodl-tmp/piper-round01/runs/r1/causal_02/result --manifest /root/autodl-tmp/piper-round01/runs/r1/causal_02/manifest --config configs/r1/causal.json 

@@ -1,0 +1,366 @@
+[
+  {
+    "model_id": "m300_fixed_ridge_h1",
+    "checkpoint": "m300_fixed_ridge_h1.npz",
+    "sha256": "70a9b5650a27e711aa8010940ef3ed7cc64eb7cdf8c9e025f05a3830694490bd",
+    "selected_lambda": 1e-05,
+    "train_windows": 6430,
+    "validation_windows": 829,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.2892569200061833
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.4536052651324547
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.5553157761532503
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.5390786698526385
+      }
+    ]
+  },
+  {
+    "model_id": "m300_fixed_ridge_h8",
+    "checkpoint": "m300_fixed_ridge_h8.npz",
+    "sha256": "857f7cb16ae422bf5512cfa221ecc977f0ba1e43e489e0ddd71b4ab1f93f9a0b",
+    "selected_lambda": 1e-05,
+    "train_windows": 6373,
+    "validation_windows": 822,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.13791890873827226
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.20405337273467625
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.49540331045532204
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.508624302216758
+      }
+    ]
+  },
+  {
+    "model_id": "m300_fixed_ridge_h32",
+    "checkpoint": "m300_fixed_ridge_h32.npz",
+    "sha256": "8f91f70baa8e70340de754089c5712711c08643580ec7f50dce174ab43686e91",
+    "selected_lambda": 1e-05,
+    "train_windows": 6181,
+    "validation_windows": 798,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.0835151699345636
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.09213329681740767
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.2647195485227055
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.43067356280844016
+      }
+    ]
+  },
+  {
+    "model_id": "m300_history_ridge_h1",
+    "checkpoint": "m300_history_ridge_h1.npz",
+    "sha256": "e32ddf96105d44583934cc323a12596fb7c648515c73916cf06c7a493f7b6d98",
+    "selected_lambda": 1e-05,
+    "train_windows": 6430,
+    "validation_windows": 829,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.2090236218067665
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.2701636612660654
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.5277976363428823
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.5480047188448924
+      }
+    ]
+  },
+  {
+    "model_id": "m300_history_ridge_h8",
+    "checkpoint": "m300_history_ridge_h8.npz",
+    "sha256": "aabca2d75bedf0176f3c23fb9590fbda1f09338d2cbb38e4a0594d556220919d",
+    "selected_lambda": 1e-05,
+    "train_windows": 6373,
+    "validation_windows": 822,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.11439468763402004
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.14463707425410782
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.4127644415122229
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.5002611435152244
+      }
+    ]
+  },
+  {
+    "model_id": "m300_history_ridge_h32",
+    "checkpoint": "m300_history_ridge_h32.npz",
+    "sha256": "aeba3f476afd38f8e7677804780f2fe875cea71d768e3a6dbb92eb023c51d09c",
+    "selected_lambda": 1e-05,
+    "train_windows": 6181,
+    "validation_windows": 798,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.07990845754620564
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.08341678782781992
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.20272243987981142
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.37881237379819827
+      }
+    ]
+  },
+  {
+    "model_id": "m300_current_Fz",
+    "checkpoint": "m300_current_Fz.npz",
+    "sha256": "65aece5809e47e95a0a7838a4b771ea5b2ed5fdaf7d6bc07a4bb324ac8855dd6",
+    "selected_lambda": 1e-05,
+    "train_windows": 2078,
+    "validation_windows": 264,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.25168315306987316
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.26282491935880775
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.34016022847171484
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.413879829484013
+      }
+    ]
+  },
+  {
+    "model_id": "m500_fixed_ridge_h1",
+    "checkpoint": "m500_fixed_ridge_h1.npz",
+    "sha256": "d36ccd8d8fa6beedd4381d64e0cbca9841869079f32a0f7659a472d5d3bdbaef",
+    "selected_lambda": 1e-05,
+    "train_windows": 6232,
+    "validation_windows": 805,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.276405796380406
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.4602883836585349
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.5845970522815933
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.5740417308643107
+      }
+    ]
+  },
+  {
+    "model_id": "m500_fixed_ridge_h8",
+    "checkpoint": "m500_fixed_ridge_h8.npz",
+    "sha256": "22297bd4f83e6741670ab594b2b0c063af5eaf75c56493bf7c8f5064257b86b4",
+    "selected_lambda": 1e-05,
+    "train_windows": 6173,
+    "validation_windows": 799,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.12270622984973958
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.20860329835504032
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.5190121970386075
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.547380218494432
+      }
+    ]
+  },
+  {
+    "model_id": "m500_fixed_ridge_h32",
+    "checkpoint": "m500_fixed_ridge_h32.npz",
+    "sha256": "cfb5480acdd56f5d358288d5c1ce65511ca36fe29636521b0b9c760326e81766",
+    "selected_lambda": 1e-05,
+    "train_windows": 5981,
+    "validation_windows": 775,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.06705791017662782
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.07915358018331306
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.28765868125192645
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.4588134388097715
+      }
+    ]
+  },
+  {
+    "model_id": "m500_history_ridge_h1",
+    "checkpoint": "m500_history_ridge_h1.npz",
+    "sha256": "4bb827cb8047a9a0dd72ce8db8edb76f62c32d0f56f7a786e11a42797932d4a8",
+    "selected_lambda": 1e-05,
+    "train_windows": 6232,
+    "validation_windows": 805,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.21087047274022908
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.2749322596682942
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.5408557223412408
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.5742389870531128
+      }
+    ]
+  },
+  {
+    "model_id": "m500_history_ridge_h8",
+    "checkpoint": "m500_history_ridge_h8.npz",
+    "sha256": "b1da4574e1b865afaf6e1783e573cfadd2a9518ca2a095d93b3c3431cd241128",
+    "selected_lambda": 1e-05,
+    "train_windows": 6173,
+    "validation_windows": 799,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.10767389475773657
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.13983123577019374
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.42714684784939383
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.5240386268904718
+      }
+    ]
+  },
+  {
+    "model_id": "m500_history_ridge_h32",
+    "checkpoint": "m500_history_ridge_h32.npz",
+    "sha256": "035ed4ca5bdff142c8adee126774128491b1b51ff300e936075c89e2a2a32672",
+    "selected_lambda": 1e-05,
+    "train_windows": 5981,
+    "validation_windows": 775,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.06501956673937585
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.07000841097020187
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.2215280309075802
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.40161164822329165
+      }
+    ]
+  },
+  {
+    "model_id": "m500_current_Fz",
+    "checkpoint": "m500_current_Fz.npz",
+    "sha256": "18ed1a1d3f7571c948a72a6478b10a51ba4b6a91ddc83c0661d32b9edd25b417",
+    "selected_lambda": 1e-05,
+    "train_windows": 2158,
+    "validation_windows": 263,
+    "validation_grid": [
+      {
+        "lambda_value": 1e-05,
+        "validation_macro_standardized_mae": 0.36085803690778206
+      },
+      {
+        "lambda_value": 0.001,
+        "validation_macro_standardized_mae": 0.3978252827838242
+      },
+      {
+        "lambda_value": 0.1,
+        "validation_macro_standardized_mae": 0.55595083495396
+      },
+      {
+        "lambda_value": 1.0,
+        "validation_macro_standardized_mae": 0.5841210765069674
+      }
+    ]
+  }
+]

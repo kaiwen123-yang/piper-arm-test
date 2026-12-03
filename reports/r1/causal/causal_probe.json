@@ -1,0 +1,20 @@
+{
+  "1": {
+    "episode": "data/weight/pick_place_object_300g/test/001.csv",
+    "anchor": 381,
+    "features_identical": true,
+    "supervision_changed": true
+  },
+  "8": {
+    "episode": "data/weight/pick_place_object_300g/test/001.csv",
+    "anchor": 377,
+    "features_identical": true,
+    "supervision_changed": true
+  },
+  "32": {
+    "episode": "data/weight/pick_place_object_300g/test/001.csv",
+    "anchor": 365,
+    "features_identical": true,
+    "supervision_changed": true
+  }
+}

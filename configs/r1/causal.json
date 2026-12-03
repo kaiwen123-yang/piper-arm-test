@@ -1,0 +1,48 @@
+{
+  "experiment": "R1-C causal offline command-response forecast and concurrent load-label estimate",
+  "frozen_before_training": true,
+  "seed": 20261203,
+  "heldout_mass_g": [
+    300,
+    500
+  ],
+  "known_masses_g": [
+    0,
+    200,
+    300,
+    400,
+    500
+  ],
+  "official_source": "541a93aac4368e73883e86a51f31a7add6bde059",
+  "predict_horizons": [
+    1,
+    8,
+    32
+  ],
+  "history": 8,
+  "stride": 4,
+  "max_adjacent_gap_seconds": 0.068,
+  "lambda_grid": [
+    0.00001,
+    0.001,
+    0.1,
+    1
+  ],
+  "selection": "min validation trajectory-macro, channel-macro train-standardized mean absolute error; first minimum, separately for each forecast model and horizon and for the force head",
+  "estimators": [
+    "fixed_ridge",
+    "history_ridge"
+  ],
+  "adaptation_completed_transitions": [
+    0,
+    8,
+    32,
+    128
+  ],
+  "adaptation": "For history_ridge only, estimate a 5-channel additive bias by mean forecast residual of the last k completed h-step samples of this episode. Last label row <= t-1. All k share the same query t. No force/condition labels used. No cross-episode state.",
+  "bootstrap_replicates": 2000,
+  "budget": "One deterministic full-batch squared-error ridge solve per model, horizon and lambda; all eligible train anchors at stride 4. No test-time training or global updates. One bootstrap seed.",
+  "available": "At query t use measured q, currents, previous goals and observed relative timestamps through t-1. The caller supplies target commands at [t,t+h). All targets are q[t+h]. Absolute CSV goals represented by arm joint angles and goal_aperture plus goal_pos5. Sensor availability within a row is unverified, use one-row observation lag.",
+  "force_task": "Separate concurrent sensor estimates Fz[t] with row-t command, state and current, using finite valid non-sentinel labels only. The labels derive from nominal payload during annotated holding, not an FT sensor. Zero load rows have no valid value if exported as -999.",
+  "comparisons": "Trajectory-macro arm per-joint degrees and single-finger mm. Frames not independent. Paired bootstrap of whole held-out trajectories. Historical response oracle curves are offline and conditional on recorded commands."
+}

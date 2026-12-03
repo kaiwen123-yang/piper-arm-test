@@ -1,0 +1,122 @@
+{
+  "300": {
+    "train": [
+      "data/weight/pick_place_no_force/train/001.csv",
+      "data/weight/pick_place_no_force/train/002.csv",
+      "data/weight/pick_place_no_force/train/003.csv",
+      "data/weight/pick_place_no_force/train/004.csv",
+      "data/weight/pick_place_no_force/train/005.csv",
+      "data/weight/pick_place_no_force/train/006.csv",
+      "data/weight/pick_place_no_force/train/007.csv",
+      "data/weight/pick_place_no_force/train/008.csv",
+      "data/weight/pick_place_object_200g/train/001.csv",
+      "data/weight/pick_place_object_200g/train/002.csv",
+      "data/weight/pick_place_object_200g/train/003.csv",
+      "data/weight/pick_place_object_200g/train/004.csv",
+      "data/weight/pick_place_object_200g/train/005.csv",
+      "data/weight/pick_place_object_200g/train/006.csv",
+      "data/weight/pick_place_object_200g/train/007.csv",
+      "data/weight/pick_place_object_200g/train/008.csv",
+      "data/weight/pick_place_object_400g/train/001.csv",
+      "data/weight/pick_place_object_400g/train/002.csv",
+      "data/weight/pick_place_object_400g/train/003.csv",
+      "data/weight/pick_place_object_400g/train/004.csv",
+      "data/weight/pick_place_object_400g/train/005.csv",
+      "data/weight/pick_place_object_400g/train/006.csv",
+      "data/weight/pick_place_object_400g/train/007.csv",
+      "data/weight/pick_place_object_400g/train/008.csv",
+      "data/weight/pick_place_object_500g/train/001.csv",
+      "data/weight/pick_place_object_500g/train/002.csv",
+      "data/weight/pick_place_object_500g/train/003.csv",
+      "data/weight/pick_place_object_500g/train/004.csv",
+      "data/weight/pick_place_object_500g/train/005.csv",
+      "data/weight/pick_place_object_500g/train/006.csv",
+      "data/weight/pick_place_object_500g/train/007.csv",
+      "data/weight/pick_place_object_500g/train/008.csv"
+    ],
+    "validation": [
+      "data/weight/pick_place_no_force/validation/001.csv",
+      "data/weight/pick_place_object_200g/validation/001.csv",
+      "data/weight/pick_place_object_400g/validation/001.csv",
+      "data/weight/pick_place_object_500g/validation/001.csv"
+    ],
+    "seen_test": [
+      "data/weight/pick_place_no_force/test/001.csv",
+      "data/weight/pick_place_object_200g/test/001.csv",
+      "data/weight/pick_place_object_400g/test/001.csv",
+      "data/weight/pick_place_object_500g/test/001.csv"
+    ],
+    "unseen_test": [
+      "data/weight/pick_place_object_300g/test/001.csv",
+      "data/weight/pick_place_object_300g/train/001.csv",
+      "data/weight/pick_place_object_300g/train/002.csv",
+      "data/weight/pick_place_object_300g/train/003.csv",
+      "data/weight/pick_place_object_300g/train/004.csv",
+      "data/weight/pick_place_object_300g/train/005.csv",
+      "data/weight/pick_place_object_300g/train/006.csv",
+      "data/weight/pick_place_object_300g/train/007.csv",
+      "data/weight/pick_place_object_300g/train/008.csv",
+      "data/weight/pick_place_object_300g/validation/001.csv"
+    ]
+  },
+  "500": {
+    "train": [
+      "data/weight/pick_place_no_force/train/001.csv",
+      "data/weight/pick_place_no_force/train/002.csv",
+      "data/weight/pick_place_no_force/train/003.csv",
+      "data/weight/pick_place_no_force/train/004.csv",
+      "data/weight/pick_place_no_force/train/005.csv",
+      "data/weight/pick_place_no_force/train/006.csv",
+      "data/weight/pick_place_no_force/train/007.csv",
+      "data/weight/pick_place_no_force/train/008.csv",
+      "data/weight/pick_place_object_200g/train/001.csv",
+      "data/weight/pick_place_object_200g/train/002.csv",
+      "data/weight/pick_place_object_200g/train/003.csv",
+      "data/weight/pick_place_object_200g/train/004.csv",
+      "data/weight/pick_place_object_200g/train/005.csv",
+      "data/weight/pick_place_object_200g/train/006.csv",
+      "data/weight/pick_place_object_200g/train/007.csv",
+      "data/weight/pick_place_object_200g/train/008.csv",
+      "data/weight/pick_place_object_300g/train/001.csv",
+      "data/weight/pick_place_object_300g/train/002.csv",
+      "data/weight/pick_place_object_300g/train/003.csv",
+      "data/weight/pick_place_object_300g/train/004.csv",
+      "data/weight/pick_place_object_300g/train/005.csv",
+      "data/weight/pick_place_object_300g/train/006.csv",
+      "data/weight/pick_place_object_300g/train/007.csv",
+      "data/weight/pick_place_object_300g/train/008.csv",
+      "data/weight/pick_place_object_400g/train/001.csv",
+      "data/weight/pick_place_object_400g/train/002.csv",
+      "data/weight/pick_place_object_400g/train/003.csv",
+      "data/weight/pick_place_object_400g/train/004.csv",
+      "data/weight/pick_place_object_400g/train/005.csv",
+      "data/weight/pick_place_object_400g/train/006.csv",
+      "data/weight/pick_place_object_400g/train/007.csv",
+      "data/weight/pick_place_object_400g/train/008.csv"
+    ],
+    "validation": [
+      "data/weight/pick_place_no_force/validation/001.csv",
+      "data/weight/pick_place_object_200g/validation/001.csv",
+      "data/weight/pick_place_object_300g/validation/001.csv",
+      "data/weight/pick_place_object_400g/validation/001.csv"
+    ],
+    "seen_test": [
+      "data/weight/pick_place_no_force/test/001.csv",
+      "data/weight/pick_place_object_200g/test/001.csv",
+      "data/weight/pick_place_object_300g/test/001.csv",
+      "data/weight/pick_place_object_400g/test/001.csv"
+    ],
+    "unseen_test": [
+      "data/weight/pick_place_object_500g/test/001.csv",
+      "data/weight/pick_place_object_500g/train/001.csv",
+      "data/weight/pick_place_object_500g/train/002.csv",
+      "data/weight/pick_place_object_500g/train/003.csv",
+      "data/weight/pick_place_object_500g/train/004.csv",
+      "data/weight/pick_place_object_500g/train/005.csv",
+      "data/weight/pick_place_object_500g/train/006.csv",
+      "data/weight/pick_place_object_500g/train/007.csv",
+      "data/weight/pick_place_object_500g/train/008.csv",
+      "data/weight/pick_place_object_500g/validation/001.csv"
+    ]
+  }
+}

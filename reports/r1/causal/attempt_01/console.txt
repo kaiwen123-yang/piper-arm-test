@@ -1,0 +1,5 @@
+b338747a9e715e868694761e7db86b5cd911563da8986b52d0d46b158af52a22  configs/r1/causal.json
+a9d2394991fcd41b4bce8546d0fabbe2fda16defda3d59a165d329f94cb99fca  scripts/r1/causal.py
+3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0] 2.3.2
+/root/autodl-tmp/piper-round01/envs/r1/bin/python scripts/r1/causal.py --src /root/autodl-tmp/piper-round01/upstream/neuralactuator/NeuralActuator --out /root/autodl-tmp/piper-round01/runs/r1/causal_01/result --manifest /root/autodl-tmp/piper-round01/runs/r1/causal_01/manifest --config configs/r1/causal.json 
+/root/autodl-tmp/piper-arm-test/scripts/r1/run_causal.sh: line 20: /usr/bin/time: No such file or directory

@@ -1,0 +1,7 @@
+*.sh text eol=lf
+*.py text eol=lf
+# Preserve the byte streams exported by the training and evaluation jobs.
+reports/**/*.csv -text whitespace=cr-at-eol
+reports/**/command.txt -text -whitespace
+reports/**/console*.txt -text -whitespace
+reports/**/*.jsonl -text
