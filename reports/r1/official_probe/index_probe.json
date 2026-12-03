@@ -1,0 +1,92 @@
+{
+  "scope": "Live original trainer to construction of validate_step (no optimizer update); execute pinned original indexing expressions on original data arrays and perturb a future measured channel.",
+  "validation_init_history": [
+    {
+      "global_index": 64,
+      "init_q_matches_train": true,
+      "init_v_matches_train": true,
+      "history_matches_train": true,
+      "max_abs_difference_from_val_init_q": 0.047553607318980395,
+      "max_abs_difference_from_val_init_v": 0.0003032860192103389,
+      "max_abs_difference_from_val_history": 53.8
+    },
+    {
+      "global_index": 802,
+      "init_q_matches_train": true,
+      "init_v_matches_train": true,
+      "history_matches_train": true,
+      "max_abs_difference_from_val_init_q": 0.3758268965532323,
+      "max_abs_difference_from_val_init_v": 0.08952682965872102,
+      "max_abs_difference_from_val_history": 196.37
+    },
+    {
+      "global_index": 1678,
+      "init_q_matches_train": true,
+      "init_v_matches_train": true,
+      "history_matches_train": true,
+      "max_abs_difference_from_val_init_q": 0.41264259254212043,
+      "max_abs_difference_from_val_init_v": 0.17914363355067012,
+      "max_abs_difference_from_val_history": 209.82
+    },
+    {
+      "global_index": 2456,
+      "init_q_matches_train": true,
+      "init_v_matches_train": true,
+      "history_matches_train": true,
+      "max_abs_difference_from_val_init_q": 0.392700757214806,
+      "max_abs_difference_from_val_init_v": 0.268494925129414,
+      "max_abs_difference_from_val_history": 260.93
+    },
+    {
+      "global_index": 3319,
+      "init_q_matches_train": true,
+      "init_v_matches_train": true,
+      "history_matches_train": true,
+      "max_abs_difference_from_val_init_q": 0.23163208726342077,
+      "max_abs_difference_from_val_init_v": 0.26943811929221373,
+      "max_abs_difference_from_val_history": 312.03999999999996
+    }
+  ],
+  "same_live_train_objects": {
+    "q_traj_jax": true,
+    "v_traj_jax": true,
+    "data_values_jax": true
+  },
+  "force_alignment": {
+    "transitions": 40055,
+    "mismatched_target_rows_on_loaded_sequences": 80,
+    "train_target": "F[t+1]",
+    "evaluator_target": "F[t]"
+  },
+  "initial_velocity_probe": {
+    "episode": "data/weight/pick_place_no_force/train/001.csv",
+    "row": 430,
+    "agrees_with_forward": true,
+    "max_abs_difference_from_backward": 0.3595899041440413,
+    "mean_dt_s": 0.017063741948170525
+  },
+  "released_feature_probe": {
+    "episode": "data/weight/pick_place_no_force/train/001.csv",
+    "query_row": 0,
+    "future_row": 24,
+    "changed_channels": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "candidate_command_and_state_fixed": true,
+    "delta_mA": 75
+  },
+  "sentinel_handling": {
+    "mask_invalid_force": false,
+    "training_rows": 32124,
+    "invalid_xyz": [
+      32124,
+      32124,
+      20827
+    ],
+    "invalid_replaced_by_zero": true
+  }
+}

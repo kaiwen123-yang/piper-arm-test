@@ -1,0 +1,214 @@
+[
+  {
+    "id": "neuralactuator",
+    "repository": "Frank-ZY-Dou/Dynamics-Modeling",
+    "requested_commit": "541a93aac4368e73883e86a51f31a7add6bde059",
+    "role": "R1",
+    "directory": "/root/autodl-tmp/piper-round01/upstream/neuralactuator",
+    "source_format": "git checkout",
+    "checked_out_commit": "541a93aac4368e73883e86a51f31a7add6bde059",
+    "licenses_present": [
+      {
+        "path": "NeuralActuator/LICENSE",
+        "sha256": "f7dca68ac5ef25ab25986c9d3eb2b7c386b945b09ea13f668518b566aae427c5"
+      }
+    ],
+    "sampled_files": [
+      {
+        "path": "NeuralActuator/configs/pick_place.yaml",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 3887,
+        "sha256": "d9630f97b8d8fbcad180475da756adbfcba4356b37569c13f80fe0f91c0a5215",
+        "git_blob": "f94cff41540fda94815971379c0702fd2c073ef7"
+      },
+      {
+        "path": "NeuralActuator/train_actuator_diffsim.py",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 147029,
+        "sha256": "49580d2200c66e36b944d15162059d13630bd77725fa3c4eda3ea803c179adad",
+        "git_blob": "f596964d85cb37ea6124def8d9188fbbe89340e4"
+      }
+    ]
+  },
+  {
+    "id": "maniskill",
+    "repository": "haosulab/ManiSkill",
+    "requested_commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+    "role": "R2/E1",
+    "directory": "/root/autodl-tmp/piper-round01/upstream/maniskill",
+    "source_format": "git checkout",
+    "checked_out_commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+    "licenses_present": [
+      {
+        "path": "LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ],
+    "sampled_files": [
+      {
+        "path": "examples/baselines/diffusion_policy/train_rgbd.py",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 26259,
+        "sha256": "efe90391bfef8eb398f31490d33bc6f77c61c8156198b8a23ed669eac3a5ae12",
+        "git_blob": "37164f9144c1ddf74736e01339d317dbbdf22ee3"
+      },
+      {
+        "path": "mani_skill/envs/tasks/tabletop/push_cube.py",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 12862,
+        "sha256": "9af1d9fd3f84544ce2f38a49d944e30a96a9a12f82befbe478daab9c3c019f66",
+        "git_blob": "799f6e95e5717ce98fad596d7b976b2042c4ae63"
+      }
+    ]
+  },
+  {
+    "id": "droid_platform",
+    "repository": "droid-dataset/droid",
+    "requested_commit": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "role": "R3",
+    "directory": "/root/autodl-tmp/piper-round01/upstream/droid_platform-source",
+    "source_format": "verified source selection",
+    "checked_out_commit": null,
+    "upstream_tree_sha": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "licenses_present": [],
+    "sampled_files": [
+      {
+        "path": "README.md",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 1676,
+        "sha256": "9a36b4fafef078dbb2405755c8fae758257a123e1edb499b8cd9ba700b380a47",
+        "git_blob": "3d0ff2cc80bcd19379259e704537620afe458a46"
+      },
+      {
+        "path": "droid/robot_env.py",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 4887,
+        "sha256": "41cff898b9e3c3b465c3465fd4b9889db70edd9da4c083af1789ea335ad6e116",
+        "git_blob": "f555b501b5b91fb53f82d54c43684078cef15892"
+      },
+      {
+        "path": "droid/franka/robot.py",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 11102,
+        "sha256": "25f2edf095b13f590371a4c53c8fbf0b8948d5c08b42600542a579917442ec38",
+        "git_blob": "e4f02202542ffcc050b089aa9ff0fde16323d289"
+      }
+    ]
+  },
+  {
+    "id": "droid_policy",
+    "repository": "droid-dataset/droid_policy_learning",
+    "requested_commit": "9a29c832b4c81bf38401111f5e4cdddaca217581",
+    "role": "R3",
+    "directory": "/root/autodl-tmp/piper-round01/upstream/droid_policy",
+    "source_format": "git checkout",
+    "checked_out_commit": "9a29c832b4c81bf38401111f5e4cdddaca217581",
+    "licenses_present": [
+      {
+        "path": "LICENSE",
+        "sha256": "7cdbfab482b23a4d925d59ff169ab0bc5f8c97ceb0db79f9fd5bf46ef8aa1556"
+      }
+    ],
+    "sampled_files": [
+      {
+        "path": "examples/droid_dataloader.py",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 3440,
+        "sha256": "78bab3a44359c2aceaf2d77f6a4cb38b5d7cb6f9aab6e3406d79756830a7b24d",
+        "git_blob": "744977ced9e1822fdc3d15abc91c81961f48fa78"
+      },
+      {
+        "path": "robomimic/utils/rlds_utils.py",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 3209,
+        "sha256": "97c26f0cae681f9f48e0a040872451d080a54be3bcbbbb5d86466b778519de3c",
+        "git_blob": "785d531e37409f00ed9f5dc55525d2b3dac967f4"
+      }
+    ]
+  },
+  {
+    "id": "octo_dependency",
+    "repository": "octo-models/octo",
+    "requested_commit": "85b83fc19657ab407a7f56558a5384ae56fe453b",
+    "role": "R3",
+    "directory": "/root/autodl-tmp/piper-round01/upstream/droid_octo-source",
+    "source_format": "verified source selection",
+    "checked_out_commit": null,
+    "upstream_tree_sha": "85b83fc19657ab407a7f56558a5384ae56fe453b",
+    "licenses_present": [
+      {
+        "path": "LICENSE",
+        "sha256": "8c891a7dd06fdaa873aa011ff0b2773a3ccfe6d123f6b9a9fc589db718aec1d1"
+      }
+    ],
+    "sampled_files": [
+      {
+        "path": "octo/data/traj_transforms.py",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 4441,
+        "sha256": "96eb95e82ff9b74d399bb229840642840b34f132fb39636ad1a92f24673dbd75",
+        "git_blob": "9582aae16d7f821b08ddc3b476a9ade77b9f9cb0"
+      }
+    ]
+  },
+  {
+    "id": "diffusion_policy_reference",
+    "repository": "real-stanford/diffusion_policy",
+    "requested_commit": "5ba07ac6661db573af695b419a7947ecb704690f",
+    "role": "method_reference",
+    "directory": "/root/autodl-tmp/piper-round01/upstream/diffusion_policy_reference",
+    "source_format": "git checkout",
+    "checked_out_commit": "5ba07ac6661db573af695b419a7947ecb704690f",
+    "licenses_present": [
+      {
+        "path": "LICENSE",
+        "sha256": "304e99a48271e10820f71a1b86ef395c06c100d7f68dd1d308790d1064fc4d41"
+      }
+    ],
+    "sampled_files": [
+      {
+        "path": "README.md",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 25219,
+        "sha256": "51b6717d694a4ea4b476cf07c64651dc58643402beb0a27cda38a87cc58334b0",
+        "git_blob": "fd4fdf4615e513bd4ea78d39b64e8c4b5a59c43e"
+      }
+    ]
+  },
+  {
+    "id": "dino_wm",
+    "repository": "gaoyuezhou/dino_wm",
+    "requested_commit": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+    "role": "R4",
+    "directory": "/root/autodl-tmp/piper-round01/upstream/dino_wm",
+    "source_format": "git checkout",
+    "checked_out_commit": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+    "licenses_present": [
+      {
+        "path": "LICENSE",
+        "sha256": "31ee2e6efe0d638e9685d06f6267ae69c9456bbaf1fea7b3c716dee6b79c7ab5"
+      }
+    ],
+    "sampled_files": [
+      {
+        "path": "README.md",
+        "exists": true,
+        "matches_pinned_blob": true,
+        "bytes": 6393,
+        "sha256": "c8a0d03417f457f26687860e15ee1b4273abb46af4db335d4a2d3217c8643f67",
+        "git_blob": "9abeaed7beb1c637052d98c3783b40a2b70d678f"
+      }
+    ]
+  }
+]

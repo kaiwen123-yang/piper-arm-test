@@ -1,0 +1,25 @@
+{
+  "droid_platform": {
+    "commit": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "tree_sha": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+    "repository": "droid-dataset/droid",
+    "files": {
+      "README.md": "3d0ff2cc80bcd19379259e704537620afe458a46",
+      "droid/franka/robot.py": "e4f02202542ffcc050b089aa9ff0fde16323d289",
+      "droid/robot_env.py": "f555b501b5b91fb53f82d54c43684078cef15892",
+      "setup.py": "80dc3d5778beb5bb77ad400ba629b54b3005188d"
+    }
+  },
+  "octo_dependency": {
+    "commit": "85b83fc19657ab407a7f56558a5384ae56fe453b",
+    "tree_sha": "85b83fc19657ab407a7f56558a5384ae56fe453b",
+    "repository": "octo-models/octo",
+    "files": {
+      "LICENSE": "239522dcb0271245b5486e598a98737d445b3cd6",
+      "README.md": "e32ecd556403cd0f79f35a6b7ab8118880db1548",
+      "octo/data/dataset.py": "a549c2c0bd168d1aa841075cf29e4d9d7d0e5baf",
+      "octo/data/traj_transforms.py": "9582aae16d7f821b08ddc3b476a9ade77b9f9cb0",
+      "setup.py": "1ca73a37700ead3b28d6c87e2cffe2860b79896f"
+    }
+  }
+}

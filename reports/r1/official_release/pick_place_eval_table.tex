@@ -1,0 +1,28 @@
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \caption{Simulation accuracy across different time horizons. Values show mean absolute error on the test set.}
+  \label{tab:sim-accuracy}
+  \resizebox{0.95\linewidth}{!}{%
+  \begin{tabular}{lccccccccc}
+    \toprule
+    \multirow{2}{*}{\textbf{Joint}} &
+    \multirow{2}{*}{\textbf{Type}} &
+    \multirow{2}{*}{\textbf{Unit}} &
+    \multicolumn{7}{c}{\textbf{Prediction Horizon}} \\
+    \cmidrule(lr){4-10}
+     & & & 0.17s & 1.70s & 3.40s & 5.10s & 6.80s & 8.50s & 10.20s \\
+     & & & (10 steps) & (100 steps) & (200 steps) & (300 steps) & (400 steps) & (500 steps) & (600 steps) \\
+    \midrule
+    Joint1 & Revolute & deg & 0.75 & 1.76 & 1.28 & 1.23 & 1.26 & 1.15 & 1.12 \\
+    Joint2 & Revolute & deg & 0.35 & 2.06 & 2.08 & 1.77 & 1.52 & 1.36 & 1.26 \\
+    Joint3 & Revolute & deg & 0.25 & 0.87 & 1.35 & 1.28 & 1.27 & 1.17 & 1.19 \\
+    Joint4 & Revolute & deg & 0.21 & 0.91 & 1.18 & 1.36 & 1.31 & 1.34 & 1.38 \\
+    \midrule
+    Joint5 & Prismatic & mm & 0.24 & 0.27 & 0.30 & 0.27 & 0.26 & 0.23 & 0.20 \\
+    Joint6 & Prismatic & mm & 0.24 & 0.27 & 0.30 & 0.27 & 0.26 & 0.23 & 0.20 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}

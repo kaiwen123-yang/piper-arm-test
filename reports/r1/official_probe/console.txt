@@ -1,0 +1,226 @@
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link2" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link3" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link4" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link5" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+Loading config from configs/pick_place.yaml...
+Logging to /root/autodl-tmp/piper-round01/runs/r1/index_01/audit-init/run_20261203_161706
+Random seed: 0
+Save best checkpoint by: mae
+Model type: transformer
+Gate focal loss enabled: gamma=0.0, pos_weight=1.0
+Initial position perturbation enabled: std=0.150 rad (8.6 deg)
+Goal aperture noise disabled
+Full torque mode: network directly predicts full torque
+Loading MuJoCo model from robot/scene.xml...
+Simulation setup: data_dt=0.0170s (58.8Hz), sim_step_size=4, mj_timestep=0.004250s
+Using independent validation datasets: 5 files
+
+============================================================
+CHECKING CSV DATA RATE ALIGNMENT
+============================================================
+  001.csv:
+    CSV dt:    0.017080s (58.5Hz)
+    Config dt: 0.017000s (58.8Hz)
+    Error:     0.000080s (0.5%) OK
+============================================================
+
+
+============================================================
+LOADING DATA WITH TRAJECTORY BOUNDARIES
+============================================================
+Loading data/weight/pick_place_no_force/train/001.csv...
+  Gripper GT: aperture -11.0--4.3mm -> q -0.0110--0.0043m
+  Found 759 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_no_force/train/002.csv...
+  Gripper GT: aperture -11.1--1.8mm -> q -0.0111--0.0018m
+  Found 858 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_no_force/train/003.csv...
+  Gripper GT: aperture -11.0--1.4mm -> q -0.0110--0.0014m
+  Found 772 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_no_force/train/004.csv...
+  Gripper GT: aperture -11.1--4.0mm -> q -0.0111--0.0040m
+  Found 843 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_no_force/train/005.csv...
+  Gripper GT: aperture -11.1--0.7mm -> q -0.0111--0.0007m
+  Found 932 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_no_force/train/006.csv...
+  Gripper GT: aperture -11.1--1.8mm -> q -0.0111--0.0018m
+  Found 860 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_no_force/train/007.csv...
+  Gripper GT: aperture -11.1--0.7mm -> q -0.0111--0.0007m
+  Found 879 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_no_force/train/008.csv...
+  Gripper GT: aperture -11.1--1.6mm -> q -0.0111--0.0016m
+  Found 861 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/train/001.csv...
+  Gripper GT: aperture -11.0--3.1mm -> q -0.0110--0.0031m
+  Found 634 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/train/002.csv...
+  Gripper GT: aperture -11.1-0.2mm -> q -0.0111-0.0002m
+  Found 683 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/train/003.csv...
+  Gripper GT: aperture -11.1-0.2mm -> q -0.0111-0.0002m
+  Found 751 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/train/004.csv...
+  Gripper GT: aperture -11.0--3.9mm -> q -0.0110--0.0039m
+  Found 801 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/train/005.csv...
+  Gripper GT: aperture -11.1--2.6mm -> q -0.0111--0.0026m
+  Found 715 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/train/006.csv...
+  Gripper GT: aperture -11.1--2.7mm -> q -0.0111--0.0027m
+  Found 756 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/train/007.csv...
+  Gripper GT: aperture -11.1--0.1mm -> q -0.0111--0.0001m
+  Found 711 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/train/008.csv...
+  Gripper GT: aperture -11.1--2.3mm -> q -0.0111--0.0023m
+  Found 711 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/train/001.csv...
+  Gripper GT: aperture -11.1--0.9mm -> q -0.0111--0.0009m
+  Found 768 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/train/002.csv...
+  Gripper GT: aperture -11.1--1.1mm -> q -0.0111--0.0011m
+  Found 772 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/train/003.csv...
+  Gripper GT: aperture -11.1--0.1mm -> q -0.0111--0.0001m
+  Found 751 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/train/004.csv...
+  Gripper GT: aperture -10.9--0.6mm -> q -0.0109--0.0006m
+  Found 760 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/train/005.csv...
+  Gripper GT: aperture -11.0--3.8mm -> q -0.0110--0.0038m
+  Found 795 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/train/006.csv...
+  Gripper GT: aperture -11.0-1.0mm -> q -0.0110-0.0010m
+  Found 828 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/train/007.csv...
+  Gripper GT: aperture -11.1--0.2mm -> q -0.0111--0.0002m
+  Found 721 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/train/008.csv...
+  Gripper GT: aperture -11.1--2.0mm -> q -0.0111--0.0020m
+  Found 745 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/train/001.csv...
+  Gripper GT: aperture -11.1-3.9mm -> q -0.0111-0.0039m
+  Found 769 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/train/002.csv...
+  Gripper GT: aperture -11.1-5.8mm -> q -0.0111-0.0058m
+  Found 816 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/train/003.csv...
+  Gripper GT: aperture -11.1-1.1mm -> q -0.0111-0.0011m
+  Found 836 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/train/004.csv...
+  Gripper GT: aperture -11.1-5.0mm -> q -0.0111-0.0050m
+  Found 832 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/train/005.csv...
+  Gripper GT: aperture -11.1-0.6mm -> q -0.0111-0.0006m
+  Found 818 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/train/006.csv...
+  Gripper GT: aperture -11.0--0.0mm -> q -0.0110--0.0000m
+  Found 798 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/train/007.csv...
+  Gripper GT: aperture -11.1-4.4mm -> q -0.0111-0.0044m
+  Found 766 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/train/008.csv...
+  Gripper GT: aperture -11.0-1.5mm -> q -0.0110-0.0015m
+  Found 887 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/train/001.csv...
+  Gripper GT: aperture -11.0-23.1mm -> q -0.0110-0.0231m
+  Found 953 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/train/002.csv...
+  Gripper GT: aperture -11.1-21.2mm -> q -0.0111-0.0212m
+  Found 947 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/train/003.csv...
+  Gripper GT: aperture -11.1-13.3mm -> q -0.0111-0.0133m
+  Found 713 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/train/004.csv...
+  Gripper GT: aperture -11.1-23.3mm -> q -0.0111-0.0233m
+  Found 813 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/train/005.csv...
+  Gripper GT: aperture -11.1-19.2mm -> q -0.0111-0.0192m
+  Found 775 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/train/006.csv...
+  Gripper GT: aperture -10.2-21.8mm -> q -0.0102-0.0218m
+  Found 979 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/train/007.csv...
+  Gripper GT: aperture -11.1-21.2mm -> q -0.0111-0.0212m
+  Found 1042 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/train/008.csv...
+  Gripper GT: aperture -11.0-16.3mm -> q -0.0110-0.0163m
+  Found 714 samples with -999 sentinel (no force sensor) -> force_valid=0
+  Loaded 40 trajectories with boundaries: [(0, 759), (759, 1617), (1617, 2389), (2389, 3232), (3232, 4164), (4164, 5024), (5024, 5903), (5903, 6764), (6764, 7398), (7398, 8081), (8081, 8832), (8832, 9633), (9633, 10348), (10348, 11104), (11104, 11815), (11815, 12526), (12526, 13294), (13294, 14066), (14066, 14817), (14817, 15577), (15577, 16372), (16372, 17200), (17200, 17921), (17921, 18666), (18666, 19435), (19435, 20251), (20251, 21087), (21087, 21919), (21919, 22737), (22737, 23535), (23535, 24301), (24301, 25188), (25188, 26141), (26141, 27088), (27088, 27801), (27801, 28614), (28614, 29389), (29389, 30368), (30368, 31410), (31410, 32124)]
+  Force valid ratio per channel: x=0.0% y=0.0% z=35.2% (32124 samples)
+Loaded 40 trajectories, total 32124 samples
+Condition labels: all motors set to normal (1) - condition_loss_weight=0
+
+[MODE] Using independent validation datasets
+Train: 32124 samples, 40 trajectories (100% of train data)
+
+Loading validation datasets (5 files)...
+Loading data/weight/pick_place_no_force/validation/001.csv...
+  Gripper GT: aperture -11.1--2.4mm -> q -0.0111--0.0024m
+  Found 738 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_200g/validation/001.csv...
+  Gripper GT: aperture -11.0--1.4mm -> q -0.0110--0.0014m
+  Found 876 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_300g/validation/001.csv...
+  Gripper GT: aperture -11.1--1.1mm -> q -0.0111--0.0011m
+  Found 778 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_400g/validation/001.csv...
+  Gripper GT: aperture -11.1-0.5mm -> q -0.0111-0.0005m
+  Found 863 samples with -999 sentinel (no force sensor) -> force_valid=0
+Loading data/weight/pick_place_object_500g/validation/001.csv...
+  Gripper GT: aperture -11.1-23.6mm -> q -0.0111-0.0236m
+  Found 871 samples with -999 sentinel (no force sensor) -> force_valid=0
+  Loaded 5 trajectories with boundaries: [(0, 738), (738, 1614), (1614, 2392), (2392, 3255), (3255, 4126)]
+  Force valid ratio per channel: x=0.0% y=0.0% z=34.0% (4126 samples)
+Val: 4126 samples, 5 trajectories
+  Train boundaries: [(0, 759), (759, 1617), (1617, 2389), (2389, 3232), (3232, 4164)]...
+  Val boundaries: [(0, 738), (738, 1614), (1614, 2392), (2392, 3255), (3255, 4126)]
+  Train condition: 160620 normal, 0 degraded
+  Val condition: 20630 normal, 0 degraded
+============================================================
+
+============================================================
+[VALIDATION] MuJoCo Joint Limits vs Data Ranges
+============================================================
+  joint1:
+    Model limits: [-180.0°, 180.0°]
+    Data range:   [-33.0°, 26.6°]
+    Status: OK
+  joint2:
+    Model limits: [-126.1°, 85.9°]
+    Data range:   [-16.8°, 20.2°]
+    Status: OK
+  joint3:
+    Model limits: [-114.6°, 97.4°]
+    Data range:   [-39.1°, 21.0°]
+    Status: OK
+  joint4:
+    Model limits: [-97.4°, 112.9°]
+    Data range:   [55.1°, 107.2°]
+    Status: OK
+  All joint limits validated successfully!
+============================================================
+
+Feature normalization enabled (z-score, train stats). std range: [0.05, 368.5]
+Total loaded samples: 32124
+Train force valid ratio (mean over xyz channels): 11.7%
+Val samples: 4126
+Val force valid ratio (mean over xyz channels): 11.3%
+Test set evaluation enabled: every 100 epochs
+  Target threshold: all joints < 0.8 degrees, gripper < 0.15 mm
+  Test datasets: 5 tasks
+Initializing model: transformer (hidden_dim=192, latent_dim=96)
+Model parameters: 1,441,838 (1441.8K)
+LR schedule: warmup 1000 epochs -> cosine decay to 1.00e-05 over 100000 epochs
+Non-finite gradient updates will be skipped (apply_if_finite, max 200 consecutive)
+EMA enabled: decay=0.999

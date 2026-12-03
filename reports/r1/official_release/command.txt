@@ -1,0 +1,1 @@
+bash scripts/eval_pick_place.sh /root/autodl-tmp/piper-round01/data/r1/weights/omx_pick_place.pkl 0 

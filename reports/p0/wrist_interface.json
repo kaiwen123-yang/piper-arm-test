@@ -1,0 +1,67 @@
+{
+  "purpose": "P0 adapter integrity on an independent development seed; nominal parameters throughout",
+  "reference_bank": "recorder-dev",
+  "seed": 53500,
+  "frames": 101,
+  "control_hz": 20,
+  "sim_hz": 100,
+  "reference_checkpoint_sha256": "257f231299087c64dd4d100fda8606d83d3ed890b3a7cbd5fd750133c0d374c0",
+  "max_abs_replay_error": {
+    "cube_pose": 0.0,
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "tcp_pose": 0.0,
+    "goal_pose": 0.0,
+    "action": 0.0
+  },
+  "readback": {
+    "mass": 0.06400000303983688,
+    "inertia": [
+      1.7066666259779595e-05,
+      1.7066666259779595e-05,
+      1.7066666259779595e-05
+    ],
+    "friction": [
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "restitution": 0.0,
+    "stiffness": [
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0,
+      1000.0
+    ],
+    "damping": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ],
+    "force_limits": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ]
+  },
+  "wrist_T_cv_shape": [
+    101,
+    3,
+    4
+  ],
+  "raw_cube_pixel_counts_range": [
+    0,
+    733
+  ],
+  "source_npz_sha256": "6f4eab31c51dad951b05be07a80b30d359cdd38ed1c98367894468e5b0f0d9bd"
+}

@@ -1,0 +1,7 @@
+elapsed_s,reported_compute_mib_for_process_tree,device_used_mib_shared,device_util_percent_shared
+0.14,0,6535,17
+5.4,584,6269,4
+10.58,588,6914,12
+15.77,724,7050,12
+20.97,724,7050,11
+26.16,790,7330,98

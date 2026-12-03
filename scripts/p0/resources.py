@@ -41,11 +41,14 @@ def processes(project, repo):
             context = " ".join((cwd, exe, cmd))
             if str(project) not in context and str(repo) not in context:
                 continue
-            lane = next((key for key in LANES if any(
-                marker in context for marker in (
-                    f"/runs/{key}", f"/envs/{key}/", f"/scripts/{key}/", f"/data/{key}/"
-                )
-            )), None)
+            # E1 shares the R2 interpreter and reads the R2 episode bank.
+            # Attribute a script by its own path before considering input paths.
+            lane = next((key for key in LANES if f"/scripts/{key}/" in cmd), None)
+            if lane is None:
+                markers = {"r1": "/upstream/neuralactuator/", "r2": "/upstream/maniskill/",
+                           "r3": "/upstream/droid_", "e1": "/runs/e1/"}
+                lane = next((key for key in LANES if any(token in context for token in
+                             (f"/runs/{key}/", f"/envs/{key}/", f"/data/{key}/", markers[key]))), None)
             if lane is None:
                 continue
             status = (entry / "status").read_text()
