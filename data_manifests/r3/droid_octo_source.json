@@ -1,0 +1,13 @@
+{
+  "repository": "octo-models/octo",
+  "commit": "85b83fc19657ab407a7f56558a5384ae56fe453b",
+  "retrieval": "verified partial GitHub Git tree/blob objects",
+  "files": {
+    "LICENSE": "239522dcb0271245b5486e598a98737d445b3cd6",
+    "README.md": "e32ecd556403cd0f79f35a6b7ab8118880db1548",
+    "octo/data/dataset.py": "a549c2c0bd168d1aa841075cf29e4d9d7d0e5baf",
+    "octo/data/traj_transforms.py": "9582aae16d7f821b08ddc3b476a9ade77b9f9cb0",
+    "octo/data/utils/data_utils.py": "a47cf6c44c07a8235741021527dd0405107c43ca",
+    "setup.py": "1ca73a37700ead3b28d6c87e2cffe2860b79896f"
+  }
+}

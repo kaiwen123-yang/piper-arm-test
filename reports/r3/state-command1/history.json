@@ -1,0 +1,186 @@
+[
+  {
+    "step": 1,
+    "train_batch_normalized_mse": 1.004615068435669
+  },
+  {
+    "step": 20,
+    "train_batch_normalized_mse": 0.6361329555511475
+  },
+  {
+    "step": 40,
+    "train_batch_normalized_mse": 0.3039970099925995
+  },
+  {
+    "step": 60,
+    "train_batch_normalized_mse": 0.24966204166412354
+  },
+  {
+    "step": 80,
+    "train_batch_normalized_mse": 0.19180285930633545
+  },
+  {
+    "step": 100,
+    "train_batch_normalized_mse": 0.23447494208812714
+  },
+  {
+    "step": 120,
+    "train_batch_normalized_mse": 0.1363741159439087
+  },
+  {
+    "step": 140,
+    "train_batch_normalized_mse": 0.17764484882354736
+  },
+  {
+    "step": 160,
+    "train_batch_normalized_mse": 0.13150827586650848
+  },
+  {
+    "step": 180,
+    "train_batch_normalized_mse": 0.14431680738925934
+  },
+  {
+    "step": 200,
+    "train_batch_normalized_mse": 0.157548725605011,
+    "validation": {
+      "normalized_mse": 0.13338032510473388,
+      "translation_l2_m": 0.002425782092606383,
+      "hold_translation_l2_m": 0.005882145069542502
+    }
+  },
+  {
+    "step": 220,
+    "train_batch_normalized_mse": 0.12740159034729004
+  },
+  {
+    "step": 240,
+    "train_batch_normalized_mse": 0.1264287829399109
+  },
+  {
+    "step": 260,
+    "train_batch_normalized_mse": 0.10078926384449005
+  },
+  {
+    "step": 280,
+    "train_batch_normalized_mse": 0.11836233735084534
+  },
+  {
+    "step": 300,
+    "train_batch_normalized_mse": 0.08563517034053802
+  },
+  {
+    "step": 320,
+    "train_batch_normalized_mse": 0.12458258122205734
+  },
+  {
+    "step": 340,
+    "train_batch_normalized_mse": 0.09140105545520782
+  },
+  {
+    "step": 360,
+    "train_batch_normalized_mse": 0.10975857824087143
+  },
+  {
+    "step": 380,
+    "train_batch_normalized_mse": 0.17562972009181976
+  },
+  {
+    "step": 400,
+    "train_batch_normalized_mse": 0.10470183193683624,
+    "validation": {
+      "normalized_mse": 0.1313358280038431,
+      "translation_l2_m": 0.0024142418553265536,
+      "hold_translation_l2_m": 0.005882145069542502
+    }
+  },
+  {
+    "step": 420,
+    "train_batch_normalized_mse": 0.10129746049642563
+  },
+  {
+    "step": 440,
+    "train_batch_normalized_mse": 0.09810106456279755
+  },
+  {
+    "step": 460,
+    "train_batch_normalized_mse": 0.20710442960262299
+  },
+  {
+    "step": 480,
+    "train_batch_normalized_mse": 0.09247596561908722
+  },
+  {
+    "step": 500,
+    "train_batch_normalized_mse": 0.3251538574695587
+  },
+  {
+    "step": 520,
+    "train_batch_normalized_mse": 0.08641630411148071
+  },
+  {
+    "step": 540,
+    "train_batch_normalized_mse": 0.10598527640104294
+  },
+  {
+    "step": 560,
+    "train_batch_normalized_mse": 0.11543123424053192
+  },
+  {
+    "step": 580,
+    "train_batch_normalized_mse": 0.10633756220340729
+  },
+  {
+    "step": 600,
+    "train_batch_normalized_mse": 0.09905752539634705,
+    "validation": {
+      "normalized_mse": 0.11210550207254417,
+      "translation_l2_m": 0.0021819348956329198,
+      "hold_translation_l2_m": 0.005882145069542502
+    }
+  },
+  {
+    "step": 620,
+    "train_batch_normalized_mse": 0.15675149857997894
+  },
+  {
+    "step": 640,
+    "train_batch_normalized_mse": 0.11389130353927612
+  },
+  {
+    "step": 660,
+    "train_batch_normalized_mse": 0.13716764748096466
+  },
+  {
+    "step": 680,
+    "train_batch_normalized_mse": 0.05401208996772766
+  },
+  {
+    "step": 700,
+    "train_batch_normalized_mse": 0.1840873658657074
+  },
+  {
+    "step": 720,
+    "train_batch_normalized_mse": 0.1034797728061676
+  },
+  {
+    "step": 740,
+    "train_batch_normalized_mse": 0.08888964354991913
+  },
+  {
+    "step": 760,
+    "train_batch_normalized_mse": 0.11075856536626816
+  },
+  {
+    "step": 780,
+    "train_batch_normalized_mse": 0.07999636232852936
+  },
+  {
+    "step": 800,
+    "train_batch_normalized_mse": 0.1218608021736145,
+    "validation": {
+      "normalized_mse": 0.11600379581266194,
+      "translation_l2_m": 0.0022448695610059284,
+      "hold_translation_l2_m": 0.005882145069542502
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "repository": "droid-dataset/droid",
+  "commit": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+  "retrieval": "verified partial GitHub Git tree/blob objects",
+  "files": {
+    "README.md": "3d0ff2cc80bcd19379259e704537620afe458a46",
+    "droid/camera_utils/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "droid/camera_utils/camera_readers/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "droid/camera_utils/camera_readers/zed_camera.py": "1e25988a22f12f017f8767aeef32e9d2d3e972be",
+    "droid/camera_utils/info.py": "17447b6581280b888e455b90241a5e9fa62513f4",
+    "droid/camera_utils/recording_readers/mp4_reader.py": "2363cace73a2bf19da69295d8733c128e9991a55",
+    "droid/camera_utils/recording_readers/svo_reader.py": "becaed03575ea66ef04df45502a13ca50ac39bce",
+    "droid/camera_utils/wrappers/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "droid/camera_utils/wrappers/multi_camera_wrapper.py": "cb6b4be44ca8b90a0428cf5ce546982d12dc1569",
+    "droid/camera_utils/wrappers/recorded_multi_camera_wrapper.py": "87e23b1faddcfde0a995e94c4f90255f8c355ba8",
+    "droid/data_loading/trajectory_sampler.py": "5ce1aafd72ad4c77e04cccfe80e2b4edd21bbf1f",
+    "droid/franka/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "droid/franka/robot.py": "e4f02202542ffcc050b089aa9ff0fde16323d289",
+    "droid/misc/parameters.py": "6d0e02f4f7a17ceeb89de0b246c6200a0a9a26bd",
+    "droid/misc/time.py": "6cdd10b25292b54601428e0ca7a8800984857ade",
+    "droid/robot_env.py": "f555b501b5b91fb53f82d54c43684078cef15892",
+    "setup.py": "80dc3d5778beb5bb77ad400ba629b54b3005188d"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "epoch_zero_based": 500,
+  "budget_status": "intermediate",
+  "model": "omx_official_scratch_epoch000500.pkl",
+  "bytes": 11567807,
+  "sha256": "1adfc189a3689e39394afa54b167d71f0fb062bfbe39419036a59c25ac01af5f",
+  "observed_at": "2026-12-03T16:43:28.779196+08:00",
+  "selection": "predetermined periodic last, independent of score",
+  "restoration": "weights and normalization; no exact optimizer/RNG/epoch resume"
+}

@@ -1,0 +1,48 @@
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link1" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link2" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link3" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link4" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+/root/autodl-tmp/piper-round01/envs/r1/lib/python3.12/site-packages/mujoco/mjx/_src/mesh.py:141: UserWarning: Mesh "link5" has a coplanar face with more than 20 vertices. This may lead to performance issues and inaccuracies in collision detection. Consider decimating the mesh.
+  warnings.warn(
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+Loading model from /root/autodl-tmp/piper-round01/data/r1/weights/omx_pick_place.pkl...
+  Checkpoint carries feature normalization stats, applying at network input
+Loading MuJoCo model from robot/scene.xml...
+  Set timestep: 0.004250s (data_dt=0.0170s / sim_step_size=4)
+  Solver: NEWTON, contact disabled
+
+Loading task data...
+  Warming up JIT... done
+  [1/10] pick_place_no_force... @893: J1=1.1° J2=0.8° J3=1.2° J4=0.9° Grip=0.2mm Force=0.00N (0.60s)
+  [2/10] pick_place_no_force_changed... @893: J1=1.3° J2=3.5° J3=1.4° J4=1.3° Grip=0.2mm Force=0.01N (0.58s)
+  [3/10] pick_place_object_200g... @696: J1=1.0° J2=0.9° J3=1.4° J4=1.2° Grip=0.2mm Force=0.22N (0.59s)
+  [4/10] pick_place_object_200g_changed... @696: J1=1.3° J2=3.1° J3=1.8° J4=1.3° Grip=0.5mm Force=0.24N (0.57s)
+  [5/10] pick_place_object_300g... @755: J1=1.2° J2=1.1° J3=0.9° J4=1.5° Grip=0.2mm Force=0.08N (0.58s)
+  [6/10] pick_place_object_300g_changed... @755: J1=1.3° J2=3.2° J3=1.7° J4=1.4° Grip=0.4mm Force=0.16N (0.57s)
+  [7/10] pick_place_object_400g... @788: J1=1.1° J2=2.0° J3=1.6° J4=1.9° Grip=0.2mm Force=0.14N (0.59s)
+  [8/10] pick_place_object_400g_changed... @788: J1=1.7° J2=2.3° J3=2.8° J4=2.5° Grip=0.4mm Force=0.16N (0.63s)
+  [9/10] pick_place_object_500g... @718: J1=1.7° J2=1.4° J3=1.6° J4=1.1° Grip=0.3mm Force=0.09N (0.59s)
+  [10/10] pick_place_object_500g_changed... @718: J1=1.7° J2=3.6° J3=1.5° J4=1.5° Grip=0.3mm Force=0.12N (0.58s)
+
+================================================================================
+AVERAGE MAE across all tasks (by window size):
+================================================================================
+Window     J1 (deg)   J2 (deg)   J3 (deg)   J4 (deg)   J5 (mm)   
+----------------------------------------------------------------------
+10         0.75       0.35       0.25       0.21       0.24      
+100        1.52       2.85       0.97       0.87       0.25      
+200        1.18       3.07       1.34       1.13       0.30      
+300        1.10       2.73       1.27       1.36       0.31      
+400        1.15       2.50       1.32       1.39       0.29      
+500        1.15       2.43       1.35       1.51       0.28      
+600        1.24       2.38       1.45       1.56       0.27      
+----------------------------------------------------------------------
+Full       1.33       2.19       1.59       1.45       0.30      
+
+Results saved to /root/autodl-tmp/piper-round01/runs/r1/telemetry_01/eval.json
+LaTeX table saved to /root/autodl-tmp/piper-round01/runs/r1/telemetry_01/eval_table.tex

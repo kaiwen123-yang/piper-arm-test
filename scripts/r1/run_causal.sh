@@ -12,8 +12,8 @@ date --iso-8601=seconds > "$run/started_at"
 export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONUNBUFFERED=1
 cd "$project"
 sha256sum configs/r1/causal.json scripts/r1/causal.py
-python="$root/envs/r1/bin/python"
-"$python" -c 'import numpy,sys; print(sys.version,numpy.__version__)'
+python="${R1_CAUSAL_PYTHON:-$root/envs/r1-causal/bin/python}"
+"$python" -c 'import numpy,sys; print(sys.version,numpy.__version__); assert numpy.__version__=="2.3.2"'
 cmd=("$python" scripts/r1/causal.py --src "$root/upstream/neuralactuator/NeuralActuator" --out "$run/result" --manifest "$run/manifest" --config configs/r1/causal.json)
 printf '%q ' "${cmd[@]}" | tee "$run/command.txt"
 printf '\n' | tee -a "$run/command.txt"

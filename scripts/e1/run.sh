@@ -23,17 +23,25 @@ bank, target, digest = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 identity = json.loads((bank.parent / "identity.json").read_text())
 if identity["model_sha256"] != digest:
     raise SystemExit("checkpoint does not match the recorded R2 formal policy")
+records = {}
+for receipt in sorted((bank.parent / "receipts").glob("batch-*.json")):
+    for row in json.loads(receipt.read_text())["episodes"]:
+        records[row["seed"]] = row
+if not set(range(57000,57020)).issubset(records):
+    raise SystemExit("First 20 formal episodes are not committed in batch receipts")
 manifest, successful = [], []
-for seed in range(57000,57100):
+for seed, recorded in sorted(records.items()):
     path = bank / f"seed-{seed}.npz"
-    if seed >= 57020 and not path.exists():
-        continue
-    with np.load(path, allow_pickle=False) as d:
-        if d["action"].shape != (100,4) or d["cube_pose"].shape != (101,7):
-            raise ValueError(f"incomplete trajectory {seed}")
-        end = bool(d["success"][-1].item())
+    end = bool(recorded["success_at_end"])
     if seed < 57020:
-        manifest.append(dict(seed=seed, success_at_end=end, sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+        sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        if sha != recorded["trajectory_sha256"]:
+            raise ValueError(f"R2 trajectory digest mismatch: {seed}")
+        with np.load(path, allow_pickle=False) as d:
+            if d["action"].shape != (100,4) or d["cube_pose"].shape != (101,7):
+                raise ValueError(f"incomplete trajectory {seed}")
+            assert end == bool(d["success"][-1].item())
+        manifest.append(dict(seed=seed, success_at_end=end, sha256=sha))
     if end:
         successful.append(seed)
 if not successful:

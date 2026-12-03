@@ -1,0 +1,299 @@
+[
+  {
+    "name": "robotics/droid_100/1.0.0/dataset_info.json",
+    "generation": "1710527613369658",
+    "size": "760",
+    "md5Hash": "JOcTGdwePw+iymeLhrqavg==",
+    "crc32c": "ZalzPg==",
+    "sha256": "58646aa75fd054a0d8670edd676620267adb32550dc228545d70a3418abb1834",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fdataset_info.json?generation=1710527613369658&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/features.json",
+    "generation": "1710517501027287",
+    "size": "18665",
+    "md5Hash": "AUayWu2IHU/GMy61byaQpg==",
+    "crc32c": "fLNLtA==",
+    "sha256": "4c556e2e38e179e41089e07cf54273b1540d67d3c78a420898370329813c9a25",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Ffeatures.json?generation=1710517501027287&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00000-of-00031",
+    "generation": "1710528095074666",
+    "size": "27488816",
+    "md5Hash": "IQoCwa04u58UpSOzKsS/6g==",
+    "crc32c": "zgQNQw==",
+    "sha256": "37d04d3586fbde386d14122320d8f7d866b37007ff7a8d96625e72a3994dda70",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00000-of-00031?generation=1710528095074666&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00001-of-00031",
+    "generation": "1710528095926443",
+    "size": "53215423",
+    "md5Hash": "NArjd52W39d8BJo8SoQI3w==",
+    "crc32c": "/JnN/A==",
+    "sha256": "52e9f59da4f5739316219a011d0fa611e84d51934868f3947e3947097eaf9e8a",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00001-of-00031?generation=1710528095926443&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00002-of-00031",
+    "generation": "1710528096188384",
+    "size": "104176382",
+    "md5Hash": "j4f3Y46/k9tk1zuUCQhYsw==",
+    "crc32c": "DpapyQ==",
+    "sha256": "7621455799c6aed1b770fef5d11909b7deccd225cf459fce0c4741c6296c174c",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00002-of-00031?generation=1710528096188384&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00003-of-00031",
+    "generation": "1710528095901422",
+    "size": "49407960",
+    "md5Hash": "dDhiqYAHwmqQSDAFtEfoCw==",
+    "crc32c": "2Erb7A==",
+    "sha256": "615d19b34fb834be493e1e88d5b8ad43383144d8d4efc6c514947ec3af9ea374",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00003-of-00031?generation=1710528095901422&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00004-of-00031",
+    "generation": "1710528095152348",
+    "size": "57059559",
+    "md5Hash": "jEnMTImP6JQu1KMJwwEiIg==",
+    "crc32c": "Q5IFbQ==",
+    "sha256": "78988ba54e84adc5da7d6c13c8c93f6772cfcf323efc4d8b094c8d6a7f833aa7",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00004-of-00031?generation=1710528095152348&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00005-of-00031",
+    "generation": "1710528094868229",
+    "size": "28932473",
+    "md5Hash": "Ny4pZpWo2i+JdruCTyKPwg==",
+    "crc32c": "JC11Cw==",
+    "sha256": "4fed372681053345ca603668706827993c8bb296035996df2163a006a76aa4a5",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00005-of-00031?generation=1710528094868229&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00006-of-00031",
+    "generation": "1710528094024804",
+    "size": "12745632",
+    "md5Hash": "enLFh5TfmdAb3HLBXQIYJA==",
+    "crc32c": "lptEmA==",
+    "sha256": "5732b48d47e881ed50b9fefe8e33936507a53fc595b9cfbe55ee2aac306dbd8b",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00006-of-00031?generation=1710528094024804&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00007-of-00031",
+    "generation": "1710528095053693",
+    "size": "41133699",
+    "md5Hash": "HHQPxysW9Yox9u2BLKMG+g==",
+    "crc32c": "LMRjeQ==",
+    "sha256": "16b2f918febaff61075ccc58f495fbd6a1497ed2f9f648d22c57db549e98e62f",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00007-of-00031?generation=1710528095053693&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00008-of-00031",
+    "generation": "1710528095506657",
+    "size": "131132714",
+    "md5Hash": "Z6XJMpHU7Ra+JhQrrRKy0w==",
+    "crc32c": "dLesng==",
+    "sha256": "1caf002f453a4503e1c5d9f88e7c165732a3ef9dafa4dec4e57729da5050fbef",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00008-of-00031?generation=1710528095506657&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00009-of-00031",
+    "generation": "1710528094394407",
+    "size": "9541347",
+    "md5Hash": "96W0orSYoQGtvvafj5oLtw==",
+    "crc32c": "sM5x0A==",
+    "sha256": "645d500e23e7359c21121b12fe1a1395157ba421b1b326eee7df829eb608a03d",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00009-of-00031?generation=1710528094394407&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00010-of-00031",
+    "generation": "1710528094905163",
+    "size": "30130184",
+    "md5Hash": "3szT+17iZZBmB25AlHOOKw==",
+    "crc32c": "RfkMrQ==",
+    "sha256": "0847aea7d241416b3c428619c6130c3191cf31f998b750b85d10d601b2c26c34",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00010-of-00031?generation=1710528094905163&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00011-of-00031",
+    "generation": "1710528095158143",
+    "size": "64826210",
+    "md5Hash": "mzRQQZlzLlOtAVR8vl7jWg==",
+    "crc32c": "JNHB3A==",
+    "sha256": "95a1033f11b72f4da3fd9e2e8050a212fff867818853eabc9595a480aaf2969c",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00011-of-00031?generation=1710528095158143&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00012-of-00031",
+    "generation": "1710528094262818",
+    "size": "64716351",
+    "md5Hash": "hElcB7uQAk5YfQXub1N0bQ==",
+    "crc32c": "S+1aVg==",
+    "sha256": "0e376eab4d1348c17fe6f2a0f29b022bb71111706bbe9ae077afdf54a1262bda",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00012-of-00031?generation=1710528094262818&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00013-of-00031",
+    "generation": "1710528682435772",
+    "size": "184352180",
+    "md5Hash": "plyu7IdwX9L93w+dX5O+nA==",
+    "crc32c": "HgIfeg==",
+    "sha256": "08061e5d43203fcfbdb75c55eee64d346c94adbeb14f0e46953526447d01dd12",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00013-of-00031?generation=1710528682435772&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00014-of-00031",
+    "generation": "1710528682820299",
+    "size": "31864169",
+    "md5Hash": "E5xe+82Aa46JZIC05d4HZw==",
+    "crc32c": "nPdYyg==",
+    "sha256": "859e7b0c79dcb43cd0bb91e4112eb50ab0a580e1457be14ebd1641a23958f15c",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00014-of-00031?generation=1710528682820299&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00015-of-00031",
+    "generation": "1710528683556266",
+    "size": "99620534",
+    "md5Hash": "s8hpgUdKmRovLgPMIBnIlg==",
+    "crc32c": "DP8ayA==",
+    "sha256": "2e11a5e36ff7cb803f07d0422caa919134d4515fff101c9825c17b3d786c1860",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00015-of-00031?generation=1710528683556266&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00016-of-00031",
+    "generation": "1710528684317134",
+    "size": "134703547",
+    "md5Hash": "uZihjId1PYMaJKf90I+KKQ==",
+    "crc32c": "Yd1Tdw==",
+    "sha256": "9a542f2ec5430eef775fcfa02126254b312ac5bf091186ffea3f4d0a20b81bff",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00016-of-00031?generation=1710528684317134&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00017-of-00031",
+    "generation": "1710528684644195",
+    "size": "27059787",
+    "md5Hash": "Oj2WyLqzK/kGZ9n6zMT31Q==",
+    "crc32c": "DBmd3A==",
+    "sha256": "e88df71c292b886449908981872b4ff2f23e4cd90ef505f43b4384f78cd938e0",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00017-of-00031?generation=1710528684644195&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00018-of-00031",
+    "generation": "1710528685264421",
+    "size": "97615525",
+    "md5Hash": "fVheOQUjHivNxZLi1XMOTg==",
+    "crc32c": "dWmKcg==",
+    "sha256": "9a7b5547db3086a6d9f6d4994079087399dc15986e05b3d48b30ea0965a7d3ed",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00018-of-00031?generation=1710528685264421&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00019-of-00031",
+    "generation": "1710528685542248",
+    "size": "14490316",
+    "md5Hash": "HxPlxzbPY2fK4OPqUVXpuA==",
+    "crc32c": "gTXHbg==",
+    "sha256": "f1d7b239b203b62a86a3b3bb9fe0709b0d8f565d01aed3208db8c0ebd53ba498",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00019-of-00031?generation=1710528685542248&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00020-of-00031",
+    "generation": "1710528793843539",
+    "size": "69822437",
+    "md5Hash": "QN2WoVrghqpuOLiUhAZjjA==",
+    "crc32c": "1iiGPA==",
+    "sha256": "3653591a09582d5d987c78f2c0a6a407d0daafc976eb4f3ff20a756f5dcfd27d",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00020-of-00031?generation=1710528793843539&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00021-of-00031",
+    "generation": "1710528794261160",
+    "size": "46506562",
+    "md5Hash": "MlDxldSiCTxYp+MLl0H4Ug==",
+    "crc32c": "nEa83w==",
+    "sha256": "36611d8cb24d2b9366ede56da0df6d9b4230425ae8ad7218ed8cacf8423b10a2",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00021-of-00031?generation=1710528794261160&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00022-of-00031",
+    "generation": "1710528795371750",
+    "size": "100973263",
+    "md5Hash": "qM2j4kK3t5WFZRyFnG1Zpw==",
+    "crc32c": "qVFb7A==",
+    "sha256": "120da3740fa41acfd34f3f2619443fda1f830868143b21f007fd56f712ebcd32",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00022-of-00031?generation=1710528795371750&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00023-of-00031",
+    "generation": "1710528796066123",
+    "size": "80456132",
+    "md5Hash": "VyxJuwp2XkKLQ85ancTOfw==",
+    "crc32c": "WbC07g==",
+    "sha256": "ce7d21013c846abb9903bfc5c887d8fc557b1c490a68bc23981f6f6dd637a521",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00023-of-00031?generation=1710528796066123&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00024-of-00031",
+    "generation": "1710528796411878",
+    "size": "25002446",
+    "md5Hash": "qu8C5xikZU3Tfdf/cNC35A==",
+    "crc32c": "FWoEkw==",
+    "sha256": "e945a82903385b9f143f5b9baf127617e445d5d97b0fa015efa6af9551e89350",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00024-of-00031?generation=1710528796411878&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00025-of-00031",
+    "generation": "1710528797070323",
+    "size": "91800923",
+    "md5Hash": "NdN1WPpQOI+wIlr6WWHzPA==",
+    "crc32c": "P6QqSQ==",
+    "sha256": "6e0a1fec60afa883bdc7c2a90c39f24dd175eeb5d18f2432042664d86af16394",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00025-of-00031?generation=1710528797070323&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00026-of-00031",
+    "generation": "1710528797952396",
+    "size": "173915084",
+    "md5Hash": "E/H/L1wV/oJ8qLgjnMm1zQ==",
+    "crc32c": "EO1OGg==",
+    "sha256": "27cf042111b3dc3e11985ce346ea417edd20df1066e9f73f7e94267cddb7c69a",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00026-of-00031?generation=1710528797952396&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00027-of-00031",
+    "generation": "1710528798818597",
+    "size": "113599658",
+    "md5Hash": "W74Fzckd8iRjlPBsB5j4QQ==",
+    "crc32c": "f8hl1A==",
+    "sha256": "78bc75ebc892a37bef3078be8d2d1ce15e8fdb463c4399afadc5b786fe990f8f",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00027-of-00031?generation=1710528798818597&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00028-of-00031",
+    "generation": "1710528799211898",
+    "size": "29432148",
+    "md5Hash": "EGH3Wx7UA4OfeIQbMiHNzg==",
+    "crc32c": "8cc4bg==",
+    "sha256": "687b80ee5c97f1c5106a2f95773f1dda9485acb9c8a2f6bda957fcaf13973616",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00028-of-00031?generation=1710528799211898&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00029-of-00031",
+    "generation": "1710528799517866",
+    "size": "20013917",
+    "md5Hash": "bDAuXsPPNbS428+45VOZJA==",
+    "crc32c": "lOqKCA==",
+    "sha256": "cb56b87bd815d1927e589f335d15af62bffe2e116d2d47a69afc398de0059a07",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00029-of-00031?generation=1710528799517866&alt=media"
+  },
+  {
+    "name": "robotics/droid_100/1.0.0/r2d2_faceblur-train.tfrecord-00030-of-00031",
+    "generation": "1710528907954714",
+    "size": "176860291",
+    "md5Hash": "YHXlcDFibrLwrDMP30PFBA==",
+    "crc32c": "rh+lxw==",
+    "sha256": "457d9c2a08007a61fbdb2d2c6a5ea672b6446bd5e048911dcf56a2f29f23573c",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_100%2F1.0.0%2Fr2d2_faceblur-train.tfrecord-00030-of-00031?generation=1710528907954714&alt=media"
+  }
+]

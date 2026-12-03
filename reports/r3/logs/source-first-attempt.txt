@@ -1,0 +1,2 @@
+9a29c832b4c81bf38401111f5e4cdddaca217581
+fatal: unable to access 'https://github.com/droid-dataset/droid.git/': The requested URL returned error: 503

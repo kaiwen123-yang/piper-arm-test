@@ -47,6 +47,10 @@ def read_properties(env):
     cube = env.obj._bodies[0]
     material = cube.collision_shapes[0].physical_material
     joints = [joint._objs[0] for joint in env.agent.controller.controllers["arm"].joints]
+    def contacts_on(body):
+        materials = [shape.physical_material for shape in body.collision_shapes]
+        return [[float(m.static_friction), float(m.dynamic_friction), float(m.restitution)]
+                for m in materials]
     return {
         "mass": float(cube.mass),
         "inertia": list(map(float, cube.inertia)),
@@ -55,6 +59,9 @@ def read_properties(env):
         "stiffness": [float(j.stiffness) for j in joints],
         "damping": [float(j.damping) for j in joints],
         "force_limits": [float(j.force_limit) for j in joints],
+        "table_contact_materials": contacts_on(env.table_scene.table._bodies[0]),
+        "left_finger_contact_materials": contacts_on(env.agent.robot.links_map["panda_leftfinger"]._bodies[0]),
+        "right_finger_contact_materials": contacts_on(env.agent.robot.links_map["panda_rightfinger"]._bodies[0]),
     }
 
 

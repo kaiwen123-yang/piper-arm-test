@@ -1,0 +1,128 @@
+{
+  "kind": "post-hoc, parameter-free diagnostic after the registered fits; no model refit or reselection",
+  "definition": "predict observed xyz[t+8] as supplied candidate command xyz[t+7]",
+  "macro_last_command_l2_m": 0.01829361187073679,
+  "wrist_beats_state_episodes": 10,
+  "wrist_beats_last_command_episodes": 15,
+  "future_measurements_invariance": {
+    "decision_index": 1,
+    "mutations": "all measured state and wrist pixels at t+1 .. t+8 replaced on a RAM copy",
+    "scalar_model_input_unchanged": true,
+    "wrist_model_input_unchanged": true,
+    "future_target_changed": true
+  },
+  "episodes": [
+    {
+      "episode_id": "1ed2ab2b586b38a5",
+      "windows": 142,
+      "last_command_l2_m": 0.019325866910140228,
+      "state_model_l2_m": 0.007616945751450798,
+      "wrist_model_l2_m": 0.007082651345498702
+    },
+    {
+      "episode_id": "2428594dd7dc4e62",
+      "windows": 48,
+      "last_command_l2_m": 0.014698028661615107,
+      "state_model_l2_m": 0.005214849045538965,
+      "wrist_model_l2_m": 0.004531933833883765
+    },
+    {
+      "episode_id": "4687acff406acad0",
+      "windows": 25,
+      "last_command_l2_m": 0.022748239024076612,
+      "state_model_l2_m": 0.0066670205863192675,
+      "wrist_model_l2_m": 0.0061514358734712
+    },
+    {
+      "episode_id": "64e6fb788189a2cb",
+      "windows": 25,
+      "last_command_l2_m": 0.020420293308570762,
+      "state_model_l2_m": 0.006699585719034075,
+      "wrist_model_l2_m": 0.005921422587707639
+    },
+    {
+      "episode_id": "8d0937b312a41a09",
+      "windows": 30,
+      "last_command_l2_m": 0.013894602813820711,
+      "state_model_l2_m": 0.008690726308850571,
+      "wrist_model_l2_m": 0.007004376978147775
+    },
+    {
+      "episode_id": "8d9355be554f65fb",
+      "windows": 29,
+      "last_command_l2_m": 0.029512240440975144,
+      "state_model_l2_m": 0.006988047660280276,
+      "wrist_model_l2_m": 0.0071502276656121525
+    },
+    {
+      "episode_id": "949558a620cfe8c8",
+      "windows": 34,
+      "last_command_l2_m": 0.014653581064294485,
+      "state_model_l2_m": 0.004854901948847863,
+      "wrist_model_l2_m": 0.004505502486341249
+    },
+    {
+      "episode_id": "96c63b39f816156c",
+      "windows": 21,
+      "last_command_l2_m": 0.030297174503565266,
+      "state_model_l2_m": 0.006333073240793532,
+      "wrist_model_l2_m": 0.006251452335466941
+    },
+    {
+      "episode_id": "9d85af6331307798",
+      "windows": 26,
+      "last_command_l2_m": 0.019155216630434343,
+      "state_model_l2_m": 0.010577034478326542,
+      "wrist_model_l2_m": 0.01035662405551053
+    },
+    {
+      "episode_id": "b49d475209442188",
+      "windows": 48,
+      "last_command_l2_m": 0.014873731976895973,
+      "state_model_l2_m": 0.005074982347044473,
+      "wrist_model_l2_m": 0.005240906481049024
+    },
+    {
+      "episode_id": "cd1b57b924c051ad",
+      "windows": 15,
+      "last_command_l2_m": 0.012441700548758186,
+      "state_model_l2_m": 0.0064580989225457115,
+      "wrist_model_l2_m": 0.007506593293510377
+    },
+    {
+      "episode_id": "d7b06ce17d7cafd7",
+      "windows": 35,
+      "last_command_l2_m": 0.016794449280765938,
+      "state_model_l2_m": 0.010555940400809049,
+      "wrist_model_l2_m": 0.010651797568425537
+    },
+    {
+      "episode_id": "e96f497e88e0fd37",
+      "windows": 11,
+      "last_command_l2_m": 0.022616909774528307,
+      "state_model_l2_m": 0.01080162698318335,
+      "wrist_model_l2_m": 0.01086176294748756
+    },
+    {
+      "episode_id": "e9fcafa52be8e326",
+      "windows": 44,
+      "last_command_l2_m": 0.016425681090454572,
+      "state_model_l2_m": 0.006531050965846093,
+      "wrist_model_l2_m": 0.005681548794117672
+    },
+    {
+      "episode_id": "eff9ce159d36cba8",
+      "windows": 37,
+      "last_command_l2_m": 0.013072780934663028,
+      "state_model_l2_m": 0.012971366664419908,
+      "wrist_model_l2_m": 0.013142028467956226
+    },
+    {
+      "episode_id": "f9dbda0583a19194",
+      "windows": 48,
+      "last_command_l2_m": 0.011767292968229981,
+      "state_model_l2_m": 0.007325131936037603,
+      "wrist_model_l2_m": 0.007267439895561741
+    }
+  ]
+}

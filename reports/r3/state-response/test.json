@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "model": "state-response",
+    "protocol_kind": "research_protocol",
+    "started": "2026-12-03T16:28:41.432619+08:00",
+    "ended": "2026-12-03T16:28:49.446670+08:00",
+    "seed": 37,
+    "updates": 800,
+    "batch": 64,
+    "selection_step": 800,
+    "validation_normalized_mse": 0.021689780510795082,
+    "train_windows": 22992,
+    "validation_windows": 436,
+    "test_windows": 618,
+    "test_episodes": 16,
+    "metrics_macro_episode": {
+      "normalized_mse": 0.027155503358408772,
+      "translation_l2_m": 0.007710023934958005,
+      "hold_translation_l2_m": 0.03782389866625446
+    },
+    "gpu_peak_allocated_MiB": 17.966796875,
+    "gpu_peak_reserved_MiB": 22.0,
+    "rss_peak_MiB": 1162.8828125,
+    "elapsed_s": 8.01434001326561,
+    "parameter_count": 50891,
+    "closed_loop_success": null
+  },
+  "episodes": [
+    {
+      "episode_id": "1ed2ab2b586b38a5",
+      "windows": 142,
+      "normalized_mse": 0.030848973298906086,
+      "translation_l2_m": 0.007616945751450798,
+      "hold_translation_l2_m": 0.02896739613431275
+    },
+    {
+      "episode_id": "2428594dd7dc4e62",
+      "windows": 48,
+      "normalized_mse": 0.009458170088691986,
+      "translation_l2_m": 0.005214849045538965,
+      "hold_translation_l2_m": 0.02742155387124967
+    },
+    {
+      "episode_id": "4687acff406acad0",
+      "windows": 25,
+      "normalized_mse": 0.013914466138230637,
+      "translation_l2_m": 0.0066670205863192675,
+      "hold_translation_l2_m": 0.0492477285116911
+    },
+    {
+      "episode_id": "64e6fb788189a2cb",
+      "windows": 25,
+      "normalized_mse": 0.015606861333362759,
+      "translation_l2_m": 0.006699585719034075,
+      "hold_translation_l2_m": 0.037384550916031004
+    },
+    {
+      "episode_id": "8d0937b312a41a09",
+      "windows": 30,
+      "normalized_mse": 0.027653385205970455,
+      "translation_l2_m": 0.008690726308850571,
+      "hold_translation_l2_m": 0.025717435853645536
+    },
+    {
+      "episode_id": "8d9355be554f65fb",
+      "windows": 29,
+      "normalized_mse": 0.020949851567977396,
+      "translation_l2_m": 0.006988047660280276,
+      "hold_translation_l2_m": 0.05626905266323994
+    },
+    {
+      "episode_id": "949558a620cfe8c8",
+      "windows": 34,
+      "normalized_mse": 0.008352519982401966,
+      "translation_l2_m": 0.004854901948847863,
+      "hold_translation_l2_m": 0.02994088939843042
+    },
+    {
+      "episode_id": "96c63b39f816156c",
+      "windows": 21,
+      "normalized_mse": 0.013929022448359146,
+      "translation_l2_m": 0.006333073240793532,
+      "hold_translation_l2_m": 0.06605840802824657
+    },
+    {
+      "episode_id": "9d85af6331307798",
+      "windows": 26,
+      "normalized_mse": 0.035937699510563664,
+      "translation_l2_m": 0.010577034478326542,
+      "hold_translation_l2_m": 0.04286358870852452
+    },
+    {
+      "episode_id": "b49d475209442188",
+      "windows": 48,
+      "normalized_mse": 0.008156402918151192,
+      "translation_l2_m": 0.005074982347044473,
+      "hold_translation_l2_m": 0.028070068204518368
+    },
+    {
+      "episode_id": "cd1b57b924c051ad",
+      "windows": 15,
+      "normalized_mse": 0.01585710703705748,
+      "translation_l2_m": 0.0064580989225457115,
+      "hold_translation_l2_m": 0.03920943015255034
+    },
+    {
+      "episode_id": "d7b06ce17d7cafd7",
+      "windows": 35,
+      "normalized_mse": 0.041051383003858584,
+      "translation_l2_m": 0.010555940400809049,
+      "hold_translation_l2_m": 0.04532209737731137
+    },
+    {
+      "episode_id": "e96f497e88e0fd37",
+      "windows": 11,
+      "normalized_mse": 0.0590834412088787,
+      "translation_l2_m": 0.01080162698318335,
+      "hold_translation_l2_m": 0.03792560427576642
+    },
+    {
+      "episode_id": "e9fcafa52be8e326",
+      "windows": 44,
+      "normalized_mse": 0.016185477682897312,
+      "translation_l2_m": 0.006531050965846093,
+      "hold_translation_l2_m": 0.029608128952118437
+    },
+    {
+      "episode_id": "eff9ce159d36cba8",
+      "windows": 37,
+      "normalized_mse": 0.10047372251692405,
+      "translation_l2_m": 0.012971366664419908,
+      "hold_translation_l2_m": 0.03050847587326496
+    },
+    {
+      "episode_id": "f9dbda0583a19194",
+      "windows": 48,
+      "normalized_mse": 0.017029569792309,
+      "translation_l2_m": 0.007325131936037603,
+      "hold_translation_l2_m": 0.030667969739170076
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "registration": "a new prospective endpoint, recorded before fitting either one-step model",
+  "reason": "The pinned Franka velocity-mode adapter computes each absolute setpoint using the measured pose at that same tick. The previously registered eight-step study conditions on a retrospectively known sequence of realized absolute setpoints. It remains a tracking diagnostic.",
+  "original_protocol": "configs/r3/protocol.json",
+  "original_results_seen": "the separate eight-step task had already used this site split; inherited test sites are not newly blinded",
+  "experiment_ids": [
+    "R3-state-command1",
+    "R3-wrist-command1",
+    "R3-affine-command1"
+  ],
+  "candidate": "absolute Cartesian pose (m, orientation rows) and normalized gripper supplied at decision time t only, held constant over the single control interval",
+  "observations": "two measured state frames through t, optional two wrist RGB frames through t; even if the setpoint at t is composed using state[t], this uses only contemporaneous information",
+  "future_data": "only measured XYZ at t+1 is the target; neither future measurements nor commands issued after t are accessed by model input",
+  "eligible": "all 100, including failures",
+  "split": "identical complete-site manifests; 70/14/16",
+  "seed": 37,
+  "updates": 800,
+  "batch": 64,
+  "checkpoint_interval": 200,
+  "learning_rate": 0.001,
+  "normalization": "training windows only",
+  "selection": "lowest validation episode macro normalized XYZ MSE, validation every 200 updates",
+  "holdout": "one evaluation of the new endpoint at selected checkpoints using t=1,9,...; mean EUCLIDEAN translation error for each complete episode. Retain point and reference scores for each episode",
+  "fixed_references": [
+    "hold current pose",
+    "predict next pose as current absolute setpoint",
+    "training-only least-squares affine model on intercept, current Cartesian setpoint minus measured origin, last measured Cartesian displacement"
+  ],
+  "causality_check": "mutating all recorded states, RGB and realized commands AFTER decision t must leave numerical and visual inputs unchanged while the output target changes",
+  "hardware_transfer": null,
+  "closed_loop_success": null
+}

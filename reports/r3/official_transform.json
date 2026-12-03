@@ -1,0 +1,157 @@
+{
+  "tfds_builder": "r2d2_faceblur",
+  "tfds_version": "1.0.0",
+  "tfds_split_records": 100,
+  "tfds_first_observation_shapes": {
+    "cartesian_position": [
+      6
+    ],
+    "exterior_image_1_left": [
+      180,
+      320,
+      3
+    ],
+    "exterior_image_2_left": [
+      180,
+      320,
+      3
+    ],
+    "gripper_position": [
+      1
+    ],
+    "joint_position": [
+      7
+    ],
+    "wrist_image_left": [
+      180,
+      320,
+      3
+    ]
+  },
+  "official_module_file_sha256": "97c26f0cae681f9f48e0a040872451d080a54be3bcbbbb5d86466b778519de3c",
+  "octo_chunk_git_blob": "9582aae16d7f821b08ddc3b476a9ade77b9f9cb0",
+  "actual_trajectory_length": 166,
+  "real_official_first_path_success": true,
+  "absolute_action_conversion_max_error_vs_official": 5.960464477539063e-08,
+  "command_dim": 10,
+  "official_mapped_cameras": {
+    "camera/image/varied_camera_1_left_image": "exterior_image_1_left",
+    "camera/image/varied_camera_2_left_image": "exterior_image_2_left"
+  },
+  "windows": {
+    "0": {
+      "observation_indices": [
+        0,
+        0
+      ],
+      "observation_valid": [
+        false,
+        true
+      ],
+      "mapped_action_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rgb_output_keys": [
+        "camera/image/varied_camera_1_left_image",
+        "camera/image/varied_camera_2_left_image"
+      ],
+      "rgb_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    "8": {
+      "observation_indices": [
+        7,
+        8
+      ],
+      "observation_valid": [
+        true,
+        true
+      ],
+      "mapped_action_indices": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "rgb_output_keys": [
+        "camera/image/varied_camera_1_left_image",
+        "camera/image/varied_camera_2_left_image"
+      ],
+      "rgb_min_max": [
+        0.0,
+        1.0
+      ]
+    },
+    "165": {
+      "observation_indices": [
+        164,
+        165
+      ],
+      "observation_valid": [
+        true,
+        true
+      ],
+      "mapped_action_indices": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "rgb_output_keys": [
+        "camera/image/varied_camera_1_left_image",
+        "camera/image/varied_camera_2_left_image"
+      ],
+      "rgb_min_max": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "official_success_filter_matches": 81,
+  "eligible_after_language_filter": 46,
+  "tensorflow": "2.19.0",
+  "tfds": "4.9.9",
+  "clock_timestamps_in_rlds": false,
+  "time_alignment_scope": "TFDS loader and native transforms on first episode; predicate applied to release-identical public path segments for each of 100 audited records."
+}

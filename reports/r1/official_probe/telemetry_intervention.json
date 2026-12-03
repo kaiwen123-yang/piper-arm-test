@@ -1,0 +1,55 @@
+{
+  "backend": "MJX JAX CPU for both members in same batch",
+  "release_sha256": "ab62e141700fa67230170f758a79dc15ef24ff264d8669ba61a3b0d745c30acd",
+  "intervention_from_input_row": 24,
+  "current_offset_mA": 75.0,
+  "all_other_csv_fields_fixed": true,
+  "open_loop_commands_identical": true,
+  "results": [
+    {
+      "episode": "pick_place_no_force",
+      "steps": 893,
+      "prefix_max_abs_joint": 0.0,
+      "prefix_max_abs_force": 0.0,
+      "affected_arm_mean_abs_deg": 1.6004875898361206,
+      "affected_finger_mean_abs_mm": 0.2050231546163559,
+      "affected_Fz_mean_abs_N": 0.03165999799966812
+    },
+    {
+      "episode": "pick_place_object_200g",
+      "steps": 696,
+      "prefix_max_abs_joint": 0.0,
+      "prefix_max_abs_force": 0.0,
+      "affected_arm_mean_abs_deg": 1.6059411764144897,
+      "affected_finger_mean_abs_mm": 0.4136946499347687,
+      "affected_Fz_mean_abs_N": 1.0952563285827637
+    },
+    {
+      "episode": "pick_place_object_300g",
+      "steps": 755,
+      "prefix_max_abs_joint": 0.0,
+      "prefix_max_abs_force": 0.0,
+      "affected_arm_mean_abs_deg": 1.442978024482727,
+      "affected_finger_mean_abs_mm": 0.49541616439819336,
+      "affected_Fz_mean_abs_N": 0.3913271129131317
+    },
+    {
+      "episode": "pick_place_object_400g",
+      "steps": 788,
+      "prefix_max_abs_joint": 0.0,
+      "prefix_max_abs_force": 0.0,
+      "affected_arm_mean_abs_deg": 1.6033596992492676,
+      "affected_finger_mean_abs_mm": 0.513200581073761,
+      "affected_Fz_mean_abs_N": 0.4842613637447357
+    },
+    {
+      "episode": "pick_place_object_500g",
+      "steps": 718,
+      "prefix_max_abs_joint": 0.0,
+      "prefix_max_abs_force": 0.0,
+      "affected_arm_mean_abs_deg": 2.1774227619171143,
+      "affected_finger_mean_abs_mm": 0.24604538083076477,
+      "affected_Fz_mean_abs_N": 0.499997615814209
+    }
+  ]
+}

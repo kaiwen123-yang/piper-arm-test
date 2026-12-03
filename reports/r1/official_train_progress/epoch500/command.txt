@@ -1,0 +1,1 @@
+bash scripts/eval_pick_place.sh /root/autodl-tmp/piper-round01/runs/r1/scratch_e00500/omx_official_scratch_epoch000500.pkl 0 

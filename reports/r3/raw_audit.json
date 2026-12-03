@@ -1,0 +1,327 @@
+[
+  {
+    "episode_id": "6be574ca56172e3d",
+    "lab": "AUTOLab",
+    "outcome_from_path": "failure",
+    "metadata_success": false,
+    "hdf5_success": false,
+    "raw_frames": 221,
+    "skip_action_frames": 84,
+    "step_start_delta_ms": {
+      "min": 69.0,
+      "median": 70.0,
+      "p95": 72.04999999999998,
+      "max": 73.0
+    },
+    "control_minus_robot_read_end_ms": {
+      "min": 60.0,
+      "median": 63.0,
+      "p95": 65.0,
+      "max": 66.0
+    },
+    "robot_read_ends_after_policy_start_count": 0,
+    "command_minus_measured_xyz_l2_m": {
+      "min": 1.3657139822709083e-06,
+      "median": 0.012602972889299052,
+      "p95": 0.07210150322599938,
+      "max": 0.08589173695649696
+    },
+    "cameras": {
+      "wrist": {
+        "camera_type_values": [
+          0
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": true,
+        "control_minus_frame_received_ms": {
+          "min": 63.0,
+          "median": 81.0,
+          "p95": 91.0,
+          "max": 94.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      },
+      "exterior_1": {
+        "camera_type_values": [
+          1
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": false,
+        "control_minus_frame_received_ms": {
+          "min": 63.0,
+          "median": 82.0,
+          "p95": 93.0,
+          "max": 96.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      },
+      "exterior_2": {
+        "camera_type_values": [
+          1
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": false,
+        "control_minus_frame_received_ms": {
+          "min": 62.0,
+          "median": 81.0,
+          "p95": 92.0,
+          "max": 95.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      }
+    },
+    "telemetry_fields_present": [
+      "joint_torques_computed",
+      "joint_positions",
+      "joint_velocities"
+    ],
+    "actuator_execution_ack_time": null
+  },
+  {
+    "episode_id": "4ab6af24ecb68389",
+    "lab": "AUTOLab",
+    "outcome_from_path": "success",
+    "metadata_success": true,
+    "hdf5_success": true,
+    "raw_frames": 472,
+    "skip_action_frames": 55,
+    "step_start_delta_ms": {
+      "min": 69.0,
+      "median": 71.0,
+      "p95": 72.0,
+      "max": 74.0
+    },
+    "control_minus_robot_read_end_ms": {
+      "min": 58.0,
+      "median": 63.0,
+      "p95": 65.0,
+      "max": 66.0
+    },
+    "robot_read_ends_after_policy_start_count": 0,
+    "command_minus_measured_xyz_l2_m": {
+      "min": 3.78442558622369e-07,
+      "median": 0.015857148686584797,
+      "p95": 0.05059018059478161,
+      "max": 0.0701773945146685
+    },
+    "cameras": {
+      "wrist": {
+        "camera_type_values": [
+          0
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": true,
+        "control_minus_frame_received_ms": {
+          "min": 67.0,
+          "median": 82.0,
+          "p95": 92.0,
+          "max": 96.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      },
+      "exterior_1": {
+        "camera_type_values": [
+          1
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": false,
+        "control_minus_frame_received_ms": {
+          "min": 69.0,
+          "median": 82.0,
+          "p95": 93.0,
+          "max": 95.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      },
+      "exterior_2": {
+        "camera_type_values": [
+          1
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": false,
+        "control_minus_frame_received_ms": {
+          "min": 68.0,
+          "median": 82.0,
+          "p95": 93.0,
+          "max": 96.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      }
+    },
+    "telemetry_fields_present": [
+      "joint_torques_computed",
+      "joint_positions",
+      "joint_velocities"
+    ],
+    "actuator_execution_ack_time": null
+  },
+  {
+    "episode_id": "8743ef7e93c4001a",
+    "lab": "RAIL",
+    "outcome_from_path": "success",
+    "metadata_success": true,
+    "hdf5_success": true,
+    "raw_frames": 167,
+    "skip_action_frames": 13,
+    "step_start_delta_ms": {
+      "min": 70.0,
+      "median": 71.0,
+      "p95": 72.0,
+      "max": 74.0
+    },
+    "control_minus_robot_read_end_ms": {
+      "min": 60.0,
+      "median": 63.0,
+      "p95": 65.0,
+      "max": 66.0
+    },
+    "robot_read_ends_after_policy_start_count": 0,
+    "command_minus_measured_xyz_l2_m": {
+      "min": 8.796611841014436e-06,
+      "median": 0.018670752320479447,
+      "p95": 0.057413059318862654,
+      "max": 0.0674174535474608
+    },
+    "cameras": {
+      "wrist": {
+        "camera_type_values": [
+          0
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": true,
+        "control_minus_frame_received_ms": {
+          "min": 58.0,
+          "median": 80.0,
+          "p95": 91.69999999999999,
+          "max": 96.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      },
+      "exterior_1": {
+        "camera_type_values": [
+          1
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": false,
+        "control_minus_frame_received_ms": {
+          "min": 56.0,
+          "median": 81.0,
+          "p95": 92.69999999999999,
+          "max": 98.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      },
+      "exterior_2": {
+        "camera_type_values": [
+          1
+        ],
+        "matched_extrinsics_field": true,
+        "gripper_offset_field": false,
+        "control_minus_frame_received_ms": {
+          "min": 59.0,
+          "median": 79.0,
+          "p95": 92.69999999999999,
+          "max": 101.0
+        },
+        "frame_received_minus_estimated_capture_ms": {
+          "min": 41.0,
+          "median": 41.0,
+          "p95": 41.0,
+          "max": 41.0
+        },
+        "frame_available_after_policy_start_count": 0
+      }
+    },
+    "telemetry_fields_present": [
+      "joint_torques_computed",
+      "joint_positions",
+      "joint_velocities"
+    ],
+    "actuator_execution_ack_time": null,
+    "rlds_alignment": {
+      "action_dict/cartesian_position": {
+        "raw": "action/cartesian_position",
+        "rlds_frames": 166,
+        "raw_frames": 167,
+        "absolute_error_max_same_index": 1.1872191363337947e-07,
+        "absolute_error_max_raw_one_later": 6.2776308560665885
+      },
+      "action_dict/cartesian_velocity": {
+        "raw": "action/cartesian_velocity",
+        "rlds_frames": 166,
+        "raw_frames": 167,
+        "absolute_error_max_same_index": 2.779876862035735e-08,
+        "absolute_error_max_raw_one_later": 0.2521921396255493
+      },
+      "action_dict/gripper_position": {
+        "raw": "action/gripper_position",
+        "rlds_frames": 166,
+        "raw_frames": 167,
+        "absolute_error_max_same_index": 2.882152527750037e-08,
+        "absolute_error_max_raw_one_later": 0.25
+      },
+      "observation/cartesian_position": {
+        "raw": "observation/robot_state/cartesian_position",
+        "rlds_frames": 166,
+        "raw_frames": 167,
+        "absolute_error_max_same_index": 1.1681040623656713e-07,
+        "absolute_error_max_raw_one_later": 6.275799114424994
+      },
+      "observation/gripper_position": {
+        "raw": "observation/robot_state/gripper_position",
+        "rlds_frames": 166,
+        "raw_frames": 167,
+        "absolute_error_max_same_index": 2.8910337901422167e-08,
+        "absolute_error_max_raw_one_later": 0.09691627781783141
+      }
+    }
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "registered": "before optimization; independently grouped offline pilot",
+  "base_commit": "79105ea",
+  "seed": 37,
+  "split": {
+    "group": "collection lab; keep all recordings from each public site together",
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "method": "greedy normalized squared deviation of both complete and official-eligible episode counts from target, with descending group counts and SHA-256 tie-break seeded 37",
+    "near_duplicate": "exact SHA-256 on rounded command and measured state arrays across episodes; abort on duplicate"
+  },
+  "native": {
+    "experiment_id": "R3-native-ext",
+    "protocol_kind": "research_protocol",
+    "upstream": "droid_policy_learning@9a29c832b4c81bf38401111f5e4cdddaca217581",
+    "camera_sources": [
+      "exterior_image_1_left",
+      "exterior_image_2_left"
+    ],
+    "after_decode": "two RGB sources 128x128",
+    "success_and_labeled_only": true,
+    "window": 2,
+    "future_action_window": 15,
+    "absolute_action_dimensions": 10,
+    "method": "native DiffusionPolicyUNet train_on_batch + 10-step DDIM, official observation generator settings, grouped research evaluation",
+    "updates": 256,
+    "batch": 4,
+    "checkpoint_interval": 64,
+    "selection": "unweighted mean validation episode normalized action MSE on returned 8-command horizon; common random noise per checkpoint",
+    "evaluation_stride": 16,
+    "learning_rate": 0.0001,
+    "noise_samples": 8
+  },
+  "wrist": {
+    "experiment_id": "R3-wrist-policy",
+    "protocol_kind": "research_protocol",
+    "source_key": "steps/observation/wrist_image_left",
+    "mapped_key": "wrist_rgb",
+    "shape": "2x3x64x64 uint8 -> float32 divided by 255",
+    "state": "2x [xyz, first two rows of rotation matrix, normalized gripper]",
+    "target": "raw action_dict cartesian_position plus gripper; encode as 10D absolute commands at [t..t+15], train residual relative to state at t",
+    "eligible": "success and language present, language not supplied to this pilot",
+    "updates": 800,
+    "batch": 64,
+    "checkpoint_interval": 200,
+    "lr": 0.001
+  },
+  "response": {
+    "experiment_ids": [
+      "R3-state-response",
+      "R3-wrist-response"
+    ],
+    "protocol_kind": "research_protocol",
+    "eligible": "all episodes, including failures and episodes without natural-language annotation",
+    "input": "state[t-1:t], optional wrist_rgb[t-1:t], proposed absolute actions[t:t+8] (8, through t+7)",
+    "target": "measured XYZ(t+8)-XYZ(t), metres",
+    "control": "hold-last-position; state+commands, matched MLP latent with masked image branch; same optimizer and sampled window stream",
+    "updates": 800,
+    "batch": 64,
+    "checkpoint_interval": 200,
+    "lr": 0.001
+  },
+  "research_selection": "minimum validation episode mean normalized MSE; model frozen before the one held-out evaluation; evaluation stride 8 from t=1, excluding padded end; metrics macro by episode",
+  "normalization": "fold-specific training data only; retain standard deviations for research and bounds for native",
+  "time_contract": "decision after observation at t; only past and current measured RGB/proprio. Future commands are supplied recorded candidate inputs for retrospective forced-response scoring. Capture/receive/available times are missing from RLDS.",
+  "hardware_transfer": null,
+  "closed_loop_success": null
+}

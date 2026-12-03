@@ -1,0 +1,38 @@
+[
+  {
+    "generation": "1710756229173035",
+    "size": "1758",
+    "md5Hash": "h3Fb7ok3KfAKTuaHtu7Ebg==",
+    "crc32c": "rBCUeg==",
+    "sha256": "f6eaffd67152e9bbd67d7071699325e9bd1bb01bbf130736f853aa2d483a32e8",
+    "name_pattern": "robotics/droid_raw/1.0.1/AUTOLab/failure/2023-07-07/Fri_Jul__7_09:45:39_2023/metadata_*.json",
+    "source_listing": "https://storage.googleapis.com/storage/v1/b/gresearch/o?prefix=robotics%2Fdroid_raw%2F1.0.1%2FAUTOLab%2Ffailure%2F2023-07-07%2FFri_Jul__7_09%3A45%3A39_2023%2Fmetadata_"
+  },
+  {
+    "name": "robotics/droid_raw/1.0.1/AUTOLab/failure/2023-07-07/Fri_Jul__7_09:45:39_2023/trajectory.h5",
+    "generation": "1710756229283371",
+    "size": "1351635",
+    "md5Hash": "PITfl9VBrd0LrgLsMAUUQw==",
+    "crc32c": "oXskrg==",
+    "sha256": "cde5237ada505c50f672ee98c54af289376cf7810294e0a2e01b34317d88597a",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_raw%2F1.0.1%2FAUTOLab%2Ffailure%2F2023-07-07%2FFri_Jul__7_09%3A45%3A39_2023%2Ftrajectory.h5?generation=1710756229283371&alt=media"
+  },
+  {
+    "generation": "1710756448086843",
+    "size": "1777",
+    "md5Hash": "hO7RdStFvE5QWXvwg6Cslg==",
+    "crc32c": "fyGyuQ==",
+    "sha256": "9db2df461c933ae30d592b8e47cbe4c2289b0924a17521ae7a22c7451edba861",
+    "name_pattern": "robotics/droid_raw/1.0.1/AUTOLab/success/2023-07-07/Fri_Jul__7_09:42:23_2023/metadata_*.json",
+    "source_listing": "https://storage.googleapis.com/storage/v1/b/gresearch/o?prefix=robotics%2Fdroid_raw%2F1.0.1%2FAUTOLab%2Fsuccess%2F2023-07-07%2FFri_Jul__7_09%3A42%3A23_2023%2Fmetadata_"
+  },
+  {
+    "name": "robotics/droid_raw/1.0.1/AUTOLab/success/2023-07-07/Fri_Jul__7_09:42:23_2023/trajectory.h5",
+    "generation": "1710756448130575",
+    "size": "2721472",
+    "md5Hash": "z46NGbh2CioW79xGVljjYg==",
+    "crc32c": "hhBoOQ==",
+    "sha256": "d292db4426cb2ea3f3b80b992fa2dfadae792e3f57b378ad9291ce82dfc10b7a",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_raw%2F1.0.1%2FAUTOLab%2Fsuccess%2F2023-07-07%2FFri_Jul__7_09%3A42%3A23_2023%2Ftrajectory.h5?generation=1710756448130575&alt=media"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "generation": "1710758953741438",
+    "size": "1782",
+    "md5Hash": "pejMzr2BhW31/hNjEw6s4w==",
+    "crc32c": "MWp0pw==",
+    "sha256": "5d69d62ee557cc6f902339390118f562f2a02b7e112380b6d58dbe39684a28ca",
+    "name_pattern": "robotics/droid_raw/1.0.1/RAIL/success/2023-04-17/Mon_Apr_17_14:48:05_2023/metadata_*.json",
+    "source_listing": "https://storage.googleapis.com/storage/v1/b/gresearch/o?prefix=robotics%2Fdroid_raw%2F1.0.1%2FRAIL%2Fsuccess%2F2023-04-17%2FMon_Apr_17_14%3A48%3A05_2023%2Fmetadata_"
+  },
+  {
+    "name": "robotics/droid_raw/1.0.1/RAIL/success/2023-04-17/Mon_Apr_17_14:48:05_2023/trajectory.h5",
+    "generation": "1710758953771654",
+    "size": "1069889",
+    "md5Hash": "yHE2UJBtfP+PE6KNr3AjHg==",
+    "crc32c": "M8Rx3A==",
+    "sha256": "a78cb687680a9fcc9fa78f7355d00203cd08173a118936d72f306657321ba864",
+    "url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_raw%2F1.0.1%2FRAIL%2Fsuccess%2F2023-04-17%2FMon_Apr_17_14%3A48%3A05_2023%2Ftrajectory.h5?generation=1710758953771654&alt=media"
+  }
+]

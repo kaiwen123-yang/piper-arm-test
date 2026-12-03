@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Each working directory owns its own outputs; the upstream entry points keep their original cwd layout.
 set -euo pipefail
-mode=${1:?release, train, best_test, best_val or final}
+mode=${1:?release, train, periodic, best_test, best_val or final}
 attempt=${2:?fresh run name}
 root=${PIPER_RESEARCH_ROOT:-/root/autodl-tmp/piper-round01}
 src="$root/upstream/neuralactuator/NeuralActuator"
@@ -33,6 +33,19 @@ case "$mode" in
              echo 'ab62e141700fa67230170f758a79dc15ef24ff264d8669ba61a3b0d745c30acd  '"$weight" | sha256sum -c -
              cmd=(bash scripts/eval_pick_place.sh "$weight" 0) ;;
     train) cmd=(bash scripts/train_pick_place.sh 0) ;;
+    periodic)
+        snapshot="$runs/${3:?frozen progress snapshot name}"
+        weight=$(python - "$snapshot" <<'PY'
+import hashlib,json,sys
+from pathlib import Path
+directory = Path(sys.argv[1])
+receipt = json.loads((directory/"checkpoint_receipt.json").read_text())
+path = directory/receipt["model"]
+assert hashlib.sha256(path.read_bytes()).hexdigest() == receipt["sha256"]
+print(path)
+PY
+)
+        cmd=(bash scripts/eval_pick_place.sh "$weight" 0) ;;
     best_test|best_val|final)
         trained="$runs/${3:?successful training run}"
         [[ "$(cat "$trained/exit_code")" = 0 ]]

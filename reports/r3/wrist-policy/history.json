@@ -1,0 +1,194 @@
+[
+  {
+    "step": 1,
+    "train_batch_normalized_mse": 0.8577146530151367
+  },
+  {
+    "step": 20,
+    "train_batch_normalized_mse": 0.84377521276474
+  },
+  {
+    "step": 40,
+    "train_batch_normalized_mse": 0.5978748202323914
+  },
+  {
+    "step": 60,
+    "train_batch_normalized_mse": 1.1202458143234253
+  },
+  {
+    "step": 80,
+    "train_batch_normalized_mse": 1.077449917793274
+  },
+  {
+    "step": 100,
+    "train_batch_normalized_mse": 0.8090219497680664
+  },
+  {
+    "step": 120,
+    "train_batch_normalized_mse": 0.9794220328330994
+  },
+  {
+    "step": 140,
+    "train_batch_normalized_mse": 0.9099130630493164
+  },
+  {
+    "step": 160,
+    "train_batch_normalized_mse": 0.8515640497207642
+  },
+  {
+    "step": 180,
+    "train_batch_normalized_mse": 0.7352472543716431
+  },
+  {
+    "step": 200,
+    "train_batch_normalized_mse": 0.7693042159080505,
+    "validation": {
+      "normalized_mse": 1.2102781827501587,
+      "translation_l2_m": 0.06895979831844073,
+      "hold_translation_l2_m": 0.07202437948018395,
+      "rotation6d_mae": 0.07571870601870596,
+      "gripper_mae": 0.1550375255602282
+    }
+  },
+  {
+    "step": 220,
+    "train_batch_normalized_mse": 1.1321979761123657
+  },
+  {
+    "step": 240,
+    "train_batch_normalized_mse": 0.5921454429626465
+  },
+  {
+    "step": 260,
+    "train_batch_normalized_mse": 0.9183686375617981
+  },
+  {
+    "step": 280,
+    "train_batch_normalized_mse": 0.625272274017334
+  },
+  {
+    "step": 300,
+    "train_batch_normalized_mse": 0.6920079588890076
+  },
+  {
+    "step": 320,
+    "train_batch_normalized_mse": 0.7941951155662537
+  },
+  {
+    "step": 340,
+    "train_batch_normalized_mse": 0.9088910222053528
+  },
+  {
+    "step": 360,
+    "train_batch_normalized_mse": 0.7505716681480408
+  },
+  {
+    "step": 380,
+    "train_batch_normalized_mse": 0.6397145390510559
+  },
+  {
+    "step": 400,
+    "train_batch_normalized_mse": 0.6160728335380554,
+    "validation": {
+      "normalized_mse": 1.4536844527634702,
+      "translation_l2_m": 0.07166386550729423,
+      "hold_translation_l2_m": 0.07202437948018395,
+      "rotation6d_mae": 0.08599455735279739,
+      "gripper_mae": 0.15836753732446496
+    }
+  },
+  {
+    "step": 420,
+    "train_batch_normalized_mse": 0.6745476722717285
+  },
+  {
+    "step": 440,
+    "train_batch_normalized_mse": 0.7801433205604553
+  },
+  {
+    "step": 460,
+    "train_batch_normalized_mse": 0.5698656439781189
+  },
+  {
+    "step": 480,
+    "train_batch_normalized_mse": 0.5048128366470337
+  },
+  {
+    "step": 500,
+    "train_batch_normalized_mse": 0.572288453578949
+  },
+  {
+    "step": 520,
+    "train_batch_normalized_mse": 0.5002924799919128
+  },
+  {
+    "step": 540,
+    "train_batch_normalized_mse": 0.5192055106163025
+  },
+  {
+    "step": 560,
+    "train_batch_normalized_mse": 0.5436985492706299
+  },
+  {
+    "step": 580,
+    "train_batch_normalized_mse": 0.6139745116233826
+  },
+  {
+    "step": 600,
+    "train_batch_normalized_mse": 0.6093923449516296,
+    "validation": {
+      "normalized_mse": 1.5639046215993464,
+      "translation_l2_m": 0.07583213456830366,
+      "hold_translation_l2_m": 0.07202437948018395,
+      "rotation6d_mae": 0.0907063727233483,
+      "gripper_mae": 0.17007496789480442
+    }
+  },
+  {
+    "step": 620,
+    "train_batch_normalized_mse": 0.7065489292144775
+  },
+  {
+    "step": 640,
+    "train_batch_normalized_mse": 0.5606622695922852
+  },
+  {
+    "step": 660,
+    "train_batch_normalized_mse": 0.6831132769584656
+  },
+  {
+    "step": 680,
+    "train_batch_normalized_mse": 0.43447762727737427
+  },
+  {
+    "step": 700,
+    "train_batch_normalized_mse": 0.5377071499824524
+  },
+  {
+    "step": 720,
+    "train_batch_normalized_mse": 0.699957549571991
+  },
+  {
+    "step": 740,
+    "train_batch_normalized_mse": 0.5755510926246643
+  },
+  {
+    "step": 760,
+    "train_batch_normalized_mse": 0.5052474141120911
+  },
+  {
+    "step": 780,
+    "train_batch_normalized_mse": 0.4519791603088379
+  },
+  {
+    "step": 800,
+    "train_batch_normalized_mse": 0.441692978143692,
+    "validation": {
+      "normalized_mse": 1.6816341715633651,
+      "translation_l2_m": 0.08159624089340783,
+      "hold_translation_l2_m": 0.07202437948018395,
+      "rotation6d_mae": 0.09517120051430743,
+      "gripper_mae": 0.17643442677282078
+    }
+  }
+]
