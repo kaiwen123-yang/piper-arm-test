@@ -1,0 +1,52 @@
+{
+  "date_local": "2026-12-03T15:50:34+08:00",
+  "source_revision": "79105ea30c65ed95a543468909c2fbec8c3d89ba",
+  "gpu": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": "12.0",
+    "visible_count": 1,
+    "memory_total_MiB": 97887,
+    "memory_used_MiB": 6032,
+    "util_pct": 11,
+    "driver": "595.58.03",
+    "driver_cuda": "13.2",
+    "base_torch": "2.8.0+cu128",
+    "base_torch_cuda_tensor_test": true
+  },
+  "cpu": {
+    "host_model": "Intel Xeon Platinum 8470Q",
+    "host_logical": 208,
+    "cgroup_cpu_max": "2500000 100000"
+  },
+  "memory": {
+    "cgroup_limit_bytes": 128849018880,
+    "anonymous_bytes_at_1551": 14765903872,
+    "file_cache_bytes_at_1551": 99064258560,
+    "oom_kills_at_start": 0
+  },
+  "storage": {
+    "data_initial_GiB_available_df_h": 889,
+    "data_used_GiB_df_h": 462,
+    "overlay_size_GiB": 30,
+    "shm_size_GiB": 60
+  },
+  "isolation": {
+    "preexisting_other_tmux_sessions": 2,
+    "preexisting_project_sessions": 0,
+    "other_processes_sampled": "active compute plus graphics",
+    "repo": "/root/autodl-tmp/piper-arm-test",
+    "external": "/root/autodl-tmp/piper-round01"
+  },
+  "commands": [
+    "nvidia-smi",
+    "nvidia-smi --query-gpu=name,driver_version,compute_cap,memory.total,memory.used,utilization.gpu --format=csv",
+    "cat /sys/fs/cgroup/{cpu.max,memory.max,memory.current,memory.events,memory.stat}",
+    "df -h / /root/autodl-tmp /dev/shm",
+    "lscpu",
+    "free -h",
+    "tmux ls",
+    "git status --short --branch",
+    "git log -1 --format=%H",
+    "/root/miniconda3/bin/python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.zeros(1, device=\"cuda\"))'"
+  ]
+}

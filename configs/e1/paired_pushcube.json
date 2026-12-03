@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "protocol_kind": "research_protocol",
+  "upstream": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "gate": "Frozen R2 RGB policy, formal reset evaluation including a complete final success; matching seed/actions/initial geometry verified before comparisons.",
+  "env": "PushCube-v1",
+  "robot": "panda",
+  "backend": "physx_cpu",
+  "control": "pd_ee_delta_pos",
+  "control_steps": 100,
+  "action_source": "r2/formal/episodes/seed-{seed}.npz, field action; all first 20 registered seeds including failures",
+  "development_seeds": [
+    57000,
+    57001,
+    57002,
+    57003,
+    57004,
+    57005,
+    57006,
+    57007,
+    57008,
+    57009
+  ],
+  "test_seeds": [
+    57010,
+    57011,
+    57012,
+    57013,
+    57014,
+    57015,
+    57016,
+    57017,
+    57018,
+    57019
+  ],
+  "initial_tolerance": 0.000001,
+  "conditions": [
+    [
+      "nominal",
+      "none",
+      1
+    ],
+    [
+      "repeat",
+      "none",
+      1
+    ],
+    [
+      "mass_low",
+      "mass",
+      0.5
+    ],
+    [
+      "mass_high",
+      "mass",
+      3
+    ],
+    [
+      "friction_low",
+      "friction",
+      0.4
+    ],
+    [
+      "friction_high",
+      "friction",
+      1.8
+    ],
+    [
+      "stiffness_low",
+      "stiffness",
+      0.6
+    ],
+    [
+      "stiffness_high",
+      "stiffness",
+      1.4
+    ],
+    [
+      "damping_low",
+      "damping",
+      0.6
+    ],
+    [
+      "damping_high",
+      "damping",
+      1.4
+    ]
+  ],
+  "candidates": [
+    1,
+    0.7,
+    1.3
+  ],
+  "candidate_rule": "From action 25, multiply only strictly positive normalized x commands by the scalar then clip to [-1,1]. All other action components and steps retain the nominal command. Repeat control uses scalar 1 only.",
+  "wrist": "128x128 RGB, 90-degree FOV; fixed transforms panda_hand -> camera_base_link -> camera_link from panda_v3 URDF, optical sensor only on official panda_v2 articulation",
+  "control_criterion": "Minimum mean terminal planar goal distance across the first ten seeds, ties in configured candidate order. Choose separately per known condition and also once pooled equally across the nine conditions. Evaluate both unchanged on the remaining ten seeds. Each compared choice executes one 100-step sequence per test case.",
+  "observability": "For each single factor classify low vs high from wrist RGB alone, proprioception alone, both, and wrist frame zero. Fit standardized ridge least squares (+1/-1; alpha=10) on development seeds. Test on disjoint seeds. Compare homologous RGB-blue mask features, no simulator state or graphical annotations in wrist inputs. Fixed captures 0,10,...,60. Report balanced accuracy and paired ordering; initial-only ties get half credit.",
+  "resampling": "Experiment seed is unit. 5000 paired bootstrap resamples, random seed 1203. Four factor comparisons are exploratory.",
+  "budget": "20 seeds x (9 physical conditions x 3 action candidates + 1 identical nominal repeat) = 560 naturally integrated 100-step episodes. No exploration with the physical arm."
+}
