@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "plan_date": "2026-12-03",
+  "repository": "kaiwen123-yang/piper-arm-test",
+  "current_execution_scope": [
+    "P0",
+    "R1",
+    "R2",
+    "R3",
+    "E1"
+  ],
+  "initialization_only_so_far": true,
+  "protocol_kinds": [
+    "official_reproduction",
+    "research_protocol",
+    "hardware_transfer"
+  ],
+  "first_round_physical_robot_motion": false,
+  "wall_clock_kill_deadline": null,
+  "first_round_evaluation_proposal": {
+    "initial_diagnostic_episodes": 20,
+    "expanded_nominal_episodes": 100,
+    "main_comparison_training_seeds": 3,
+    "note": "项目建议预算；首轮可为单种子预实验。不是T-RO硬门槛；实际运行前登记并保持冻结。"
+  },
+  "stages": [
+    {
+      "id": "P0",
+      "name": "环境与数据准备",
+      "status": "planned",
+      "depends_on": [],
+      "expected_evidence": [
+        "environment_facts",
+        "source_lock",
+        "data_manifest",
+        "resource_measurement"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "R1",
+      "name": "NeuralActuator复现",
+      "status": "planned",
+      "depends_on": [
+        "P0"
+      ],
+      "expected_evidence": [
+        "official_training_and_eval",
+        "causal_baseline",
+        "protocol_deviations"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "R2",
+      "name": "名义任务与DP视觉策略",
+      "status": "planned",
+      "depends_on": [
+        "P0"
+      ],
+      "expected_evidence": [
+        "trained_policy",
+        "episode_metrics",
+        "complete_success_and_failure_videos"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "R3",
+      "name": "DROID数据与真实视觉学习",
+      "status": "planned",
+      "depends_on": [
+        "P0"
+      ],
+      "expected_evidence": [
+        "causal_data_contract",
+        "small_learning_run",
+        "heldout_offline_metrics"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "E1",
+      "name": "物理信号与收益空间",
+      "status": "planned",
+      "depends_on": [
+        "R2"
+      ],
+      "expected_evidence": [
+        "paired_response_curves",
+        "observability_evidence",
+        "control_improvement_space"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "R4",
+      "name": "视觉世界模型与规划复现",
+      "status": "planned",
+      "depends_on": [
+        "P0"
+      ],
+      "expected_evidence": [
+        "pretrained_planning",
+        "world_model_training",
+        "bounded_interaction_accounting"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "E2",
+      "name": "历史适应与结构比较",
+      "status": "planned",
+      "depends_on": [
+        "R1",
+        "R2",
+        "E1"
+      ],
+      "expected_evidence": [
+        "matched_baselines",
+        "unknown_condition_adaptation"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "E3",
+      "name": "模型与策略共同设计",
+      "status": "planned",
+      "depends_on": [
+        "E2"
+      ],
+      "expected_evidence": [
+        "simple_composition_baseline",
+        "joint_method_control_results"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "E4",
+      "name": "泛化与贡献证据",
+      "status": "planned",
+      "depends_on": [
+        "E3"
+      ],
+      "expected_evidence": [
+        "multi_task_transfer",
+        "ablation",
+        "uncertainty_and_failures"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "H1",
+      "name": "Piper实机迁移",
+      "status": "planned",
+      "depends_on": [
+        "E2"
+      ],
+      "expected_evidence": [
+        "hardware_calibration",
+        "real_closed_loop_comparisons"
+      ],
+      "actual_metrics": null
+    },
+    {
+      "id": "H2",
+      "name": "NX部署验证",
+      "status": "planned",
+      "depends_on": [
+        "H1"
+      ],
+      "expected_evidence": [
+        "end_to_end_latency",
+        "closed_loop_performance"
+      ],
+      "actual_metrics": null
+    }
+  ],
+  "resource_policy": "三路分工，GPU并发依完整训练/评估峰值与吞吐；不影响其他项目。",
+  "goal": "有限示范与交互历史下，未知物理条件的动作后果预测、快速适应和连续视觉操作。"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-03",
+  "status": "source_verified_not_execution_verified",
+  "repositories": [
+    {
+      "id": "neuralactuator",
+      "repository": "Frank-ZY-Dou/Dynamics-Modeling",
+      "commit": "541a93aac4368e73883e86a51f31a7add6bde059",
+      "subdirectory": "NeuralActuator",
+      "role": "R1",
+      "note": "OMX pick_place首轮；官方验证/选模问题见专项文档"
+    },
+    {
+      "id": "maniskill",
+      "repository": "haosulab/ManiSkill",
+      "commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+      "role": "R2/E1",
+      "note": "DP RGB主策略；PPO为名义参考；匹配具体demo版本"
+    },
+    {
+      "id": "droid_platform",
+      "repository": "droid-dataset/droid",
+      "commit": "33ae6a67274f36d2e29525b86f23a56616ef43a7",
+      "role": "R3",
+      "note": "读取schema/controller；不执行Franka硬件程序"
+    },
+    {
+      "id": "droid_policy",
+      "repository": "droid-dataset/droid_policy_learning",
+      "commit": "9a29c832b4c81bf38401111f5e4cdddaca217581",
+      "role": "R3",
+      "note": "默认双外部相机；单腕变体另列"
+    },
+    {
+      "id": "octo_dependency",
+      "repository": "octo-models/octo",
+      "commit": "85b83fc19657ab407a7f56558a5384ae56fe453b",
+      "role": "R3",
+      "verification": "referenced_by_official_droid_README_not_locally_installed"
+    },
+    {
+      "id": "diffusion_policy_reference",
+      "repository": "real-stanford/diffusion_policy",
+      "commit": "5ba07ac6661db573af695b419a7947ecb704690f",
+      "role": "method_reference",
+      "note": "R2实际使用ManiSkill内的DP实现；不混称同一环境复现"
+    },
+    {
+      "id": "dino_wm",
+      "repository": "gaoyuezhou/dino_wm",
+      "commit": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+      "role": "R4",
+      "note": "冻结DINOv2预训练视觉；MPC/CEM额外sim评估与reset必须计数"
+    }
+  ],
+  "dataset_revisions": {
+    "NAD": null,
+    "DROID_RLDS": null,
+    "DROID_raw": null,
+    "ManiSkill_Demonstrations": null,
+    "DINO_WM_assets": null
+  },
+  "dataset_revision_note": "运行前记录实际revision或不可变下载对象+内容哈希。这里的null是待执行取证，不是已锁定数据。",
+  "third_party_model_dependencies_note": "DINOv2 torch.hub代码/权重等传递依赖需执行时单独锁定，不由主仓库commit自动锁住。"
+}

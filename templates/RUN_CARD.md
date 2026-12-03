@@ -1,0 +1,32 @@
+# Run card
+
+- experiment_id:
+- stage: P0 / R1 / R2 / R3 / E1 / R4 / E2 / E3 / E4 / H1 / H2
+- 中文名称与目的:
+- status: planned / running / completed / blocked / failed
+- protocol_kind: official_reproduction / research_protocol / hardware_transfer
+- hypothesis_or_question:
+- repository_commit:
+- upstream_commit:
+- environment_lock:
+- dataset_manifest_and_split:
+- normalization_source:
+- observations_available_at_inference:
+- privileged_training_or_diagnostic_labels:
+- action_semantics_controller_frequency_chunk:
+- seeds_and_initial_state_manifest:
+- training_budget_and_checkpoint_selection:
+- adaptation_budget_and_updated_parameters:
+- episode_horizon_success_definition:
+- exact_command_and_cwd:
+- start_end_time_with_timezone:
+- tmux_session_and_process:
+- resource_peak_and_throughput:
+- config_and_patch_paths:
+- raw_metrics_log_and_episode_results:
+- checkpoint_hash_and_location:
+- full_success_and_failure_video_index:
+- results: null
+- limitations_and_deviations:
+- interpretation_and_next_experiment:
+

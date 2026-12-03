@@ -1,0 +1,3012 @@
+{
+  "title": "Piper H公开数据资源与实际字段审查",
+  "checked_date": "2026-12-03",
+  "user": "kaiwen",
+  "scope": "2022—2026为主；MIT Push 2016和OmniPush 2019为明确例外。包含不同版本、工具、环境和未开放近邻资源；36不代表36个独立且可立即下载的数据集。",
+  "hardware_basis": [
+    "Piper H",
+    "官方夹爪",
+    "腕部相机",
+    "96 GB GPU显存",
+    "Jetson Orin NX 16 GB"
+  ],
+  "recommended_core": [
+    "NAD",
+    "droid_raw",
+    "S01"
+  ],
+  "contact_extension": [
+    "FMB",
+    "REASSEMBLE",
+    "rh20t"
+  ],
+  "research_boundary": "公开离线轨迹支持表征、预测和记录前缀上的适应检验；候选新动作及首次闭环需交互仿真。完整结构在同一机器人上验证，不以跨数据集分别训练替代联合模型证据。未来Piper闭环主张仍需Piper实验。",
+  "performed": [
+    "阅读论文相关方法/采集/实验章节和官方文档",
+    "阅读关键loader、转换器与采集源码",
+    "下载并检查选定小样本及元数据",
+    "整理资源与实验方案"
+  ],
+  "not_performed": [
+    "全库质量认证",
+    "模型训练",
+    "模拟器闭环运行",
+    "Piper数据采集或运动"
+  ],
+  "records_count": 36,
+  "records": [
+    {
+      "id": "NAD",
+      "name": "Neural Actuation Dataset",
+      "year_venue": "2026 RSS",
+      "priority": "A：执行侧首选，但清洗重划分后使用",
+      "role": "command→response动力学、历史上下文/latent适应、已知负载留出、传感器力估计辅助",
+      "size": "HF清单485 CSV条目，共193571267字节；OMX350、SO101100、Franka35；纸面45任务不含新增Franka。条目数不等于独立轨迹数。",
+      "action": "OMX/SO101 goal_pos为leader真实下发到follower的关节位置command。Franka cmd_pos为稀疏2–3阶跃目标，另有vel_d/tau_d真实控制量。作者Franka训练管线用pos[t+5]*1.03代理target，不能拿此代理做因果在线输入。",
+      "observation": "OMX q,dq,current(mA),temp,PWM,volts,aperture；SO101 q、原始load/velocity/current寄存器、temp、dV；Franka link/motor q,dq、tau_d、measured tau、tau_ext。",
+      "timing": "timestamp；OMX约58.8Hz；SO101约62.3Hz；Franka62.5Hz；实查样本median dt约17ms/16ms。",
+      "vision": "430 session MP4固定外视，视频与CSV独立启停、无帧级同步；不是可直接训练视觉WM的对齐RGB模态；无腕RGBD。",
+      "physics_labels": "payload目录/文件名给0–500g(OMX/SO101)或200–600g(Franka)，motor_condition有正常/退化。只有OMX force_sensor方向推物subset有传感器3D力；其余重量类力标签主要由mg合成；-999为未标注，force_gripper_*全部零。",
+      "split": "默认train8/val1/test1为同一command轨迹重复，非新物理OOD；Franka每payload6train1test。",
+      "verified_issue": "实际下载并逐字节验证Franka test/200_006.csv与train/200_007.csv相同：1020944bytes，SHA256 86d49d30d60821021a6da1a884937f49be601999bba47cda00cb9d3ff7234cf9。另HF oid清单有10组OMX空载跨subset重复。485文件474唯一oid，不等于474独立采集，因为可能重标注。",
+      "proposed_protocol": "先整轨迹hash+近重复检查；按payload/task-family分组holdout并设置adaptation prefix和future query；mask未知力；只使用过去telemetry；多步未来telemetry必须预测或边执行边更新，不能读取未来实测current。跨机器人分别训练/对照，不直接将SO101模型称可迁移Piper。",
+      "access_license": "HF公开、MIT；实际下载5个CSV成功，视频可跳过，约194MB CSV即可起步。",
+      "reading_level": "完整官方数据卡、GitHub数据说明、5个CSV实查、完整485CSV metadata清单；论文方法在前轮已读，本轮重点核实公开数据。",
+      "urls": [
+        "https://huggingface.co/datasets/frankzydou/NAD/blob/main/README.md",
+        "https://raw.githubusercontent.com/Frank-ZY-Dou/Dynamics-Modeling/main/NeuralActuator/docs/dataset.md",
+        "https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/main/NeuralActuator/README.md",
+        "https://roboticsproceedings.org/rss22/p159.html",
+        "https://roboticsproceedings.org/rss22/p159.html"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "droid_raw",
+      "name": "DROID（优先 raw，而非仅标准 RLDS）",
+      "year": 2024,
+      "priority": "A：第一阶段真实数据主线",
+      "reading_level": "论文正文与数据采集方法 + 官方 schema + collector/IK 源码 + Google Cloud 实际对象列表 + 一个 raw 失败轨迹载荷",
+      "scale": "论文计 76k 成功轨迹，另外约 16k 非成功轨迹不计入 headline；官方 RLDS 约 1.7TB，raw stereo HD 约 8.7TB；另有 100 episodes、约 2GB 的 RLDS 调试子集。不可把相机视角数当独立试验数。",
+      "robot_and_camera": "Franka 7-DoF + Robotiq；两个外部和一个腕部 ZED stereo camera。标准 RLDS 为三路左眼 RGB 180x320；raw 有高分辨率双目 MP4/SVO，可以开展深度处理，但不应将其写成 RLDS 已提供 dense depth。",
+      "action_semantics": "官方 action_dict 明确为 commanded Cartesian/joint position/velocity、gripper；collector create_action_dict 计算不同动作表示。velocity 涉及归一化、IK 缩放，不能直接当 m/s 或 rad/s。本次 raw command_joint_position 与实测 q 不相等，支持命令/执行响应分离。",
+      "proprio_force": "raw 实读 q、dq、Cartesian pose、gripper、motor_torques_measured、joint_torques_computed、previous/safened torque、prev_command_successful 和 prev_controller_latency_ms。motor_torques_measured 是电机测量力矩，不能当成已标定外部接触力或传感器 FT。标准 RLDS 公布的 observation schema 没有这些 torque/latency 字段。",
+      "time": "论文标称 15Hz。raw 含控制 step/policy/control/sleep 时间戳、机器人读取及硬件 sec/nanos、相机 estimated_capture/frame_received/read_start/read_end；time_ms 源码为 time_ns // 1e6。样本 step_start dt 中位数 70ms、范围69–73ms，camera capture dt 中位数67ms、范围50–100ms，必须按实际时间戳对齐。",
+      "failure_intervention": "公开 raw failure 路径实读成功；样本属性 success=false、failure=true，含 controller_info success/failure/movement_enabled、skip_action。论文约16k非成功轨迹应与76k成功数据区分；不能把 raw 失败覆盖自动归于简化的标准 RLDS。",
+      "physical_labels_and_ids": "有 task、scene_id、robot_serial 以及路径/metadata 中的场景等标识；未发现物体质量、摩擦、质心、关节阻尼的标定标签。可按机器人/场景/任务分割，不能声称是受控物理因素分割。",
+      "access_subset_license": "GCS 对象可匿名读取；本次实读成功。可仅取 selected episode 的 HDF5+必要相机视频，不必全量下载。CC BY 4.0。官网仍保留 raw 曾漏上传20%轨迹的说明；本次未验证该历史问题是否已完全修复。",
+      "payload_audit": {
+        "frames": 221,
+        "measured_torque_shape": [
+          221,
+          7
+        ],
+        "measured_torque_nonzero": "1547/1547",
+        "measured_torque_min_max": [
+          -54.74932098388672,
+          27.280580520629883
+        ],
+        "command_state_q_mae_rad": 0.026198624511647242,
+        "step_dt_ms_min_median_max": [
+          69,
+          70,
+          73
+        ],
+        "capture_dt_ms_min_median_max": [
+          50,
+          67,
+          100
+        ],
+        "controller_latency_ms_min_max": [
+          0.21878500282764435,
+          0.38483500480651855
+        ],
+        "latency_caution": "此字段是底层控制更新延迟，不是视觉/推理/通信全链路延迟。单样本 MAE 不是模型性能。"
+      },
+      "research_use": "先从单臂接触任务子集建立 command→实际末端/关节响应、末端轨迹+视觉→物体交互后果两个模块，比较独立 latent 和混合 latent；用前缀在线更新、后缀预测评估。视觉+proprio 的 student 可用 raw torque 做训练期辅助监督，部署时不假设 Piper 有同等力觉。",
+      "critical_caveats": [
+        "7-DoF Franka 到 6-DoF Piper 是跨平台迁移，不可直接复用 joint action。",
+        "官方默认7维 action 的注释存在6x joint velocity表述不一致，优先显式 action_dict 并核对 collector。",
+        "离线轨迹不能验证新主动探测动作的反事实效果。",
+        "原始路径和文件 metadata 包含采集人员信息；下游报告只需任务、机器人和场景标识，不传播个人字段。"
+      ],
+      "urls": [
+        "https://droid-dataset.github.io/droid/the-droid-dataset",
+        "https://arxiv.org/pdf/2403.12945",
+        "https://github.com/droid-dataset/droid/blob/main/droid/franka/robot.py",
+        "https://github.com/droid-dataset/droid/blob/main/droid/robot_ik/robot_ik_solver.py",
+        "https://github.com/droid-dataset/droid/blob/main/droid/misc/time.py",
+        "https://github.com/facebookresearch/fairo/blob/main/polymetis/polymetis/protos/polymetis.proto"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "S01",
+      "name": "ManiSkill3 / ManiSkill Demonstrations",
+      "year": "2024–2026; RSS 2025 platform",
+      "category": "可下载离线仿真轨迹 + 可交互模拟环境",
+      "priority": "首选构建/闭环验证平台",
+      "verification": "已读官方demo schema、controller、domain randomization、replay/RNG文档；下载并解析10.5MB PushCube HDF5与PushCube/PushT JSON；未安装运行模拟器。",
+      "availability": "HF目录可访问，按task/controller/source下载。实际核验PushCube-v1/rl/pd_ee_delta_pos 1021条成功轨迹，PushT同类型888条成功轨迹（仅所核文件，不代表全平台）。",
+      "schema": "HDF5 actions[T,A]、env_states[T+1]、terminated/truncated/success；可选obs。所核traj_0 actions[50,4]，cube state[51,13]，panda articulation[51,31]，无图像。JSON有env kwargs、控制模式、seed、source、commit。",
+      "actions": "记录传给环境控制器的动作。PD EE delta pose/pos先IK得到关节目标，再PD驱动。它是明确定义的控制器输入，不是每个低层电机的原始指令/力矩。不同控制器不能直接混合。",
+      "sensors": "可回放生成RGB-D/pointcloud；原始压缩集常不带图像。现成有Panda/XArm6腕相机版本，Piper不在核验的官方robot列表，移植需自定义URDF/控制器/相机；第三方Piper扩展不可称官方已识别数字孪生。",
+      "physics": "官方教程明确支持object/link mass、static/dynamic friction、restitution，以及joint stiffness/damping/friction随机化。CoM、action delay、执行增益/时变切换需在任务代码中显式实现并验证，不能说现成demo已有这些扫参。",
+      "failure": "所核两个RL demo子集全成功；可在仿真额外生成失败/扰动/恢复轨迹，并保留。",
+      "replay_warning": "env_states不含固定相机pose、控制器stiffness等；必须另存物理/控制配置+seed+commit。--use-env-states逐帧强行回放可重现外观，却不能当作新物理条件下动作自然造成的响应。",
+      "license": "库代码Apache-2.0；所核HF demo卡片Apache-2.0；具体外部资产仍看各资产条款。",
+      "fit": "现成demo初始化DP与前向模型；新算法在已知ground truth但测试隐藏的物理组合下交互评估。使用模拟器生成新数据≠纯消费已有公开数据，但仍无需自采真实机器人数据。",
+      "urls": [
+        "https://maniskill.readthedocs.io/en/latest/user_guide/datasets/demos.html",
+        "https://maniskill.readthedocs.io/en/latest/user_guide/tutorials/domain_randomization.html",
+        "https://maniskill.readthedocs.io/en/latest/user_guide/concepts/controllers.html",
+        "https://maniskill.readthedocs.io/en/latest/user_guide/concepts/rng.html",
+        "https://maniskill.readthedocs.io/en/latest/user_guide/datasets/replay.html",
+        "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations",
+        "https://maniskill.readthedocs.io/en/latest/robots/index.html",
+        "https://github.com/mani-skill/ManiSkill/blob/main/mani_skill/envs/tasks/tabletop/push_t.py",
+        "https://github.com/mani-skill/ManiSkill/blob/main/mani_skill/envs/tasks/tabletop/push_cube.py",
+        "https://github.com/mani-skill/ManiSkill/blob/main/mani_skill/envs/tasks/tabletop/pull_cube_tool.py"
+      ],
+      "task_code_audit": "已额外读push_cube.py/push_t.py/pull_cube_tool.py与panda_wristcam.py；PushCube和PullCubeTool支持panda/fetch，PushT仅panda_stick。PushT默认T_mass=0.8、static/dynamic friction=3固定，并非现成physics-randomized data；腕相机需在具体任务配置。",
+      "catalog_group": "可交互仿真与模拟轨迹"
+    },
+    {
+      "id": "FMB",
+      "name": "Functional Manipulation Benchmark",
+      "year_venue": "2024在线发表；IJRR 44(4)为2025卷期。",
+      "priority": "A：视觉接触交互主数据候选",
+      "role": "视觉+本体+command预测接触后状态；完整/primitive policy；force作为privileged训练监督而非部署必需输入",
+      "size": "22550为约5秒primitive片段；单物2700完整task加4050insert-only→15350片段，多物3×150完整task→7200片段。官方原始归档545GB单物，加86/77/70GB三组assembly。",
+      "action": "官方字段action (N,7) commanded Cartesian XYZ/RPY/gripper；论文teleop 6DoF twist10Hz由1kHz impedance跟踪，是真实下发高层command不是next-q。",
+      "observation": "2侧+2腕RGBD256²（RGB存BGR），TCP pose/vel, q/dq/Jacobian, gripper, tcp_force/torque；提供相机内参。",
+      "physics_labels": "shape,size,length,color,initial orientation,distractor,primitive,objectID；无明确受控质量/摩擦/CoM标签。Franka内置计算模型估计F/T，非独立腕六轴sensor真值。",
+      "limits": "10Hz高层数据不适合精细电机辨识；必须避免将同一完整轨迹各primitive随机放入不同split；F/T不可直接当Piper可用部署模态；对象几何变化≠受控隐藏物理变化。",
+      "access_license": "官方直接zip链接，CC BY4.0。读取schema和下载入口，未下载大zip/实际episode。",
+      "reading_level": "原论文§3.5–3.7/§5关键实验+官方逐字段schema",
+      "urls": [
+        "https://functional-manipulation-benchmark.github.io/dataset/",
+        "https://arxiv.org/html/2401.08553v3",
+        "https://functional-manipulation-benchmark.github.io/procedure/index.html",
+        "https://journals.sagepub.com/doi/10.1177/02783649241276017"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "REASSEMBLE",
+      "name": "REASSEMBLE",
+      "year_venue": "2025 RSS",
+      "priority": "B：真实接触/失败状态建模，不作command-response主数据",
+      "role": "接触进展估计、在线潜状态表征、失败/恢复评价、跨模态训练监督",
+      "size": "4551动作片段，4035成功、516失败，共781min；不是4551完整长演示。data.zip54.8GiB，另poses/splits很小。",
+      "action": "官方HDF5保存measured robot state，无已确认独立下发command；官方h5_to_rlds.py L834以pose[1:]+gripper[1:]构造action。不能用action→nextstate证明执行动力学，因为label即next measuredstate。",
+      "observation": "FR3；2外视+1腕RGB，腕独立六轴F/T，q/dq/joint_efforts、pose/vel、gripper、音频、外置event camera。无depth，论文明确为节省12倍存储排除。",
+      "timing": "原生不同频率，保留每stream timestamp，需自行同步；腕视频30fps。",
+      "physics_labels": "17对象pick/insert/remove/place；69含空动作标签/层次skill标签、success、board/camera初始位姿；无受控m/μ标签，物体不持续mocap。",
+      "limits": "官方RLDS示例仅保留成功片段，且不保留F/T；研究失败不能直接用该转换输出。原始发布有明确known issue名单（缺腕帧、末动作F/T无效等）。",
+      "access_license": "TUData开放下载；官方record API metadata.rights明确CC BY4.0；code MIT。未下54.8GiB，仅读schema/code/record元数据。",
+      "reading_level": "论文§III–V/appendixB、官方schema、实际转换脚本审查",
+      "urls": [
+        "https://researchdata.tuwien.ac.at/records/0ewrv-8cb44",
+        "https://researchdata.tuwien.ac.at/api/records/0ewrv-8cb44",
+        "https://arxiv.org/html/2502.05086v2",
+        "https://raw.githubusercontent.com/TUWIEN-ASL/REASSEMBLE/master/scripts/conversions/h5_to_rlds.py"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "rh20t",
+      "name": "RH20T",
+      "year": 2023,
+      "priority": "A/B：接触与多模态辅助主数据，非已验证的指令响应主数据",
+      "reading_level": "论文数据采集与实验正文 + 官方下载页完整 schema + API README；未实读 episode 载荷",
+      "scale": "官网称110k manipulation demonstrations、约140任务、多机器人多传感器配置。DROID 对照论文指出110k将不同相机视角分别计数，独立多视角轨迹约13k量级；报告应避免将110k与DROID76k直接比较。",
+      "robot_and_camera": "多种单/双臂机器人和10种配置；RGB-D 多视角，腕摄是否存在取决于配置；只有指定配置有触觉。必须按 configuration 筛选。",
+      "action_semantics": "公开 transformed schema 主要包含 measured TCP、joint、force_torque、gripper_command/gripper_info；已确认夹爪命令字段，但未确认通用、独立于实测状态的机械臂下发 command。不能把 tcp 当动作命令。",
+      "proprio_force": "RGB-D、q/torque 等常规10Hz；TCP/FT有高频100Hz；触觉仅配置7等指定子集，约200Hz。API支持按时间戳查找/插值。传感器可用性与机器人配置关联，非全部episode全模态。",
+      "time": "时间戳和不同采样率是数据设计组成；官方API提供按timestamp读取及interpolation，适合研究跨模态同步与接触阶段，但本次未审计实际 dt 与缺失率。",
+      "failure_intervention": "采集含成功/失败、外部干预（协作/对抗）；评分0为robot failure、1为task failure、2–9为质量。论文成功失败约10:1。具体干预时间和类别标签完整性应在子集下载后核验。",
+      "physical_labels_and_ids": "有机器人配置、任务、场景/录制目录、对象与任务描述；使用多种桌布材质与变换场景/物体重复采集，但未发现统一数值质量/摩擦/质心真值。材质变化不等价受控物理参数标签。",
+      "access_subset_license": "官网提供Google Drive/Baidu等分场景下载及API。场景1–5 CC BY-SA 4.0；场景6–10 CC BY-NC 4.0且官网包含模型非商用要求；按场景核对。低分辨率320x180版本深度无损；640x360版本存在压缩深度精度注意事项。下载入口已确认，未实下载轨迹。",
+      "research_use": "训练接触相位、视觉/力觉交互状态，监督对象交互 latent；在任务内做prefix-conditioned后果预测。若命令不可得，将此数据用于 measured-EE-motion→object-response 模块，而不要用于command→actuator-response模块。",
+      "critical_caveats": [
+        "不要把有力觉等同于有质量/摩擦标签。",
+        "不要把 gripper_command 推广为有完整 arm command。",
+        "多视角计数会夸大与其他数据集可比的试验数。"
+      ],
+      "urls": [
+        "https://rh20t.github.io/",
+        "https://arxiv.org/pdf/2307.00595",
+        "https://github.com/rh20t/rh20t_api"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "rh20tp",
+      "name": "RH20T-P / RH20T-Primitive",
+      "year": 2024,
+      "priority": "B：现成阶段标签，节省人工标注",
+      "reading_level": "官方项目说明、annotation README 和读取代码；本轮未逐节阅读全文，未实读 annotation archive",
+      "scale": "约33k primitive clips，44个任务，派生自RH20T；不是额外33k独立物理试验。",
+      "robot_and_camera": "继承RH20T对应子集的视频与机器人记录，视角/深度/触觉随原始配置。",
+      "action_semantics": "新增的是primitive及对象时间段语义标签、EE position/投影等；不为RH20T补充独立arm-issued-command或物理参数真值。",
+      "proprio_force": "继承RH20T；新增annotation本身不创造新传感器。",
+      "time": "标注有primitive起止区间，需与原始序列时间/帧对应；代码读取ee_pos和ee_pos_2d。",
+      "failure_intervention": "本次未证实原始失败与干预是否全部包含于primitive标注子集；不可默认继承全部覆盖率。",
+      "physical_labels_and_ids": "primitive/object语义及阶段标签，不是mass/friction/CoM标签。",
+      "access_subset_license": "官方GitHub给出Google Drive annotation archive；RH20T底层许可仍需按场景遵守，annotation独立许可本次未确认。",
+      "research_use": "给latent更新加接触阶段/子任务监督，设计在接近、接触、推动、释放阶段不同更新强度；可以减少自制阶段标签，适合作为辅助而非单独核心创新。",
+      "critical_caveats": [
+        "来源与RH20T重叠，训练测试必须按原始episode去重。",
+        "只据项目与代码核实，未将论文未知细节写成已确认。"
+      ],
+      "urls": [
+        "https://sites.google.com/view/rh20t-primitive/main",
+        "https://github.com/Zx55/cga-challenge/tree/main/data/rh20tp",
+        "https://raw.githubusercontent.com/Zx55/cga-challenge/main/data/rh20tp/README.md",
+        "https://arxiv.org/abs/2403.19622"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "FurnitureBench",
+      "name": "FurnitureBench",
+      "year_venue": "2023 RSS；2025 IJRR扩展",
+      "priority": "B：长程装配及模拟闭环补充",
+      "role": "长时序视觉行为先验、接触响应预测、与FurnitureSim对应任务闭环",
+      "size": "5100成功demonstrations、219.6h。",
+      "action": "8D末端增量position/quaternion+gripper，10Hz，经OSC转换jointtorques。",
+      "observation": "官方原始pkl示意包括腕/前RGB224²、EEF pose/vel、jointpos/vel/torques、gripperwidth、reward/skillcompletion。环境可输出depth不等于默认公开RLDS保留depth；不同converted release须核。",
+      "physics_labels": "furniture id；low/medium/high是初始位姿随机性，非质量/摩擦随机性。",
+      "limits": "纯成功演示；Franka impedance与Piper接口不同；数据集含joint_torques不意味着常用OXE转换保留，本文尚未核converted实际sample。",
+      "access_license": "官方现提供OXE RLDS HF/GCS下载；数据专用许可本次未确认，不用code MIT代替。",
+      "reading_level": "官方逐字段数据文档、机器人动作控制说明；未完整读IJRR扩展全文/下载episode",
+      "urls": [
+        "https://clvrai.github.io/furniture-bench/docs/tutorials/dataset.html",
+        "https://clvrai.github.io/furniture-bench/",
+        "https://clvrai.github.io/furniture-bench/docs/tutorials/furniture_bench.html"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "PRISM_industrial",
+      "name": "PRISM: Precision and contact-rich Real-world Industrial Skill Dataset",
+      "year_venue": "2026预印本；作者repo标IROS2026（本次未独立核会议录）",
+      "priority": "B/C：最新contact-rich补充，先核实际release",
+      "size": "5000+robot trajectories和pairedhuman，45+h、25+tasks。",
+      "action": "论文说统一robotstates/actions；exoskeleton对应jointtraces、VR/controlsignals；尚未实际公开file/schema核独立command列，不能仅凭states/actions合词断言。",
+      "observation": "按platform有头/腕多RGBD15Hz、q/jointtorque/EEFpose15Hz、独立wrench100Hz、触觉30Hz（部分episodes才有）；3平台3gripper，含双臂/humanoid。",
+      "physics_labels": "table/background/lighting/pose/session变化与intentionalhumanperturbation；platform/task/outcome/volunteer-rating；未确认系统质量/摩擦标签。",
+      "limits": "不是每条都有触觉FT；ModelScope页面存在但JS无法给完整文件schema，本次未取得episode，不放最高置信主线。",
+      "access_license": "project实际链接ModelScope Turboyuuuu/PRISM；许可及file listing未核。",
+      "reading_level": "完整PDF§III数据及§IVprotocol；官方项目和repoREADME；未实际数据审计",
+      "urls": [
+        "https://tengbo-yu.github.io/PRISM/",
+        "https://modelscope.cn/datasets/Turboyuuuu/PRISM",
+        "https://tengbo-yu.github.io/PRISM/assets/pdf/prism_paper.pdf",
+        "https://github.com/Tengbo-Yu/PRISM"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "robomind1",
+      "name": "RoboMIND 1.x（版本和机器人必须分开核验）",
+      "year": 2024,
+      "priority": "B：跨平台验证与预训练备选",
+      "reading_level": "论文数据方法正文 + 当前官方数据卡 + 官方完整 H5 schema v1.2 + 官方 loader 配置 + 质量问题仓库；数据载荷因HF权限门槛未下载",
+      "scale": "当前官方卡107k轨迹、479任务、96物体类别；早期论文版本55k，不能混用版本数。早期文称约5k失败演示，当前具体可下载失败组织和标签未实读。",
+      "robot_and_camera": "Franka、UR、AgileX Cobot Magic等多本体；RGB-D及腕摄因子集不同；AgileX Cobot Magic V2.0不能因同为松灵就等同Piper H。",
+      "action_semantics": "官方 robomind.yaml 中 Franka3RGB/UR action_arm_key=puppet，与qpos_arm_key相同；AgileX等 action_arm_key=master，qpos=puppet。不同子集有 leader命令与被控臂状态，也有以被控臂记录作为学习动作。不可把全库action统一称真实下发命令。",
+      "proprio_force": "H5有master/puppet关节/末端/夹爪及相机等字段；是否有力觉/电流须按具体子集查，不能把2.0新增force/tactile归到1.x。",
+      "time": "多本体采样/对齐方案不同；未实读载荷。本次发现官方记录的simulation某些子集state与camera 4:1，不能统一假定一帧一条同步状态。",
+      "failure_intervention": "论文/项目报告失败数据；当前逐episode失败flag可用性和恢复时间标签未核实。",
+      "physical_labels_and_ids": "任务/物体类别及机器人可分组；没有统一数值物理属性标签。",
+      "access_subset_license": "HF展示数据卡但实际文件读取返回401/要求同意访问条件；官方GitHub schema/config匿名可读。当前HF卡标Apache-2.0，但仍需获取数据访问授权。可按本体/任务下载。",
+      "research_use": "先选AgileX具有master/puppet分离的真实子集，作为DROID后第二个本体验证；更低风险用途是视觉接触表征与动作先验。",
+      "critical_caveats": [
+        "官方utils注明UR1RGB/simulation/simFranka3RGB某些EE pose近常数，建议由joint+URDF做FK；使用前审计。",
+        "部分Franka缺topcamera、部分子集BGR、仿真depth暂不可用等版本问题在官方文档出现。",
+        "不能将同一puppet值的不同时间切片自动当成独立命令。"
+      ],
+      "urls": [
+        "https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND",
+        "https://arxiv.org/html/2412.13877v1",
+        "https://github.com/x-humanoid-robomind/x-humanoid-robomind.github.io/blob/main/static/all_robot_h5_info_v1.2.md",
+        "https://github.com/x-humanoid-robomind/x-humanoid-robomind.github.io/blob/main/static/robomind.yaml",
+        "https://github.com/Open-X-Humanoid/RoboMIND-dataset-utils"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "robomind2",
+      "name": "RoboMIND 2.0",
+      "year": 2025,
+      "priority": "A/B：有潜力的后续扩展，先取小子集审计",
+      "reading_level": "论文方法/采集/模拟部分正文 + 项目页 + 官方ModelScope完整README及统一HDF5 schema；README匿名下载成功，未下载episode载荷",
+      "scale": "310k真实轨迹、超过1000小时、6本体；12k触觉和20k移动操作是其中子集；另有约20k模拟演示。论文摘要和正文任务数739/759不一致，避免将某一值当无争议定值。",
+      "robot_and_camera": "六类单臂/双臂/移动本体；schema覆盖top/front/head/wrist RGB与depth，实际每个子集只含其中一部分。",
+      "action_semantics": "schema明确master/puppet及position/pose/twist的_raw与_align；raw有timestamp和is_intervene。采集方法依本体采用leader-follower或VR，移动平台有人工推动并测量底盘速度的设置；因此master字段也应追溯collector，不可一概解释为硬件实际收到的每周期控制命令。",
+      "proprio_force": "统一schema含force_model、force_observations(末端/关节raw、align)、tactile_observations以及姿态；README明确每个variant仅使用schema子集。未验证任何具体episode的force非零或单位。",
+      "time": "raw与align显式区分，可追踪异步传感器原始时间；未实读采样频率、drop、延迟与对齐方式。比只有重采样状态的格式更适合执行响应研究。",
+      "failure_intervention": "schema is_intervene；论文质量筛选剔除部分问题演示，并展示用成功/失败做IQL。公开全量中失败/接管标签的覆盖率未实读确认。",
+      "physical_labels_and_ids": "metadata有task/language、data_type/version、collection_time、sim_assets等。ArtVIP模拟数字孪生包含位置相关刚度、速度相关摩擦建模；这不等于所有真实轨迹都有可用标定摩擦/质量标签。",
+      "access_subset_license": "ModelScope官方仓库与分本体入口公开，README API匿名读取成功；未执行大数据下载，具体子集可用性、许可与访问条款需在下载时确认。本次README未发现统一license明确文本，不继承1.x Apache声明。",
+      "research_use": "挑包含master/puppet、腕摄、真实force记录的一种固定本体；先做几十轨迹字段审计，之后可构建跨本体辅助训练和teacher→视觉proprio student。其数字孪生可供另一个模拟研究分支。",
+      "critical_caveats": [
+        "统一schema列表不等于每条样本都有全部模态。",
+        "不把1.x的数据缺陷或许可未经核实套到2.0，也不把2.0力觉字段套到1.x。",
+        "不能凭sim_assets字段推断已提供每次真实交互的物理真值。"
+      ],
+      "urls": [
+        "https://log2r.github.io/RoboMIND2.0/",
+        "https://www.modelscope.cn/datasets/X-Humanoid/RoboMIND2.0",
+        "https://modelscope.cn/api/v1/datasets/X-Humanoid/RoboMIND2.0/repo?Revision=master&FilePath=README.md",
+        "https://arxiv.org/html/2512.24653v1",
+        "https://github.com/Open-X-Humanoid/RoboMIND-Sim"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "agibot_beta",
+      "name": "AgiBot World Beta",
+      "year": 2025,
+      "priority": "B：成功策略/恢复阶段和视觉预训练",
+      "reading_level": "论文§III数据采集/质量/失败恢复方法 + 官方完整H5 schema与数据卡；未下载载荷（HF gated）",
+      "scale": "约1M+轨迹、2976.4小时、100机器人、217任务、87技能、106场景；计数来自Beta版本，不与2026新增释放简单相加。",
+      "robot_and_camera": "移动双臂人形/类人本体，头/腕RGB-D等多视角，30Hz记录；与Piper单臂结构差异明显。",
+      "action_semantics": "官方动作定义为发送给硬件抽象层的instructions，state是实际反馈；action/*/index指明相应控制源在何步发指令。字段表的same as state通常指shape/说明，不能据此断言action与state数值相等。",
+      "proprio_force": "有joint state、current_value等schema；官方Beta README明确effort和wrench 'Not available for now'。不能因为树形结构列出字段就说Beta提供有效力矩/力觉。",
+      "time": "30Hz，schema含纳秒时间戳、各控制源index。未审计实际时差和drop。",
+      "failure_intervention": "论文约1%的failure-recovery示范被保留，并标出失败发生时间与原因；多数数据是通过质量筛选的成功示范。是否可用为有效offlineRL数据仍需检查行为概率/奖励/终止信息。",
+      "physical_labels_and_ids": "task/scene/skill/object语义、分阶段说明；未发现质量/摩擦/质心标定真值。",
+      "access_subset_license": "HF gated，接受条款后可按task下载；官方提供约7GB示例和按task组织目录。CC BY-NC-SA 4.0。未绕过访问门槛。",
+      "research_use": "做阶段表征、错误恢复条件化学习、视觉语言动作预训练；对精细力学系统辨识的价值低于已有真实torque的DROID raw或经审计的2026子集。",
+      "critical_caveats": [
+        "双臂全身动作适配到Piper需要选择单臂任务及统一末端表示。",
+        "2026非零effort/wrench证据不能追溯为Beta有效。",
+        "有失败恢复演示不等于含可用于任意反事实策略评估的探索覆盖。"
+      ],
+      "urls": [
+        "https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta",
+        "https://arxiv.org/html/2503.06669v1"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "agibot2026",
+      "name": "AgiBot World 2026（按 Release/子集核验）",
+      "year": 2026,
+      "priority": "A/B：最新且确有可读载荷，补充力矩/阶段/交互证据",
+      "reading_level": "官方README/公告/发布目录 + 一个PhysicalReasoning子集info/episodes/tasks + 一个Parquet episode载荷；RL/RichInteraction目录已查看，未实读其载荷；不是同行评审论文方法验证",
+      "scale": "分Real-world Reinforcement Learning、Rich Interaction、PhysicalReasoning等发布；未核实可统一汇总的当前总episode数。HF viewer行数不可当轨迹数。实读子集task_100347/02为170episodes、75828frames、1190videos。",
+      "robot_and_camera": "样本robot_type=g2a，双臂/头腰/底盘。info列头部、左右腕、3路fisheye RGB及depth视频；没有下载图像，不能确认深度标定质量。",
+      "action_semantics": "样本state216维、action44维；state关节position14与action关节position14独立存在，数值不完全相等；动作另含左右gripper、末端position/orientation、头腰和robot velocity。command/state误差本身不等于动作因果语义已完整解释，需读字段及collector。",
+      "proprio_force": "实读joint effort14D非零并随时间变化，wrench24D也非零；info field_descriptions.description为空，24D wrench坐标系、分组、估计/传感来源尚不明确。不能直接称标定双腕6轴FT真值。",
+      "time": "样本30fps，391帧timestamp dt约0.0333333秒；目前Parquet是对齐时间，不据此推断原始传感器时延已知。",
+      "failure_intervention": "README定义key_frame、instruction_segments、take_over等，样本有子任务success_frame_index和take_over[4,390]。但同一Parquet的intervened、succeed、reward、done、truncated、action_prob在391帧中全部false/0，不能直接用作RL/接管有效标签；需以release语义核对。官方另有HG-DAgger、PolicyRollout、ExpertDemonstration公开目录，本次未读载荷。",
+      "physical_labels_and_ids": "PhysicalReasoning发布涵盖遮挡、数量、任务状态、逻辑等物理世界推理，本次样本为从遮挡盒后取钥匙；不是专门的质量/摩擦系统辨识基准。任务/episode/skill区间可用，无mass/friction/CoM真值发现。",
+      "access_subset_license": "当前2026目录、info与Parquet可匿名下载，已验证；CC BY-NC-SA 4.0。可按task和episode取样。部分RL archives几十GB，建议先metadata+单episode；README示例下载路径与当前tree不完全一致，优先实际tree。",
+      "payload_audit": {
+        "path": "PhysicalReasoning/opensourcev4-20261001/lerobot/task_100347/02/data/chunk-000/episode_000000.parquet",
+        "frames": 391,
+        "state_dim": 216,
+        "action_dim": 44,
+        "effort_nonzero": "5472/5474",
+        "effort_min_max": [
+          -21.35099983215332,
+          31.118999481201172
+        ],
+        "wrench_dim": 24,
+        "wrench_nonzero": "6216/9384",
+        "wrench_min_max": [
+          -13.235702514648438,
+          5.410958290100098
+        ],
+        "command_state_q_mae_rad": 0.009025505955099846,
+        "timestamp_delta_seconds_median": 0.03333330154418945,
+        "all_zero_or_false_extra_columns": [
+          "intervened",
+          "succeed",
+          "reward",
+          "done",
+          "truncated",
+          "action_prob"
+        ]
+      },
+      "research_use": "用于检查视觉/本体感觉的交互状态及训练期力矩辅助监督，借助现成instruction_segments做任务阶段相关的latent更新；另单独核验RL子集后才考虑接管/恢复或offlineRL。",
+      "critical_caveats": [
+        "一个非零样本只证明该样本，不保证全部release/episodes数据有效。",
+        "PhysicalReasoning命名容易与物理参数辨识混淆。",
+        "需要澄清take_over和intervened不一致的字段语义，禁止直接把全零reward喂给IQL后宣称有效RL基准。"
+      ],
+      "urls": [
+        "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026",
+        "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/tree/main",
+        "https://www.agibot.com/news/newsroom/post-129",
+        "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/resolve/main/PhysicalReasoning/opensourcev4-20261001/lerobot/task_100347/02/meta/info.json",
+        "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/resolve/main/PhysicalReasoning/opensourcev4-20261001/lerobot/task_100347/02/data/chunk-000/episode_000000.parquet"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "galaxea",
+      "name": "Galaxea Open-World Dataset",
+      "year": 2025,
+      "priority": "B：有明确target命令的跨平台备选",
+      "reading_level": "官方完整数据卡与LeRobot schema、项目页；未读取episode载荷（HF gated），未完整阅读全文",
+      "scale": "500+小时、227个task archives、约2.87TB。未把视频帧数当episode数。",
+      "robot_and_camera": "R1-Lite移动双臂，单臂6DoF；头部双目RGB与左右腕RGB。所读LeRobot schema未见已交付depth，头部双目不等于现成深度。",
+      "action_semantics": "明确记录两臂target_joint_position(各6)、gripper target、torso/chassis twist，与observed joint position/velocity/EE pose分开；action约26维，较适合command/state区分。是否每字段真正非零未实读。",
+      "proprio_force": "state包括双臂q/dq、EE pose、gripper、torso/chassis、IMU；所读schema未见force/torque/current。",
+      "time": "15fps同步LeRobot数据；未核验原始异步时间戳/延迟。",
+      "failure_intervention": "元数据有质量索引；具体成功/失败/接管标签语义和比例未确认，不能称有完整失败基准。",
+      "physical_labels_and_ids": "task/episode等可用；没有标定物理参数标签证据。",
+      "access_subset_license": "HF gated，接受授权后按任务tar下载；CC BY-NC-SA 4.0。未实下。",
+      "research_use": "可选单臂静态操作task，作为DROID之外的6DoF cross-embodiment命令到响应验证；没有力觉的事实也适合检验只靠视觉proprio能保留多少性能。",
+      "critical_caveats": [
+        "6DoF不等于与Piper控制器/动力学一致。",
+        "移动底盘/躯干引入额外混杂，优先固定底盘或剔除移动片段。",
+        "有target字段只是文档级确认，下载后必须核对action与state数值关系。"
+      ],
+      "urls": [
+        "https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset",
+        "https://opengalaxea.github.io/G0/"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "bridge_v2",
+      "name": "BridgeData V2",
+      "year": 2023,
+      "priority": "B/C：预训练/基线，谨慎用于执行响应模型",
+      "reading_level": "论文方法正文 + 官方项目/README + 官方JAX loader与OpenVLA动作转换实现；未下载episode载荷",
+      "scale": "60096轨迹、24环境、13技能；5Hz为主要记录/控制频率。",
+      "robot_and_camera": "WidowX低成本单臂，多数外部RGB；腕摄和depth仅部分数据，不要将全库写成腕RGB-D。",
+      "action_semantics": "官方bridge_dataset.py默认relabel_actions=True，将前6运动动作替换为next_observations.proprio[:,:6]-observations.proprio[:,:6]；OpenVLA relabel_bridge_actions也用相邻实测state差。此动作是达到的状态变化，不是原始下发命令。raw可能保留原动作，应禁用relabel并检查collector/载荷后才做指令响应推断。",
+      "proprio_force": "末端proprio、夹爪等；未找到可用力矩/FT真值证据。",
+      "time": "5Hz，低于DROID/AgiBot；高速接触和瞬态系统辨识信息有限。",
+      "failure_intervention": "主要示范数据；未验证系统性失败/干预/恢复标签。",
+      "physical_labels_and_ids": "环境/任务等分组；无统一质量/摩擦/质心真值。",
+      "access_subset_license": "官方公开原始数据与TFRecord下载；未实下载。本次只确认代码仓库MIT，不将代码许可当成所有数据许可；数据使用许可需单独核对。",
+      "research_use": "适合作为视觉/低成本单臂策略预训练和行为克隆基线；若研究目标包括控制延迟/跟踪误差，先解决raw命令语义，否则容易用结果反推结果产生泄露。",
+      "critical_caveats": [
+        "用下一状态差分作action再预测下一状态会将目标信息写入输入。",
+        "这不是说Bridge数据坏，而是BC action relabel目标与执行响应辨识目标不同。",
+        "若只研究给定末端实际运动时的物体响应，状态差分仍可作为运动条件，但不能称下发命令适应。"
+      ],
+      "urls": [
+        "https://rail-berkeley.github.io/bridgedata/",
+        "https://github.com/rail-berkeley/bridge_data_v2",
+        "https://github.com/rail-berkeley/bridge_data_v2/blob/main/jaxrl_m/data/bridge_dataset.py",
+        "https://github.com/openvla/openvla/blob/main/prismatic/vla/datasets/rlds/utils/data_utils.py",
+        "https://rail.eecs.berkeley.edu/datasets/bridge_release/data/"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "oxe",
+      "name": "Open X-Embodiment（聚合入口）",
+      "year": 2023,
+      "priority": "C：按源检索和模型预训练入口，非新的独立物理数据集",
+      "reading_level": "官方GitHub数据说明、RLDS约定及OpenVLA源dataset transforms；未对全部成员数据做载荷审计",
+      "scale": "聚合多机器人数据，不与Bridge/RH等成员简单相加，否则重复计数。当前具体组成随版本变化，本次不报一个未经固定版本的总量。",
+      "robot_and_camera": "跨本体、跨视角、模态高度异构；统一存储格式不等于统一可观测性。",
+      "action_semantics": "成员同时存在absolute target、delta、velocity、relabelled achieved transition；统一7维数组和单位标准化并不能自动恢复真实控制命令。必须保留source与transform lineage。",
+      "proprio_force": "取决于成员数据和转换是否保留，不保证有force/torque/depth。",
+      "time": "采样率与同步取决于原始数据；不把RT-1-X模型3Hz设置当成整个OXE采样率。",
+      "failure_intervention": "取决于成员库，RLDS reward/terminal常是示范占位值，不能自动视作真实任务回报。",
+      "physical_labels_and_ids": "通常没有统一物理参数标签，本体/任务标签与源数据密切关联。",
+      "access_subset_license": "官方提供成员数据链接与加载指南；代码Apache-2.0、repo其他材料CC BY 4.0，不代表所有源数据自动使用同一许可。按源许可和访问条件核对。",
+      "research_use": "用于寻找可控小子集，或初始化视觉/动作先验；本课题先挑1–2个语义可审计源，保留原始模态与timestamps，不建议起步全量混训。",
+      "critical_caveats": [
+        "跨源latent可能只识别机器人/相机风格，不能据此称识别了物理变化。",
+        "相同episode可能同时存在原始数据、OXE、repackedLeRobot，划分需基于源episode身份。",
+        "数据越多不自动提高物理参数可辨识性。"
+      ],
+      "urls": [
+        "https://github.com/google-deepmind/open_x_embodiment",
+        "https://github.com/openvla/openvla/blob/main/prismatic/vla/datasets/rlds/oxe/transforms.py",
+        "https://github.com/openvla/openvla/blob/main/prismatic/vla/datasets/rlds/utils/data_utils.py"
+      ],
+      "catalog_group": "真实视觉与多平台数据"
+    },
+    {
+      "id": "D01",
+      "name": "PhysProbe Dynamics Probing",
+      "year": "2026公开资源；数据卡仍称论文准备中",
+      "category": "已发布仿真交互数据与采集源码",
+      "priority": "有条件使用：物理表征诊断辅助，不作为未经清洗的首选训练底座",
+      "availability": "六个任务meta/info.json合计12100 episodes；实际匿名下载Push与Drawer各一条Parquet、六个info文件、Push全部episode元数据及采集源码。不是只读摘要；未下载全部视频和轨迹。",
+      "schema": "双RGB包括桌面和腕视角；有动作、末端/物体运动、接触和episode物理参数。实际Push/Drawer observation.state为[x,y,z,roll,pitch,yaw,pad,gripper]，并非数据卡所写7个关节角+夹爪；所核两条没有joint_pos/joint_vel列。",
+      "actions": "Push记录位置IK控制器输入并补成7维。采集源码Drawer分支将原8维关节动作只保存前6维到统一7维向量，未保留完整原始命令；不能用其直接复现全关节执行辨识。",
+      "physics": "Push/Strike有质量与物体/桌面摩擦；Drawer只随机化抽屉关节阻尼；Factory有质量/摩擦。Push元数据中的mass/friction为真实仿真配置，但不是部署可见输入。",
+      "sample_audit": "Push样本245帧、dt=0.02s；Drawer295帧、dt约1/60s；均查到非零接触力。六任务info分别50/50/60/15/15/50fps，不能将卡片统一15fps套给全部任务。Push的target_position全零。",
+      "limitations": "Push/Strike没有目标且success均True，不能用来训练或报告任务成功分类；部分对象位置与末端位置使用不同坐标系，须核平行场景offset。数据卡说明2026-04-23前力全零问题已修复，但样本非零不等于全库标签均正确。Peg/socket力为残差重建而非独立直接接触传感器。",
+      "fit": "核对schema和统一坐标后，用Push/Strike研究历史中是否包含质量/摩擦相关信息及未来物体运动。Drawer缺失动作维度不能靠当前Parquet恢复，须另取完整原始日志或重新生成；当前Drawer仅适合观测条件下的状态预测，不用于完整命令到执行响应辨识。主闭环用可控ManiSkill记录完整命令。",
+      "license": "HF卡标MIT；代码、资产和运行环境各自版本需固定。",
+      "verification": "实际小样本+完整相关采集分支+六任务元数据；没有训练模型或启动Isaac仿真。",
+      "urls": [
+        "https://huggingface.co/datasets/leesangoh/dynamics-probing",
+        "https://github.com/Leesangoh/PhysREPA_Tasks",
+        "https://raw.githubusercontent.com/Leesangoh/PhysREPA_Tasks/main/archive_data_collection/collect_sample_data.py",
+        "https://huggingface.co/datasets/leesangoh/dynamics-probing/resolve/main/push/meta/info.json",
+        "https://huggingface.co/datasets/leesangoh/dynamics-probing/resolve/main/push/data/chunk-000/episode_000000.parquet"
+      ],
+      "catalog_group": "针对性补查与实际字段核验"
+    },
+    {
+      "id": "D02",
+      "name": "PhyDEX",
+      "year": "2026-11预印本与公开资源",
+      "category": "已下载验证的仿真投掷数据+生成代码",
+      "priority": "后续动态物理任务扩展；当前单臂慢速接触研究不优先",
+      "availability": "当前HF实际有数据，不能沿用过时搜索片段的Coming soon。meta/info.json为35357 episodes、5155152帧、10fps；实际读取一条171帧Parquet及全部35357条episode元数据。仓库有生成代码；未运行。",
+      "schema": "UR5e+Robotiq 2F85；7D state/action，左右外视+腕RGB，wrench与wrench_valid、独立相机时间戳和任务索引；不是Piper数据，不含已核实的深度列。",
+      "actions": "数据确有独立action向量，与state不相同；但仅数值不同不足以认定低层命令语义。本文未追完所有原HDF5到LeRobot动作转换，需再核控制配置和夹爪编码。",
+      "physics": "论文方法独立随机化质量、CoM、摩擦，并优化投掷。所核标准features和全部episode元数据均未见这些数值标签；episode元数据仅episode_index/length/tasks。不能将论文使用过GT解释成HF每条都附GT。原始生成环境可以扩展保留标签，属于新增处理/生成工作。",
+      "sample_audit": "一条样本wrench为171×6，170帧valid，非零且变化；观察到视频3视角、352×256、AV1、10fps的metadata。HF页面约81.7GB是页面报告值，未全量下载核算。",
+      "limitations": "原方法只保存成功投掷，缺失败覆盖；高速投掷的机器人速度/安全边界与Piper前期推物任务不同。视频低采样率不代表底层控制只有10Hz。",
+      "fit": "若后续扩展到惯性和质量分布驱动的动态操作，可做强压力测试；当前更有价值的是借鉴任务/物理分组与显式记录GT的生成方案。",
+      "license": "本轮未核到明确数据许可，公开可读取不自动等于所有用途均获授权。",
+      "verification": "论文§3数据构建与实验关键段落、官方仓库、HF实际metadata和一条Parquet；未做全库质量保证。",
+      "urls": [
+        "https://arxiv.org/html/2611.26565v1",
+        "https://github.com/voanhhao3830/PhyDEX",
+        "https://huggingface.co/datasets/haov3830/PhyDEX",
+        "https://huggingface.co/datasets/haov3830/PhyDEX/resolve/main/meta/info.json",
+        "https://huggingface.co/datasets/haov3830/PhyDEX/resolve/main/meta/episodes.jsonl"
+      ],
+      "catalog_group": "针对性补查与实际字段核验"
+    },
+    {
+      "id": "D03",
+      "name": "ISdept/piper_arm 社区数据",
+      "year": "当前公开社区资源；无本轮确认的正式论文归属",
+      "category": "Piper相关小规模真实视觉轨迹",
+      "priority": "接口/视觉预训练补充，不能替代已核命令语义的动力学主数据",
+      "availability": "实际下载info.json与一条102帧Parquet。metadata共229 episodes、24814帧、10fps、一个任务；HF页面约730MB。",
+      "schema": "7D state和7D action；gripper/front/right三路RGB，metadata为640×400，未见depth。卡片文字却写6D delta动作与640×480，存在说明不一致。",
+      "actions": "样本action与state数值不同，但缺少已核采集/转换代码来证明坐标、单位、绝对/增量、命令时间和Piper具体版本，不能只凭名称认定Piper H可直接执行。",
+      "physics": "没有核实质量、摩擦、CoM、执行条件、力/电流标签。",
+      "fit": "仅在动作语义澄清后考虑做Piper视觉/格式兼容调试。研究主线优先采用可审计的DROID/NAD与模拟器，而非追求机器人名字相同。",
+      "license": "卡片未确认明确数据许可。",
+      "verification": "官方发布者HF卡+info+一条Parquet；未核完整采集方法。",
+      "urls": [
+        "https://huggingface.co/datasets/ISdept/piper_arm",
+        "https://huggingface.co/datasets/ISdept/piper_arm/resolve/main/meta/info.json",
+        "https://huggingface.co/datasets/ISdept/piper_arm/resolve/main/data/chunk-000/file-000.parquet"
+      ],
+      "catalog_group": "针对性补查与实际字段核验"
+    },
+    {
+      "id": "D04",
+      "name": "IIT-DLSLab sim2real-robot-identification",
+      "year": "2026当前公开工具链",
+      "category": "系统辨识工具及已辨识模型；本轮未证实完整配套数据集",
+      "priority": "后期Piper执行模型适配参考，不计入今天可用训练轨迹数量",
+      "availability": "官方仓库可读，README列piper_l为已辨识平台，并含datasets/和robot_model/。本轮未取得相应完整Piper日志，不能把可用采集工具当成已发布数据集。",
+      "fit": "可学习机器人参数、质量/惯性/CoM和电机响应校准流程，尤其适合日后少量Piper校准；Piper L模型不等于用户Piper H的准确执行模型。",
+      "license": "仓库BSD-3-Clause；配套模型/日志是否附带及许可需按具体文件核验。",
+      "verification": "官方完整README；没有运行采集、校准或机器人运动。",
+      "urls": [
+        "https://github.com/iit-DLSLab/sim2real-robot-identification",
+        "https://raw.githubusercontent.com/iit-DLSLab/sim2real-robot-identification/main/README.md"
+      ],
+      "catalog_group": "针对性补查与实际字段核验"
+    },
+    {
+      "id": "MIT_Push",
+      "name": "MIT Planar Pushing Dataset",
+      "year_venue": "2016 IROS，原窗口外基础例外",
+      "priority": "B：低维交互物理验证",
+      "role": "跨surface/object的推物动力学、支持集快速适应、概率不确定性",
+      "size": "11几何对象×4surface；每个h5/json为一次straight push，还有重复push集。",
+      "action": "文件名记录预定速度/加速度、初始接触点角度；tip_pose是实际pusher测量轨迹，不含全机器人电机command/proprio。",
+      "observation": "timestamped tip/object xyθ、fx/fy/tauz；三个测量流原始未同步，需resample。公开RGBD渲染脚本产生合成图，不是真实腕RGBD。",
+      "physics_labels": "surface=ABS/Delrin/PU/plywood和shape；速度/加速度受控；surface category≠逐帧真实μ标定。",
+      "limits": "可验证物体交互侧，不支持完整Piper执行/视觉链；旧数据没有因此失效，但应注明2016超原文献窗口。",
+      "access_license": "官方Dropbox多surface/repeated链接可见；本次未验证全部archive字节可下载；专用许可未确认。",
+      "reading_level": "官方详细schema及数据采集/原论文相关方法",
+      "urls": [
+        "https://mcube.mit.edu/push-dataset/",
+        "https://arxiv.org/pdf/1604.04038"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "OmniPush",
+      "name": "OmniPush",
+      "year_venue": "2019 IROS，原窗口外基础例外",
+      "priority": "C：高相关但完整数据可用性不足",
+      "role": "理论上很适合形状/重心/质量分布meta-learning，当前不能假定全量可得",
+      "size": "原计划250objects×250pushes=62500，另OODsurface/objects和重复bias数据。",
+      "action": "原bag有object/pusher pose+RGBD，processed initial/final pose特征；不是电机执行辨识集。",
+      "physics_labels": "模块形状和配重a/b/c/B/C可控制质量分布；ABS与plywood OOD。",
+      "availability_issue": "官方2023更新：2021被黑且备份失败，仅恢复无额外配重CAD、objectparts和video-prediction dataset；其他部分需联系作者/恢复，不保证原FTP链接完整。",
+      "access_license": "原data CC BY4.0，恢复video子集可下载入口存在。",
+      "reading_level": "官方恢复公告、原schema/对象命名规则、原论文数据采集",
+      "urls": [
+        "https://web.mit.edu/mcube/omnipush-dataset/",
+        "https://arxiv.org/pdf/1910.00618"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "RoboCook",
+      "name": "RoboCook",
+      "year_venue": "2023 CoRL",
+      "priority": "B/C：选可变形工具交互方向时有用",
+      "role": "工具条件GNN粒子动力学/规划；不是当前刚体物理自适应必选",
+      "action": "工具姿态/粒子位移和粒子对象变化，非完整电机command-response schema。",
+      "observation": "处理后各tool perframe h5粒子轨迹，before/after pointcloud；原四外置RGBD30Hz采集但公开raw只一个探索episode、5段约50帧。",
+      "physics_labels": "tool类型与dough shape，无受控mass/friction/material值横跨环境标签确认。",
+      "limits": "dynamics真实数据vsplanning由learned model合成数据必须分开。论文每tool约20min、raw→每段16keyframes，不能当原生30Hz完整响应。",
+      "access_license": "官方GoogleDrive真实processed/dynamics/train-valid-test及tool模型入口；code MIT，data许可须核归档；第三方LeRobot卡MIT不直接替代原始许可。",
+      "reading_level": "原论文§3及§6.2/6.3数据构建、官方README",
+      "urls": [
+        "https://github.com/hshi74/robocook",
+        "https://arxiv.org/pdf/2306.14447"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "RoboPack",
+      "name": "RoboPack",
+      "year_venue": "2024 RSS",
+      "priority": "C：近邻方法与小样本调试，不当全量主数据",
+      "role": "触觉历史推断unknown mass distribution/compliance、GNN dynamics和MPC；已有直接先行研究必须考虑",
+      "size": "论文箱体推物约12000frames、packing6000frames；官方当前仅small sample dataset，不能说全量公开。",
+      "action": "公开dataset.py从相邻in-hand/tool pointcloud实际位移构造tool_actions；不是独立下发关节command。",
+      "observation": "初始/间歇视觉点云+Soft-Bubble触觉dense；state带forces项的形状(T,2,7)不可直接称独立六轴F/T。Piper无Soft-Bubble。",
+      "physics_labels": "box内配重控制质量分布，3trainbox+1testbox；modellatent物理状态。公开sample是否包含全4box未确认。",
+      "limits": "训练30min/task是原论文实验规模不等于公开sample规模；需要触觉硬件或显式missing-modality适配，不能直接零改复现。",
+      "access_license": "代码/权重/小GoogleDrive sample公开；数据license本次未确认。",
+      "reading_level": "论文§IV数据/动作/任务、实际dataset.py和config",
+      "urls": [
+        "https://github.com/BoAi01/robopack",
+        "https://arxiv.org/pdf/2407.01418",
+        "https://raw.githubusercontent.com/BoAi01/robopack/main/dynamics/dataset.py"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "CloudGripper_Push1K",
+      "name": "CloudGripper-Push-1K",
+      "year_venue": "2024 IROS",
+      "priority": "C：视觉交互表征，非action-conditioned主数据",
+      "size": "1278h、约460000视频轨迹、1.4TB；18组physics/background组合。",
+      "action": "论文定义Traj=(V_top,V_bottom,P_object_pixels)，未含独立action/proprio。机器人随机push仅采集过程，不等于公开动作列。",
+      "observation": "上方遮挡RGB、透明桌下无遮挡RGB、颜色tracking对象2D像素轨迹；5fps，50帧/clip。",
+      "physics_labels": "red plasticball vs foam同形色不同摩擦；cube/icosahedron同材不同形；背景数量/运动。是类别差异非连续μ/m真值。",
+      "limits": "VOT是因果视频→遮挡对象轨迹估计，不是输入futurecandidateactions预测physics的forward model。",
+      "access_license": "官方代码与1.4TB下载入口；MIT为repo code，data专用许可需进一步确认。",
+      "reading_level": "论文§III/IV及官方README",
+      "urls": [
+        "https://github.com/cloudgripper/cloudgripper-push-1k",
+        "https://arxiv.org/pdf/2310.02044"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "ObjectFolderReal",
+      "name": "ObjectFolder Real",
+      "year_venue": "2023 CVPR",
+      "priority": "C：物理感知预训练",
+      "role": "材质/接触表征，可做初始化先验，不能替代控制交互数据",
+      "size": "100real householdobjects，30–50接触点/object。",
+      "observation": "高质mesh、物体旋转HD视频；impact sound+接触点坐标+力profile+对应video；GelSight变形视频+腕/外视接触video。",
+      "limits": "对象级感官采样与控制任务状态转移不同，没有已验证完整多步robotcommand-response-policyepisode。",
+      "access_license": "Stanford官方可分10objects下载；本次没核数据license。",
+      "reading_level": "官方详细下载与模态定义，未完整论文方法",
+      "urls": [
+        "https://objectfolder.stanford.edu/objectfolder-real-download.html",
+        "https://objectfolder.stanford.edu/"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "PhysObjects",
+      "name": "PhysObjects",
+      "year_venue": "2024 ICRA",
+      "priority": "C：语义物理先验，不作交互世界模型数据",
+      "size": "现官方39.6K人类+417K自动物理概念标注，旧摘要36.9K有版本差异。",
+      "observation": "EgoObjects图像+mass/fragility/deformability/material/contents等概念标签。",
+      "limits": "标签主要人从外观判断的物理概念，不是测得m/μ。官方明确排除人难凭图像估计的friction；无command-response序列。",
+      "access_license": "官方Drive数据与HF模型入口；本次未核license。",
+      "reading_level": "官方标注构造说明，未完整方法/原始标注文件",
+      "urls": [
+        "https://iliad.stanford.edu/pg-vlm/"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "ViTacPhys",
+      "name": "ViTacPhys",
+      "year_venue": "2026预印本",
+      "priority": "不列当前可下载候选",
+      "role": "重要近邻：60对象visualtactile估计mass/frictionclass/stiffness，适应抓取",
+      "limits": "官网Code ComingSoon、Dataset ComingSoon；没有确认公开训练数据，不能用于先免采数据的当前启动计划。额外触觉灵巧手也与Piper配置不同。",
+      "reading_level": "官方方法项目页和发布状态，未深读全文",
+      "urls": [
+        "https://vitacphys.github.io/ViTacPhys/",
+        "https://arxiv.org/abs/2608.21355"
+      ],
+      "catalog_group": "执行、接触与物理辅助数据"
+    },
+    {
+      "id": "S02",
+      "name": "ManiSkill2",
+      "year": "2023",
+      "category": "离线仿真数据 + 旧版本交互环境",
+      "priority": "复现特定旧论文时用",
+      "verification": "已读官方HF数据卡/下载/许可，未下载HDF5。",
+      "availability": "官方公开20+任务、4M+frames，任务级下载；mani_skill2包工具。",
+      "schema": "旧版本轨迹/资产/预训练模型；不要把ManiSkill3的所有接口和task IDs套上。",
+      "physics": "可改环境做干预，但现成数据的任务多样性不等于质量/摩擦因子实验。",
+      "license": "rigid-body permissive；soft-body按Warp；资产CC BY-NC 4.0。",
+      "fit": "若近邻基线使用ManiSkill2，可固定相应版本复现；新项目优先MS3。",
+      "limitations": "官方明确MS2数据不预期直接迁移到MS3。",
+      "urls": [
+        "https://huggingface.co/datasets/haosulab/ManiSkill2"
+      ],
+      "catalog_group": "可交互仿真与模拟轨迹"
+    },
+    {
+      "id": "S03",
+      "name": "RoboTwin 2.0",
+      "year": "2025预印本 / ICML 2026",
+      "category": "公开预生成仿真演示 + 生成器/基准",
+      "priority": "Piper形态与多任务扩展第二阶段",
+      "verification": "读官方配置/采集文档和_base_task.py实际观测/执行代码；查询HF文件API；未下载130MB Piper zip或运行仿真。",
+      "availability": "官方>100k轨迹。实际文件可见beat_block_hammer/piper_clean_50.zip 130,352,838 bytes；piper_randomized_500.zip 2,655,945,004 bytes。按任务/embodiment下载。",
+      "schema": "每episode HDF5；RGB、可选depth(mm)/pointcloud、joint/end pose、head/wrist camera；具体预生成包未必启用depth。",
+      "actions": "关键：get_obs()的joint_action.vector来自get_arm_jointState，是仿真测量状态；实际下发由take_dense_action内planner position/velocity→set_arm_joints。训练格式可能用下一帧状态作目标，不能凭joint_action字段名认定下发命令，版本转换还需逐一核。",
+      "physics": "官方2.0随机化重点是视觉/布局/桌高/语言；质量、摩擦、CoM/关节动态并非其已公布完整分布随机化。需要自行扩展物理随机化与参数日志。",
+      "robots": "明确支持piper、franka、ur5等，可配双臂组合。名为Piper不保证Piper H电机响应已校准；多任务很多需双臂，不可直接移到用户单臂。",
+      "failure": "采集器先找可成功seed并收成功演示，非失败恢复数据集。",
+      "license": "官方代码MIT，HF数据卡MIT。",
+      "limitations": "raw和XPolicyLab格式并存；RGB编码旧版/新版不同，要官方decode_image_bit避免通道交换；Piper腕部资产曾修复，需锁版本。",
+      "urls": [
+        "https://robotwin-platform.github.io/doc/usage/configurations.html",
+        "https://robotwin-platform.github.io/doc/usage/collect-data.html",
+        "https://github.com/RoboTwin-Platform/RoboTwin/blob/main/envs/_base_task.py",
+        "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0/tree/main/dataset/beat_block_hammer",
+        "https://github.com/RoboTwin-Platform/RoboTwin"
+      ],
+      "catalog_group": "可交互仿真与模拟轨迹"
+    },
+    {
+      "id": "S04",
+      "name": "RoboTwin-Phys",
+      "year": "2026-09-22 preprint",
+      "category": "高度相关但当前未真正发布数据/可执行代码",
+      "priority": "跟踪/借鉴协议；不能列入当前开工数据依赖",
+      "verification": "完整阅读论文§2、§3、§4与AppendixA-C；核官方GitHub目录、README实际下载状态。",
+      "availability": "论文/项目称release 5000+，README具体5000(50tasks×100)。实际README Download link:TBD，code/configs will be released；仓库只有项目网页assets/static/index/README。",
+      "physics": "13类属性：mass、CoM、geometry scale、table tilt、table height、external force、camera distance、camera angle、friction、restitution、object/arm/gripper joint damping。不是13个都隐藏物理动力学参数，含视觉与几何。",
+      "protocol": "参数独立episode采样、rollout全程固定；9个physics-sensitive任务有专用范围；expert先验证可完成才保留。三protocol Clean/Official Random/Physical Random。",
+      "schema": "论文声明官方RoboTwin HDF5+video+phys_meta JSON(seed/physical GT/camera pose)+seeds.txt；尚不能验证实际文件字段/command语义/许可。",
+      "fit": "说明多因素物理鲁棒性基准已有；可研究在线适应和组合OOD，但不能把这些本身当未有工作。",
+      "limitations": "expert可行性筛选改变分布；成功demo偏置；nominal与physical分数来自不同来源协议，不能仅大幅掉分即排除其余混杂。当前不能用数据开始训练。",
+      "urls": [
+        "https://arxiv.org/html/2609.26292v1",
+        "https://github.com/yefeng00/RoboTwin-Phys",
+        "https://yefeng00.github.io/RoboTwinPhysTest/"
+      ],
+      "catalog_group": "可交互仿真与模拟轨迹"
+    },
+    {
+      "id": "S05",
+      "name": "RoboCasa / RoboCasa365",
+      "year": "2024 / 2026",
+      "category": "交互仿真 + 人类遥操和MimicGen生成仿真演示",
+      "priority": "关节式物体/复杂任务的后续扩展",
+      "verification": "读官方dataset schema、registry、download脚本、dataset overview；未全量下载。",
+      "availability": "RoboCasa365总体365tasks；发布训练集统计为pretrain human300tasks×100、MimicGen60tasks×约10k、target50tasks×500。按任务/来源下载。勿把365等同数据集包含365种训练任务。",
+      "schema": "LeRobot动作/本体状态/done/timestamps；左/右外视+eye-in-hand视频；extras含controller config、布局/对象metadata、model.xml.gz、states.npz，可重建MuJoCo环境。",
+      "physics": "现成主要控制任务/物体/场景泛化；未确认per-episode质量摩擦ground truth扫参。MuJoCo中扩展接触/关节参数可行，但应标为自己新增环境配置，不是已有数据。",
+      "actions": "需读取modality.json/embodiment与controller config；旧版HDF5 actions为environment actions，当前LeRobot细分component；不能把机器人状态当低层指令。",
+      "license": "代码MIT已核；此轮没有核到独立数据授权，不能直接用代码许可替代全部数据/资产。",
+      "fit": "选OpenDrawer/OpenCabinet或工具相关小任务作为结构方法跨任务检验；初版不必下载全部厨房数据。",
+      "limitations": "移动/多自由度embodiment与单Piper不同；rawMuJoCo states按官方为replay不能作为部署策略可见真值；v1.0.1 horizons扩大1.5倍需锁版本公平比较。",
+      "urls": [
+        "https://robocasa.ai/docs/build/html/datasets/using_datasets.html",
+        "https://robocasa.ai/docs/build/html/datasets/datasets_overview.html",
+        "https://github.com/robocasa/robocasa/blob/main/robocasa/utils/dataset_registry.py",
+        "https://github.com/robocasa/robocasa/blob/main/LICENSE"
+      ],
+      "catalog_group": "可交互仿真与模拟轨迹"
+    },
+    {
+      "id": "S06",
+      "name": "LIBERO",
+      "year": "2023",
+      "category": "可下载遥操仿真演示 + 可重置交互环境",
+      "priority": "通用操作基线/π系列接口验证，非物理适应主数据",
+      "verification": "读官方README/下载地址；实际download API列出libero10文件；读create_dataset.py的step/记录代码。",
+      "availability": "130tasks的4类suite，HF官方镜像约100GB；可按suite和HDF5任务下载。",
+      "schema": "HDF5动作、joint/eef/gripper states、外视与腕RGB、raw sim states。create_dataset可选depth，不可假设所有发布版本有depth。",
+      "actions": "actions是env.step输入；原create_dataset代码在step(action)后存obs并以相同index保留actions，因果动力学训练应核实际版本时序，不可盲用BC配对。",
+      "physics": "标准split控制空间、物体、目标、lifelong任务转移，不直接覆盖摩擦/质量/执行动态OOD。需要自行物理化wrapper与日志。",
+      "license": "代码MIT，数据CC BY4.0。",
+      "fit": "现成强基线多，适合训练loader/动作生成闭环跑通与对照；若主结论物理自适应，不能只报告LIBERO常规成功率。",
+      "urls": [
+        "https://github.com/Lifelong-Robot-Learning/LIBERO",
+        "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets",
+        "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/scripts/create_dataset.py"
+      ],
+      "catalog_group": "可交互仿真与模拟轨迹"
+    },
+    {
+      "id": "S07",
+      "name": "BEHAVIOR-1K 2026 Challenge demos",
+      "year": "2026；另有2025版本",
+      "category": "大规模仿真遥操+OmniGibson交互环境",
+      "priority": "长任务/记忆扩展，当前物理小数据初版不优先",
+      "verification": "读2026官方数据/更新文档与HF卡；2025历史schema错误说明；未下载多TB。",
+      "availability": "2026公开20kepisodes/100tasks，30fps，6video features(3RGB+3depth)，约3.26TB；可episodes=[0],download_videos=False。raw HDF5另1.44TB。",
+      "schema": "LeRobotV3 proprio、actions、camera poses、language/skill；head720×720、双wrist480×480；metric depth由量化视频解码；具体joint forces需版本审核。",
+      "physics": "对象物理/状态丰富，但此轮未证实公开演示专为参数独立变化设计；任务/厨房多样性不等于系统辨识覆盖。",
+      "license": "2026HF数据MIT。OmniGibson/资产另查使用条款。",
+      "fit": "可用极小task/subtask片段做未来模型/长时记忆；单臂Piper不对应R1Pro移动双臂全行为。",
+      "limitations": "2025官方明确joint effort列无效（重放恢复state未step物理）；2026更新修正arm/gripper/trunk velocity、base局部坐标、depth，需固定最新数据revision，不能混旧版计算力学指标。",
+      "urls": [
+        "https://behavior.stanford.edu/challenge/dataset.html",
+        "https://huggingface.co/datasets/behavior-1k/2026-challenge-demos",
+        "https://behavior.stanford.edu/challenge/updates.html",
+        "https://behavior.stanford.edu/challenge/archive/2025/dataset.html"
+      ],
+      "catalog_group": "可交互仿真与模拟轨迹"
+    },
+    {
+      "id": "S08",
+      "name": "DyWA public simulation assets, policies and training",
+      "year": "ICCV2025",
+      "category": "训练/评估代码、物体资产、checkpoint，不应泛称现成offline轨迹库",
+      "priority": "非常相关算法与强基线；首版移植成本较高",
+      "verification": "读official README/训练指南及icra_base.yaml，前轮已读论文方法。",
+      "availability": "公开DexGraspNet预处理资产、teacher/student训练和eval、预训练policy/HF、test_set.json；未证实完整已采专家transition dataset单独发布。",
+      "physics": "公开cfg启用use_dr，mass0.1–0.5kg，table friction0.3–0.8，gripper friction1–1.5，scale0.05–0.1；可留出object/physics组合。",
+      "actions": "论文动作包含末端增量与可变阻抗参数，和Piper仅位置接口不同；teacher privileged physics用于训练，student历史适应。",
+      "fit": "无需真实采集即可重训/运行物理适应基线。它是已做的重要先验，结构化latent必须对比或解释不直接可比。",
+      "license": "repo明确work+dataset CC BY-NC4.0；IsaacGym需其下载/许可。",
+      "limitations": "legacy IsaacGym/CUDA11.3/PyTorch3D栈与用户新96GB显卡需compatibility smoke test；不要直接当高质量可移植Piper动作数据。",
+      "urls": [
+        "https://github.com/jiangranlv/DyWA",
+        "https://github.com/jiangranlv/DyWA/blob/main/dywa/exp/train/README.md",
+        "https://github.com/jiangranlv/DyWA/blob/main/dywa/src/data/cfg/env/icra_base.yaml",
+        "https://arxiv.org/html/2503.16806v2"
+      ],
+      "catalog_group": "可交互仿真与模拟轨迹"
+    },
+    {
+      "id": "S09",
+      "name": "Diffusion Policy Push-T simulation dataset / environment",
+      "year": "2023",
+      "category": "轻量二维推物仿真与标准演示",
+      "priority": "算法调试/可证伪概念实验；不单独承担TRO实机结论",
+      "verification": "读官方README及pusht_env.py全控制/reset/物理构建；未下载原zarr。",
+      "schema": "2D agent position goal作为action，经PD更新速度；10Hz policy、100Hzsim，5d状态agentxy/objectxy/angle；图像是二维渲染，不是机械臂腕RGB-D。",
+      "physics": "环境构造已有block_cog和damping参数，默认固定；mass/摩擦等更多干预需自己改代码记录。",
+      "fit": "最快查分解latent/在线更新是否超过flatlatent与history；可从同state分叉rollouts核模型动作排序。",
+      "limitations": "圆形pusher而非带电机链的真实机械臂，不能由该环境证明执行动力学跨Piper迁移；现成演示不自动包含物理组合变化。",
+      "license": "官方代码MIT；原数据独立授权本轮未核到。",
+      "urls": [
+        "https://github.com/real-stanford/diffusion_policy",
+        "https://raw.githubusercontent.com/real-stanford/diffusion_policy/main/diffusion_policy/env/pusht/pusht_env.py",
+        "https://diffusion-policy.cs.columbia.edu/data/"
+      ],
+      "catalog_group": "可交互仿真与模拟轨迹"
+    }
+  ],
+  "actual_file_audits": {
+    "nad": {
+      "audit_date": "2026-12-03",
+      "source_tree": "https://huggingface.co/api/datasets/frankzydou/NAD/tree/main?recursive=true&limit=1000",
+      "csv_count": 485,
+      "csv_total_bytes": 193571267,
+      "unique_file_oids": 474,
+      "duplicate_paths_by_oid": [
+        [
+          "data/force_unlabeled/pick_place_empty/test/001.csv",
+          "data/motor_condition/pick_place_empty/test/001.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/train/001.csv",
+          "data/motor_condition/pick_place_empty/train/001.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/train/002.csv",
+          "data/motor_condition/pick_place_empty/train/002.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/train/003.csv",
+          "data/motor_condition/pick_place_empty/train/003.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/train/004.csv",
+          "data/motor_condition/pick_place_empty/train/004.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/train/005.csv",
+          "data/motor_condition/pick_place_empty/train/005.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/train/006.csv",
+          "data/motor_condition/pick_place_empty/train/006.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/train/007.csv",
+          "data/motor_condition/pick_place_empty/train/007.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/train/008.csv",
+          "data/motor_condition/pick_place_empty/train/008.csv"
+        ],
+        [
+          "data/force_unlabeled/pick_place_empty/validation/001.csv",
+          "data/motor_condition/pick_place_empty/validation/001.csv"
+        ],
+        [
+          "data/franka/lift_hold/test/200_006.csv",
+          "data/franka/lift_hold/train/200_007.csv"
+        ]
+      ],
+      "actual_samples": [
+        {
+          "path": "NAD_data_force_sensor_force_x_plus_test_001.csv",
+          "sha256": "b6f850350f29f7c5fad35e1acd41ba2e1f826343dd36ca166137f3dc3bdaecf1",
+          "bytes": 237752,
+          "rows": 542,
+          "columns": 44,
+          "column_names": [
+            "timestamp",
+            "pos1",
+            "pos2",
+            "pos3",
+            "pos4",
+            "pos5",
+            "aperture",
+            "goal_pos1",
+            "goal_pos2",
+            "goal_pos3",
+            "goal_pos4",
+            "goal_pos5",
+            "goal_aperture",
+            "current1",
+            "current2",
+            "current3",
+            "current4",
+            "current5",
+            "vel1",
+            "vel2",
+            "vel3",
+            "vel4",
+            "vel5",
+            "temp1",
+            "temp2",
+            "temp3",
+            "temp4",
+            "temp5",
+            "pwm1",
+            "pwm2",
+            "pwm3",
+            "pwm4",
+            "pwm5",
+            "volts1",
+            "volts2",
+            "volts3",
+            "volts4",
+            "volts5",
+            "force_x",
+            "force_y",
+            "force_z",
+            "force_gripper_x",
+            "force_gripper_y",
+            "force_gripper_z"
+          ],
+          "duration_seconds": 9.215237379074095,
+          "median_dt_seconds": 0.01699900627136275,
+          "force_label_coverage": {
+            "force_x": {
+              "sentinel_minus999_count": 0,
+              "min_nonmissing": -4.043,
+              "max_nonmissing": 1.513
+            },
+            "force_y": {
+              "sentinel_minus999_count": 0,
+              "min_nonmissing": -1.399,
+              "max_nonmissing": 1.081
+            },
+            "force_z": {
+              "sentinel_minus999_count": 0,
+              "min_nonmissing": -1.741,
+              "max_nonmissing": 1.308
+            }
+          }
+        },
+        {
+          "path": "NAD_data_franka_lift_hold_test_200_006.csv",
+          "sha256": "86d49d30d60821021a6da1a884937f49be601999bba47cda00cb9d3ff7234cf9",
+          "bytes": 1020944,
+          "rows": 929,
+          "columns": 72,
+          "column_names": [
+            "timestamp",
+            "pos1",
+            "pos2",
+            "pos3",
+            "pos4",
+            "pos5",
+            "pos6",
+            "pos7",
+            "gripper_width",
+            "vel1",
+            "vel2",
+            "vel3",
+            "vel4",
+            "vel5",
+            "vel6",
+            "vel7",
+            "vel_d1",
+            "vel_d2",
+            "vel_d3",
+            "vel_d4",
+            "vel_d5",
+            "vel_d6",
+            "vel_d7",
+            "tau_d1",
+            "tau_d2",
+            "tau_d3",
+            "tau_d4",
+            "tau_d5",
+            "tau_d6",
+            "tau_d7",
+            "tau1",
+            "tau2",
+            "tau3",
+            "tau4",
+            "tau5",
+            "tau6",
+            "tau7",
+            "tau_ext1",
+            "tau_ext2",
+            "tau_ext3",
+            "tau_ext4",
+            "tau_ext5",
+            "tau_ext6",
+            "tau_ext7",
+            "cmd_pos1",
+            "cmd_pos2",
+            "cmd_pos3",
+            "cmd_pos4",
+            "cmd_pos5",
+            "cmd_pos6",
+            "cmd_pos7",
+            "motor_pos1",
+            "motor_pos2",
+            "motor_pos3",
+            "motor_pos4",
+            "motor_pos5",
+            "motor_pos6",
+            "motor_pos7",
+            "motor_vel1",
+            "motor_vel2",
+            "motor_vel3",
+            "motor_vel4",
+            "motor_vel5",
+            "motor_vel6",
+            "motor_vel7",
+            "force_x",
+            "force_y",
+            "force_z",
+            "torque_ext_x",
+            "torque_ext_y",
+            "torque_ext_z",
+            "lifting"
+          ],
+          "duration_seconds": 14.829492807388304,
+          "median_dt_seconds": 0.015973925590516025,
+          "force_label_coverage": {
+            "force_x": {
+              "sentinel_minus999_count": 929,
+              "min_nonmissing": null,
+              "max_nonmissing": null
+            },
+            "force_y": {
+              "sentinel_minus999_count": 929,
+              "min_nonmissing": null,
+              "max_nonmissing": null
+            },
+            "force_z": {
+              "sentinel_minus999_count": 0,
+              "min_nonmissing": -1.962,
+              "max_nonmissing": -1.962
+            }
+          }
+        },
+        {
+          "path": "NAD_data_weight_pick_place_object_500g_test_001.csv",
+          "sha256": "02a9d0d1e54891e0ce288a48eab027cff1ec3e3bd4c7a040dae15781fc50816b",
+          "bytes": 304099,
+          "rows": 719,
+          "columns": 44,
+          "column_names": [
+            "timestamp",
+            "pos1",
+            "pos2",
+            "pos3",
+            "pos4",
+            "pos5",
+            "aperture",
+            "goal_pos1",
+            "goal_pos2",
+            "goal_pos3",
+            "goal_pos4",
+            "goal_pos5",
+            "goal_aperture",
+            "current1",
+            "current2",
+            "current3",
+            "current4",
+            "current5",
+            "vel1",
+            "vel2",
+            "vel3",
+            "vel4",
+            "vel5",
+            "temp1",
+            "temp2",
+            "temp3",
+            "temp4",
+            "temp5",
+            "pwm1",
+            "pwm2",
+            "pwm3",
+            "pwm4",
+            "pwm5",
+            "volts1",
+            "volts2",
+            "volts3",
+            "volts4",
+            "volts5",
+            "force_x",
+            "force_y",
+            "force_z",
+            "force_gripper_x",
+            "force_gripper_y",
+            "force_gripper_z"
+          ],
+          "duration_seconds": 12.32726240158081,
+          "median_dt_seconds": 0.017028927803038663,
+          "force_label_coverage": {
+            "force_x": {
+              "sentinel_minus999_count": 719,
+              "min_nonmissing": null,
+              "max_nonmissing": null
+            },
+            "force_y": {
+              "sentinel_minus999_count": 719,
+              "min_nonmissing": null,
+              "max_nonmissing": null
+            },
+            "force_z": {
+              "sentinel_minus999_count": 457,
+              "min_nonmissing": -4.9,
+              "max_nonmissing": -4.9
+            }
+          }
+        },
+        {
+          "path": "NAD_data_so101_pick_and_place_300g_test_001.csv",
+          "sha256": "c1c9f417614f703943de54b28eb0296adc63eea36164f23012b538ae7ea177a6",
+          "bytes": 197455,
+          "rows": 539,
+          "columns": 46,
+          "column_names": [
+            "timestamp",
+            "pos1",
+            "pos2",
+            "pos3",
+            "pos4",
+            "pos5",
+            "pos6",
+            "goal_pos1",
+            "goal_pos2",
+            "goal_pos3",
+            "goal_pos4",
+            "goal_pos5",
+            "goal_pos6",
+            "current1",
+            "current2",
+            "current3",
+            "current4",
+            "current5",
+            "current6",
+            "vel1",
+            "vel2",
+            "vel3",
+            "vel4",
+            "vel5",
+            "vel6",
+            "load1",
+            "load2",
+            "load3",
+            "load4",
+            "load5",
+            "load6",
+            "temp1",
+            "temp2",
+            "temp3",
+            "temp4",
+            "temp5",
+            "temp6",
+            "volts1",
+            "volts2",
+            "volts3",
+            "volts4",
+            "volts5",
+            "volts6",
+            "force_x",
+            "force_y",
+            "force_z"
+          ],
+          "duration_seconds": 8.640196084976196,
+          "median_dt_seconds": 0.016011834144592285,
+          "force_label_coverage": {
+            "force_x": {
+              "sentinel_minus999_count": 539,
+              "min_nonmissing": null,
+              "max_nonmissing": null
+            },
+            "force_y": {
+              "sentinel_minus999_count": 539,
+              "min_nonmissing": null,
+              "max_nonmissing": null
+            },
+            "force_z": {
+              "sentinel_minus999_count": 352,
+              "min_nonmissing": -2.94,
+              "max_nonmissing": -2.94
+            }
+          }
+        },
+        {
+          "path": "NAD_data_franka_lift_hold_train_200_007.csv",
+          "sha256": "86d49d30d60821021a6da1a884937f49be601999bba47cda00cb9d3ff7234cf9",
+          "bytes": 1020944,
+          "rows": 929,
+          "columns": 72,
+          "column_names": [
+            "timestamp",
+            "pos1",
+            "pos2",
+            "pos3",
+            "pos4",
+            "pos5",
+            "pos6",
+            "pos7",
+            "gripper_width",
+            "vel1",
+            "vel2",
+            "vel3",
+            "vel4",
+            "vel5",
+            "vel6",
+            "vel7",
+            "vel_d1",
+            "vel_d2",
+            "vel_d3",
+            "vel_d4",
+            "vel_d5",
+            "vel_d6",
+            "vel_d7",
+            "tau_d1",
+            "tau_d2",
+            "tau_d3",
+            "tau_d4",
+            "tau_d5",
+            "tau_d6",
+            "tau_d7",
+            "tau1",
+            "tau2",
+            "tau3",
+            "tau4",
+            "tau5",
+            "tau6",
+            "tau7",
+            "tau_ext1",
+            "tau_ext2",
+            "tau_ext3",
+            "tau_ext4",
+            "tau_ext5",
+            "tau_ext6",
+            "tau_ext7",
+            "cmd_pos1",
+            "cmd_pos2",
+            "cmd_pos3",
+            "cmd_pos4",
+            "cmd_pos5",
+            "cmd_pos6",
+            "cmd_pos7",
+            "motor_pos1",
+            "motor_pos2",
+            "motor_pos3",
+            "motor_pos4",
+            "motor_pos5",
+            "motor_pos6",
+            "motor_pos7",
+            "motor_vel1",
+            "motor_vel2",
+            "motor_vel3",
+            "motor_vel4",
+            "motor_vel5",
+            "motor_vel6",
+            "motor_vel7",
+            "force_x",
+            "force_y",
+            "force_z",
+            "torque_ext_x",
+            "torque_ext_y",
+            "torque_ext_z",
+            "lifting"
+          ],
+          "duration_seconds": 14.829492807388304,
+          "median_dt_seconds": 0.015973925590516025,
+          "force_label_coverage": {
+            "force_x": {
+              "sentinel_minus999_count": 929,
+              "min_nonmissing": null,
+              "max_nonmissing": null
+            },
+            "force_y": {
+              "sentinel_minus999_count": 929,
+              "min_nonmissing": null,
+              "max_nonmissing": null
+            },
+            "force_z": {
+              "sentinel_minus999_count": 0,
+              "min_nonmissing": -1.962,
+              "max_nonmissing": -1.962
+            }
+          }
+        }
+      ],
+      "scope": "完整CSV清单(485文件)的元数据核查；实际仅下载5个CSV检查，不声称全量内容审查。GitHub API403未读取；HF公开API与文件可读。"
+    },
+    "droid_agibot": {
+      "droid_fields": {
+        "action/cartesian_position": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "action/cartesian_velocity": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "action/gripper_position": {
+          "shape": [
+            221
+          ],
+          "dtype": "float64"
+        },
+        "action/gripper_velocity": {
+          "shape": [
+            221
+          ],
+          "dtype": "float64"
+        },
+        "action/joint_position": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "action/joint_velocity": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/cartesian_position": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/gripper_position": {
+          "shape": [
+            221
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/joint_positions": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/joint_torques_computed": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/joint_velocities": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/motor_torques_measured": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/prev_command_successful": {
+          "shape": [
+            221
+          ],
+          "dtype": "bool"
+        },
+        "action/robot_state/prev_controller_latency_ms": {
+          "shape": [
+            221
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/prev_joint_torques_computed": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "action/robot_state/prev_joint_torques_computed_safened": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "action/target_cartesian_position": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "action/target_gripper_position": {
+          "shape": [
+            221
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/18026681_left": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/18026681_left_gripper_offset": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/18026681_right": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/18026681_right_gripper_offset": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/19824535_left": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/19824535_right": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/22008760_left": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/22008760_right": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/23404442_left": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/23404442_right": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/24400334_left": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/24400334_right": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/26405488_left": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/26405488_right": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/29838012_left": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_extrinsics/29838012_right": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/camera_type/18026681": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/camera_type/22008760": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/camera_type/24400334": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/controller_info/controller_on": {
+          "shape": [
+            221
+          ],
+          "dtype": "bool"
+        },
+        "observation/controller_info/failure": {
+          "shape": [
+            221
+          ],
+          "dtype": "bool"
+        },
+        "observation/controller_info/movement_enabled": {
+          "shape": [
+            221
+          ],
+          "dtype": "bool"
+        },
+        "observation/controller_info/success": {
+          "shape": [
+            221
+          ],
+          "dtype": "bool"
+        },
+        "observation/robot_state/cartesian_position": {
+          "shape": [
+            221,
+            6
+          ],
+          "dtype": "float64"
+        },
+        "observation/robot_state/gripper_position": {
+          "shape": [
+            221
+          ],
+          "dtype": "float64"
+        },
+        "observation/robot_state/joint_positions": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "observation/robot_state/joint_torques_computed": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "observation/robot_state/joint_velocities": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "observation/robot_state/motor_torques_measured": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "observation/robot_state/prev_command_successful": {
+          "shape": [
+            221
+          ],
+          "dtype": "bool"
+        },
+        "observation/robot_state/prev_controller_latency_ms": {
+          "shape": [
+            221
+          ],
+          "dtype": "float64"
+        },
+        "observation/robot_state/prev_joint_torques_computed": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "observation/robot_state/prev_joint_torques_computed_safened": {
+          "shape": [
+            221,
+            7
+          ],
+          "dtype": "float64"
+        },
+        "observation/timestamp/cameras/18026681_estimated_capture": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/18026681_frame_received": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/18026681_read_end": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/18026681_read_start": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/22008760_estimated_capture": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/22008760_frame_received": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/22008760_read_end": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/22008760_read_start": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/24400334_estimated_capture": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/24400334_frame_received": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/24400334_read_end": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/cameras/24400334_read_start": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/control/control_start": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/control/policy_start": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/control/sleep_start": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/control/step_end": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/control/step_start": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/robot_state/read_end": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/robot_state/read_start": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/robot_state/robot_timestamp_nanos": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/robot_state/robot_timestamp_seconds": {
+          "shape": [
+            221
+          ],
+          "dtype": "int64"
+        },
+        "observation/timestamp/skip_action": {
+          "shape": [
+            221
+          ],
+          "dtype": "bool"
+        }
+      },
+      "agibot_fields": [
+        "observation.state",
+        "action",
+        "episode_index",
+        "frame_index",
+        "index",
+        "task_index",
+        "intervened",
+        "succeed",
+        "reward",
+        "done",
+        "truncated",
+        "action_prob",
+        "timestamp"
+      ],
+      "agibot_stats": {
+        "state/end/wrench": {
+          "min": -13.235702514648438,
+          "max": 5.410958290100098,
+          "nonzero": 6216,
+          "std": [
+            0.5804587208669145,
+            0.2579531063562804,
+            0.6081431670424478,
+            0.23037093925920135,
+            0.15707721793509388,
+            0.16846575837411565,
+            0.544550502786265,
+            1.3090219083957364,
+            3.4836395752301583,
+            0.28719288830607875,
+            0.16621127929415122,
+            0.14295637199940103,
+            0.5804587208669145,
+            0.2579531063562804,
+            0.6081431670424478,
+            0.20799105232763246,
+            0.16733652921331937,
+            0.09884694924245843,
+            0.5444750927670685,
+            1.3090532653302394,
+            3.4836395752301583,
+            0.8387236696625898,
+            0.17158677635576822,
+            0.173176691978025
+          ]
+        },
+        "state/end/arm_position": {
+          "min": -0.397911936044693,
+          "max": 0.5927541255950928,
+          "nonzero": 2346,
+          "std": [
+            0.022103957449321206,
+            0.023673279966958033,
+            0.09912728751153797,
+            0.06466029873364167,
+            0.03173556428605763,
+            0.06853794745477386
+          ]
+        },
+        "state/joint/position": {
+          "min": -2.1418330669403076,
+          "max": 1.831503987312317,
+          "nonzero": 5474,
+          "std": [
+            0.044684966754705666,
+            0.0745755958052878,
+            0.16475282053655027,
+            0.120881445447382,
+            0.1900864215333188,
+            0.19237700520715087,
+            0.22521616567513514,
+            0.20445390082892667,
+            0.09803485673177542,
+            0.21169899757677546,
+            0.295575406834758,
+            0.07249332738202695,
+            0.15549293464930275,
+            0.4056325019301559
+          ]
+        },
+        "state/joint/effort": {
+          "min": -21.35099983215332,
+          "max": 31.118999481201172,
+          "nonzero": 5472,
+          "std": [
+            0.7776350653540828,
+            4.480810727358736,
+            1.5612189687261049,
+            0.8425545381908006,
+            0.3095136547831352,
+            0.41738711789724775,
+            0.4479219483044442,
+            4.812280786572789,
+            3.9909956476107777,
+            1.6374939858004216,
+            1.1721857408395568,
+            0.7434752630007896,
+            0.6748387356145864,
+            0.5456069637270079
+          ]
+        },
+        "state/joint/velocity": {
+          "min": -1.9105784893035889,
+          "max": 2.7065141201019287,
+          "nonzero": 5474,
+          "std": [
+            0.06516547295703767,
+            0.041741271318456875,
+            0.1785283842570082,
+            0.1363667029454075,
+            0.32442444386359953,
+            0.20960686465187228,
+            0.3076261622157195,
+            0.3651848505219431,
+            0.12229979069608161,
+            0.38512656143156243,
+            0.46365445797358873,
+            0.15774010494064458,
+            0.19407641543871712,
+            0.5015522719423781
+          ]
+        },
+        "action/end/position": {
+          "min": -0.3976929783821106,
+          "max": 0.5941157937049866,
+          "nonzero": 2346,
+          "std": [
+            0.022003312868241916,
+            0.023696317466869454,
+            0.09933262476624295,
+            0.06470259239716072,
+            0.03108566228447505,
+            0.06935165128123061
+          ]
+        },
+        "action/joint/position": {
+          "min": -2.140732526779175,
+          "max": 1.830163836479187,
+          "nonzero": 5474,
+          "std": [
+            0.04465398286719645,
+            0.07532729783227166,
+            0.1644604587378106,
+            0.12098410984015642,
+            0.18943891884660438,
+            0.1915772525532247,
+            0.2252048669484625,
+            0.2034651847443464,
+            0.09833313355846815,
+            0.21201751158902582,
+            0.29493997795372723,
+            0.07081276011619167,
+            0.1548358720297999,
+            0.40287084610901897
+          ]
+        }
+      },
+      "agibot_joint_action_state_equal": false,
+      "agibot_joint_command_state_mae": 0.009025505955099846,
+      "audit_date": "2026-12-03",
+      "scope": "Only one DROID raw failed episode and one AgiBot2026 PhysicalReasoning episode. This is field/value sanity checking, not validation of whole datasets.",
+      "droid_stats": {
+        "observation/robot_state/motor_torques_measured": {
+          "shape": [
+            221,
+            7
+          ],
+          "min": -54.74932098388672,
+          "max": 27.280580520629883,
+          "nonzero_count": 1547,
+          "std": [
+            0.7043915442977017,
+            10.170262007278545,
+            1.1273928733125895,
+            3.5800777284821765,
+            0.36156011335517607,
+            0.3224242187396632,
+            0.20730011772895285
+          ]
+        },
+        "observation/robot_state/joint_torques_computed": {
+          "shape": [
+            221,
+            7
+          ],
+          "min": -8.655323028564453,
+          "max": 7.488364219665527,
+          "nonzero_count": 1547,
+          "std": [
+            1.2046015443115747,
+            1.4079041190890607,
+            1.1615428872062044,
+            1.3875209702180162,
+            0.5006704869303152,
+            0.4931338093233583,
+            0.3450803671691028
+          ]
+        },
+        "observation/robot_state/prev_controller_latency_ms": {
+          "shape": [
+            221
+          ],
+          "min": 0.21878500282764435,
+          "max": 0.38483500480651855,
+          "nonzero_count": 221,
+          "std": 0.03184666955357417
+        },
+        "observation/timestamp/control/step_start": {
+          "n": 221,
+          "monotonic_strict": true,
+          "delta_min": 69,
+          "delta_median": 70.0,
+          "delta_max": 73,
+          "unit_note": "droid.misc.time.time_ms() is time.time_ns() // 1_000_000. Values are milliseconds; per-stream alignment must still use recorded timestamps."
+        },
+        "observation/timestamp/control/control_start": {
+          "n": 221,
+          "monotonic_strict": true,
+          "delta_min": 69,
+          "delta_median": 71.0,
+          "delta_max": 74,
+          "unit_note": "droid.misc.time.time_ms() is time.time_ns() // 1_000_000. Values are milliseconds; per-stream alignment must still use recorded timestamps."
+        },
+        "observation/timestamp/cameras/18026681_estimated_capture": {
+          "n": 221,
+          "monotonic_strict": true,
+          "delta_min": 50,
+          "delta_median": 67.0,
+          "delta_max": 100,
+          "unit_note": "droid.misc.time.time_ms() is time.time_ns() // 1_000_000. Values are milliseconds; per-stream alignment must still use recorded timestamps."
+        }
+      },
+      "droid_command_state_mae": 0.026198624511647242,
+      "droid_command_state_exact_equal": false,
+      "droid_episode_frames": 221,
+      "droid_success": false,
+      "droid_failure": true,
+      "agibot_extra_fields": {
+        "intervened": {
+          "shape": [
+            391
+          ],
+          "unique": [
+            false
+          ],
+          "counts": [
+            391
+          ]
+        },
+        "succeed": {
+          "shape": [
+            391
+          ],
+          "unique": [
+            false
+          ],
+          "counts": [
+            391
+          ]
+        },
+        "reward": {
+          "shape": [
+            391
+          ],
+          "unique": [
+            0.0
+          ],
+          "counts": [
+            391
+          ]
+        },
+        "done": {
+          "shape": [
+            391
+          ],
+          "unique": [
+            false
+          ],
+          "counts": [
+            391
+          ]
+        },
+        "truncated": {
+          "shape": [
+            391
+          ],
+          "unique": [
+            false
+          ],
+          "counts": [
+            391
+          ]
+        },
+        "action_prob": {
+          "shape": [
+            391
+          ],
+          "unique": [
+            0.0
+          ],
+          "counts": [
+            391
+          ]
+        }
+      },
+      "agibot_timestamp_delta_seconds": {
+        "min": 0.03333282470703125,
+        "median": 0.03333330154418945,
+        "max": 0.033333778381347656
+      },
+      "agibot_path": "PhysicalReasoning/opensourcev4-20261001/lerobot/task_100347/02/data/chunk-000/episode_000000.parquet",
+      "file_hashes": {
+        "droid_failure_sample.h5": "cde5237ada505c50f672ee98c54af289376cf7810294e0a2e01b34317d88597a",
+        "agibot_phys_episode0.parquet": "c7b3df6deb3786eabfaaa2eeb4bc99ff278e733f322042d04c8e5f1fca57a18c",
+        "agibot_phys_info.json": "bf65894cfeaa944ae5b51073ee8d9c1f5df8c292dea99cd01f016d837c9bd3cc"
+      },
+      "droid_source_url": "https://storage.googleapis.com/download/storage/v1/b/gresearch/o/robotics%2Fdroid_raw%2F1.0.1%2FAUTOLab%2Ffailure%2F2023-07-07%2FFri_Jul__7_09:45:39_2023%2Ftrajectory.h5?generation=1710756229283371&alt=media",
+      "agibot_source_url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/resolve/main/PhysicalReasoning/opensourcev4-20261001/lerobot/task_100347/02/data/chunk-000/episode_000000.parquet",
+      "agibot_schema_url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026/resolve/main/PhysicalReasoning/opensourcev4-20261001/lerobot/task_100347/02/meta/info.json",
+      "interpretation_cautions": [
+        "AgiBot extra RL-style columns in this sample are all false/zero and cannot be assumed valid RL labels.",
+        "AgiBot wrench is 24D with empty field description. Nonzero variation does not establish calibrated 6D physical force semantics.",
+        "DROID controller latency is not end-to-end pipeline latency.",
+        "DROID raw episode fields must not be attributed to simplified RLDS.",
+        "One episode per source cannot establish dataset-wide completeness.",
+        "No object mass, friction or center-of-mass parameter labels found in the inspected schemas."
+      ]
+    },
+    "maniskill": {
+      "ms_pushcube_meta": {
+        "env_info": {
+          "env_id": "PushCube-v1",
+          "env_kwargs": {
+            "num_envs": 1024,
+            "reconfiguration_freq": 1,
+            "human_render_camera_configs": {
+              "shader_pack": "default"
+            },
+            "obs_mode": "state",
+            "render_mode": "rgb_array",
+            "sim_backend": "physx_cuda",
+            "control_mode": "pd_ee_delta_pos"
+          },
+          "max_episode_steps": 50
+        },
+        "episode_count": 1021,
+        "success_count": 1021,
+        "source_type": "rl",
+        "source_desc": "Demonstrations generated by rolling out a PPO dense reward trained policy",
+        "commit_info": {
+          "commit_id": "baab60ede2e89167c1b7aaed41a9aa8e690a9d1e",
+          "branch": "il-baselines"
+        },
+        "episode_example": {
+          "episode_id": 0,
+          "episode_seed": 40194941,
+          "control_mode": "pd_ee_delta_pos",
+          "elapsed_steps": 50,
+          "reset_kwargs": {},
+          "success": true
+        }
+      },
+      "ms_pusht_meta": {
+        "env_info": {
+          "env_id": "PushT-v1",
+          "env_kwargs": {
+            "num_envs": 1024,
+            "reconfiguration_freq": 1,
+            "human_render_camera_configs": {
+              "shader_pack": "default"
+            },
+            "obs_mode": "state",
+            "render_mode": "rgb_array",
+            "sim_backend": "physx_cuda",
+            "control_mode": "pd_ee_delta_pos"
+          },
+          "max_episode_steps": 100
+        },
+        "episode_count": 888,
+        "success_count": 888,
+        "source_type": "rl",
+        "source_desc": "Demonstrations generated by rolling out a PPO dense reward trained policy",
+        "commit_info": {
+          "commit_id": "baab60ede2e89167c1b7aaed41a9aa8e690a9d1e",
+          "branch": "il-baselines"
+        },
+        "episode_example": {
+          "episode_id": 0,
+          "episode_seed": 40194941,
+          "control_mode": "pd_ee_delta_pos",
+          "elapsed_steps": 93,
+          "reset_kwargs": {},
+          "success": true
+        }
+      },
+      "sample_h5": {
+        "file_bytes": 10503966,
+        "episode_count": 1021,
+        "trajectory0": {
+          "actions": {
+            "shape": [
+              50,
+              4
+            ],
+            "dtype": "float32"
+          },
+          "env_states/actors/cube": {
+            "shape": [
+              51,
+              13
+            ],
+            "dtype": "float32"
+          },
+          "env_states/actors/goal_region": {
+            "shape": [
+              51,
+              13
+            ],
+            "dtype": "float32"
+          },
+          "env_states/actors/table-workspace": {
+            "shape": [
+              51,
+              13
+            ],
+            "dtype": "float32"
+          },
+          "env_states/articulations/panda": {
+            "shape": [
+              51,
+              31
+            ],
+            "dtype": "float32"
+          },
+          "success": {
+            "shape": [
+              50
+            ],
+            "dtype": "bool"
+          },
+          "terminated": {
+            "shape": [
+              50
+            ],
+            "dtype": "bool"
+          },
+          "truncated": {
+            "shape": [
+              50
+            ],
+            "dtype": "bool"
+          }
+        },
+        "actions_first2": [
+          [
+            0.2798733115196228,
+            0.9777823090553284,
+            -2.8015947341918945,
+            -1.2777694463729858
+          ],
+          [
+            0.5455663204193115,
+            -0.3881552517414093,
+            -2.9918770790100098,
+            -1.5474069118499756
+          ]
+        ]
+      }
+    },
+    "physprobe_phydex": {
+      "physprobe_push_episode": {
+        "rows": 245,
+        "columns": [
+          "observation.state",
+          "action",
+          "timestamp",
+          "frame_index",
+          "episode_index",
+          "index",
+          "task_index",
+          "next.done",
+          "next.reward",
+          "physics_gt.ee_position",
+          "physics_gt.ee_orientation",
+          "physics_gt.ee_velocity",
+          "physics_gt.ee_angular_velocity",
+          "physics_gt.ee_acceleration",
+          "physics_gt.object_position",
+          "physics_gt.object_orientation",
+          "physics_gt.object_velocity",
+          "physics_gt.object_angular_velocity",
+          "physics_gt.object_acceleration",
+          "physics_gt.ee_to_object_distance",
+          "physics_gt.object_on_surface",
+          "physics_gt.contact_flag",
+          "physics_gt.contact_force",
+          "physics_gt.contact_point",
+          "physics_gt.contact_finger_l_object_flag",
+          "physics_gt.contact_finger_l_object_force",
+          "physics_gt.target_position",
+          "physics_gt.contact_object_surface_flag",
+          "physics_gt.contact_object_surface_force",
+          "physics_gt.object_to_target_distance",
+          "physics_gt.phase"
+        ],
+        "fields": {
+          "observation.state": {
+            "shape": [
+              245,
+              8
+            ],
+            "min": -3.1402180194854736,
+            "max": 3.1415278911590576,
+            "nonzero": 1715,
+            "first": [
+              0.4516143798828125,
+              0.006233692169189453,
+              0.3527199923992157,
+              3.0918514728546143,
+              -0.7276190519332886,
+              0.08281131088733673,
+              0.0,
+              0.49155569076538086
+            ],
+            "std": [
+              0.06402502438851015,
+              0.05884621017335237,
+              0.14640488236849805,
+              2.8099339231815845,
+              0.3288935564921722,
+              0.13658602002466566,
+              0.0,
+              0.038748892122374465
+            ]
+          },
+          "action": {
+            "shape": [
+              245,
+              7
+            ],
+            "min": -0.14635822176933289,
+            "max": 0.1300203949213028,
+            "nonzero": 537,
+            "first": [
+              0.0023407423868775368,
+              0.032768793404102325,
+              -0.14635822176933289,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "std": [
+              0.06152970928334377,
+              0.07096340540548783,
+              0.08247309016670731,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "timestamp": {
+            "shape": [
+              245
+            ],
+            "min": 0.10000000149011612,
+            "max": 4.980000019073486,
+            "nonzero": 245,
+            "first": 0.10000000149011612,
+            "std": 1.4144963793062804,
+            "delta_unique": [
+              0.02
+            ]
+          },
+          "next.done": {
+            "shape": [
+              245
+            ],
+            "min": 0.0,
+            "max": 1.0,
+            "nonzero": 1,
+            "first": 0.0,
+            "std": 0.06375714021148289
+          },
+          "next.reward": {
+            "shape": [
+              245
+            ],
+            "min": 0.0995558425784111,
+            "max": 0.1685636341571808,
+            "nonzero": 245,
+            "first": 0.1509496122598648,
+            "std": 0.025768677825826165
+          },
+          "physics_gt.object_position": {
+            "shape": [
+              245,
+              3
+            ],
+            "min": -7.613589763641357,
+            "max": 8.055924415588379,
+            "nonzero": 735,
+            "first": [
+              8.002254486083984,
+              -7.486262798309326,
+              0.03200000151991844
+            ],
+            "std": [
+              0.02199650375545847,
+              0.055881172880639485,
+              0.0032039706867385575
+            ]
+          },
+          "physics_gt.contact_flag": {
+            "shape": [
+              245,
+              1
+            ],
+            "min": 0.0,
+            "max": 1.0,
+            "nonzero": 60,
+            "first": [
+              0.0
+            ],
+            "std": [
+              0.43002668378990766
+            ]
+          },
+          "physics_gt.contact_force": {
+            "shape": [
+              245,
+              3
+            ],
+            "min": -132.8391876220703,
+            "max": 96.40543365478516,
+            "nonzero": 180,
+            "first": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "std": [
+              13.539926441348141,
+              4.692803402847028,
+              21.391530229375018
+            ]
+          },
+          "physics_gt.target_position": {
+            "shape": [
+              245,
+              3
+            ],
+            "min": 0.0,
+            "max": 0.0,
+            "nonzero": 0,
+            "first": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "std": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "physprobe_drawer_episode": {
+        "rows": 295,
+        "columns": [
+          "observation.state",
+          "action",
+          "timestamp",
+          "frame_index",
+          "episode_index",
+          "index",
+          "task_index",
+          "next.done",
+          "next.reward",
+          "physics_gt.ee_position",
+          "physics_gt.ee_orientation",
+          "physics_gt.ee_velocity",
+          "physics_gt.ee_angular_velocity",
+          "physics_gt.ee_acceleration",
+          "physics_gt.drawer_joint_pos",
+          "physics_gt.drawer_joint_vel",
+          "physics_gt.handle_position",
+          "physics_gt.handle_velocity",
+          "physics_gt.contact_flag",
+          "physics_gt.contact_force",
+          "physics_gt.contact_point",
+          "physics_gt.contact_finger_l_handle_flag",
+          "physics_gt.contact_finger_l_handle_force",
+          "physics_gt.contact_finger_r_handle_flag",
+          "physics_gt.contact_finger_r_handle_force",
+          "physics_gt.drawer_opening_extent",
+          "physics_gt.phase"
+        ],
+        "fields": {
+          "observation.state": {
+            "shape": [
+              295,
+              8
+            ],
+            "min": -3.0958259105682373,
+            "max": 2.9323995113372803,
+            "nonzero": 2065,
+            "first": [
+              0.4413318634033203,
+              0.0897989273071289,
+              0.4011703431606293,
+              -2.839594602584839,
+              -0.7813695073127747,
+              -0.22267167270183563,
+              0.0,
+              0.31465062499046326
+            ],
+            "std": [
+              0.09983594154679289,
+              0.021356720829528695,
+              0.03360271294121709,
+              0.49505176716387017,
+              0.12633107947806616,
+              0.37699842541608203,
+              0.0,
+              0.20830619296908617
+            ]
+          },
+          "action": {
+            "shape": [
+              295,
+              7
+            ],
+            "min": -3.3110525608062744,
+            "max": 2.391116142272949,
+            "nonzero": 1770,
+            "first": [
+              0.651836097240448,
+              -2.383416175842285,
+              0.4759807586669922,
+              2.391116142272949,
+              -0.14005473256111145,
+              0.9982470273971558,
+              0.0
+            ],
+            "std": [
+              0.33102989684660694,
+              0.6891700855475776,
+              0.47398067043163844,
+              0.7935838011534526,
+              0.6920255888307661,
+              0.6299905675555304,
+              0.0
+            ]
+          },
+          "timestamp": {
+            "shape": [
+              295
+            ],
+            "min": 0.0833333358168602,
+            "max": 4.983333110809326,
+            "nonzero": 295,
+            "first": 0.0833333358168602,
+            "std": 1.4193112569131912,
+            "delta_unique": [
+              0.016666,
+              0.016667
+            ]
+          },
+          "next.done": {
+            "shape": [
+              295
+            ],
+            "min": 0.0,
+            "max": 1.0,
+            "nonzero": 1,
+            "first": 0.0,
+            "std": 0.058123485421973715
+          },
+          "next.reward": {
+            "shape": [
+              295
+            ],
+            "min": 0.02451648749411106,
+            "max": 0.21214865148067474,
+            "nonzero": 295,
+            "first": 0.02451648749411106,
+            "std": 0.03909048692276267
+          },
+          "physics_gt.drawer_joint_pos": {
+            "shape": [
+              295,
+              1
+            ],
+            "min": 0.0,
+            "max": 0.3928309381008148,
+            "nonzero": 283,
+            "first": [
+              0.0
+            ],
+            "std": [
+              0.0978977525328958
+            ]
+          },
+          "physics_gt.contact_flag": {
+            "shape": [
+              295,
+              1
+            ],
+            "min": 0.0,
+            "max": 1.0,
+            "nonzero": 79,
+            "first": [
+              0.0
+            ],
+            "std": [
+              0.4428110045507236
+            ]
+          },
+          "physics_gt.contact_force": {
+            "shape": [
+              295,
+              3
+            ],
+            "min": -173.06069946289062,
+            "max": 429.27508544921875,
+            "nonzero": 240,
+            "first": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "std": [
+              32.688833462259524,
+              23.20707288917213,
+              60.07894040075738
+            ]
+          }
+        }
+      },
+      "phydex_episode": {
+        "rows": 171,
+        "columns": [
+          "observation.state",
+          "action",
+          "observation.wrench",
+          "observation.wrench_valid",
+          "timestamp",
+          "observation.camera_timestamp.left",
+          "observation.camera_timestamp.right",
+          "observation.camera_timestamp.wrist",
+          "frame_index",
+          "episode_index",
+          "index",
+          "task_index",
+          "benchmark_task_index"
+        ],
+        "fields": {
+          "observation.state": {
+            "shape": [
+              171,
+              7
+            ],
+            "min": -2.894804000854492,
+            "max": 1.8544189929962158,
+            "nonzero": 1196,
+            "first": [
+              0.05287860333919525,
+              -1.5257749557495117,
+              1.6570605039596558,
+              -1.6072044372558594,
+              -1.6520181894302368,
+              -0.002457752823829651,
+              0.0
+            ],
+            "std": [
+              0.4374598526861459,
+              0.21267027370301045,
+              0.4139377395455654,
+              0.424821258854234,
+              0.3299900916035004,
+              0.4113300076714041,
+              0.059393463054988056
+            ]
+          },
+          "action": {
+            "shape": [
+              171,
+              7
+            ],
+            "min": -3.0138964653015137,
+            "max": 1.8458141088485718,
+            "nonzero": 1197,
+            "first": [
+              0.05287860333919525,
+              -1.5257749557495117,
+              1.6570605039596558,
+              -1.6072044372558594,
+              -1.6520181894302368,
+              -0.002457752823829651,
+              1.0
+            ],
+            "std": [
+              0.4450430725620226,
+              0.2186385447624279,
+              0.43974440599146863,
+              0.4546127638206635,
+              0.3685582701873002,
+              0.3967474924369952,
+              0.9385919367363221
+            ]
+          },
+          "observation.wrench": {
+            "shape": [
+              171,
+              6
+            ],
+            "min": -78.72181701660156,
+            "max": 16.362152099609375,
+            "nonzero": 1020,
+            "first": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "std": [
+              3.9744755662791236,
+              2.960465555675494,
+              21.86194767047142,
+              0.4746412256796278,
+              0.10484285079936743,
+              0.09518390127120797
+            ]
+          },
+          "observation.wrench_valid": {
+            "shape": [
+              171,
+              1
+            ],
+            "min": 0.0,
+            "max": 1.0,
+            "nonzero": 170,
+            "first": [
+              0.0
+            ],
+            "std": [
+              0.07624798134739938
+            ]
+          },
+          "timestamp": {
+            "shape": [
+              171
+            ],
+            "min": 0.0,
+            "max": 17.0,
+            "nonzero": 170,
+            "first": 0.0,
+            "std": 4.9362603909683855,
+            "delta_unique": [
+              0.099998,
+              0.099999,
+              0.1
+            ]
+          }
+        },
+        "compare_observation.state": {
+          "same_t_MAE": 0.1841322264396786,
+          "next_t_MAE": 0.17259717167891853
+        }
+      }
+    },
+    "piper_community": {
+      "scope": "One public Parquet file and info.json; no video or full dataset audit.",
+      "rows": 102,
+      "columns": [
+        "observation.state",
+        "action",
+        "timestamp",
+        "episode_index",
+        "frame_index",
+        "index",
+        "next.done",
+        "next.reward",
+        "task_index"
+      ],
+      "sample_sha256": "16c093fe2ba868516d62005ff02f1e9fe4a3873957378b59691be4eea1a65176",
+      "sample_bytes": 11422,
+      "info_summary": {
+        "robot_type": null,
+        "total_episodes": 229,
+        "total_frames": 24814,
+        "fps": 10,
+        "features": {
+          "timestamp": {
+            "dtype": "float64",
+            "shape": [
+              1
+            ]
+          },
+          "frame_index": {
+            "dtype": "int64",
+            "shape": [
+              1
+            ]
+          },
+          "episode_index": {
+            "dtype": "int64",
+            "shape": [
+              1
+            ]
+          },
+          "task_index": {
+            "dtype": "int64",
+            "shape": [
+              1
+            ]
+          },
+          "index": {
+            "dtype": "int64",
+            "shape": [
+              1
+            ]
+          },
+          "next.done": {
+            "dtype": "bool",
+            "shape": [
+              1
+            ]
+          },
+          "next.reward": {
+            "dtype": "float32",
+            "shape": [
+              1
+            ]
+          },
+          "observation.state": {
+            "shape": [
+              7
+            ],
+            "dtype": "float32"
+          },
+          "action": {
+            "shape": [
+              7
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.gripper": {
+            "shape": [
+              400,
+              640,
+              3
+            ],
+            "dtype": "video",
+            "names": [
+              "height",
+              "width",
+              "channel"
+            ],
+            "video_info": {
+              "video.fps": 10,
+              "video.codec": "av1",
+              "video.pix_fmt": "yuv420p",
+              "video.is_depth_map": false,
+              "has_audio": false
+            }
+          },
+          "observation.images.front": {
+            "shape": [
+              400,
+              640,
+              3
+            ],
+            "dtype": "video",
+            "names": [
+              "height",
+              "width",
+              "channel"
+            ],
+            "video_info": {
+              "video.fps": 10,
+              "video.codec": "av1",
+              "video.pix_fmt": "yuv420p",
+              "video.is_depth_map": false,
+              "has_audio": false
+            }
+          },
+          "observation.images.right": {
+            "shape": [
+              400,
+              640,
+              3
+            ],
+            "dtype": "video",
+            "names": [
+              "height",
+              "width",
+              "channel"
+            ],
+            "video_info": {
+              "video.fps": 10,
+              "video.codec": "av1",
+              "video.pix_fmt": "yuv420p",
+              "video.is_depth_map": false,
+              "has_audio": false
+            }
+          }
+        }
+      },
+      "sources": [
+        "https://huggingface.co/datasets/ISdept/piper_arm",
+        "https://huggingface.co/datasets/ISdept/piper_arm/resolve/main/meta/info.json",
+        "https://huggingface.co/datasets/ISdept/piper_arm/resolve/main/data/chunk-000/file-000.parquet"
+      ]
+    },
+    "phydex_all_episode_metadata": {
+      "rows": 35357,
+      "distinct_keys": [
+        "episode_index",
+        "length",
+        "tasks"
+      ],
+      "sha256": "02dd7afc74121a434d5a498a6ceb83251d06ae5644a6036ee206ad7f58145718",
+      "source": "https://huggingface.co/datasets/haov3830/PhyDEX/resolve/main/meta/episodes.jsonl",
+      "scope": "All standard episodes.jsonl rows. This does not audit every original generation file or assert that no labels exist anywhere else."
+    }
+  },
+  "recommended_experiments": [
+    {
+      "name": "执行侧快速适应",
+      "data": "NAD单平台",
+      "split": "先整轨迹去重，再按负载和动作族留出，最后切窗口",
+      "comparison": "固定模型、匹配历史长度的序列模型、在线latent",
+      "metrics": "预测误差、前缀长度适应曲线、时域误差",
+      "boundary": "不将负载生成的力标签或未来遥测放入在线输入"
+    },
+    {
+      "name": "真实视觉交互建模",
+      "data": "DROID raw；后续FMB",
+      "split": "完整轨迹、场景、对象身份分组",
+      "comparison": "当前帧与历史条件模型；腕摄与额外相机条件分开",
+      "metrics": "未来本体/物体运动预测；追踪伪标签误差",
+      "boundary": "场景多样性不是受控物理参数实验"
+    },
+    {
+      "name": "完整结构与任务相关更新",
+      "data": "ManiSkill现成演示+新生成可控仿真交互",
+      "split": "执行条件和物体物理条件的未见组合",
+      "comparison": "长历史固定模型、统一latent更新、结构化latent更新、加入任务相关更新",
+      "metrics": "首次接触、累计适应、候选动作排序、闭环成功/时间/交互/计算成本",
+      "boundary": "物理GT仅用于划分、诊断和oracle；不能强制状态回放来伪造新物理执行结果"
+    }
+  ]
+}

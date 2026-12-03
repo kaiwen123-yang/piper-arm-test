@@ -1,0 +1,89 @@
+{
+  "repository": "https://github.com/mani-skill/ManiSkill",
+  "commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "verified_date": "2026-12-03",
+  "files": [
+    {
+      "path": "examples/baselines/ppo/README.md",
+      "sha256": "5554ddc43a52c325ccae8d4e706c18445559a8076085f482880b781e00addc6e",
+      "bytes": 5975,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "examples/baselines/ppo/ppo.py",
+      "sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+      "bytes": 22982,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "examples/baselines/diffusion_policy/README.md",
+      "sha256": "72554234af228b95457b296ff897d28415f546359ee1e48217ea7ef7b96f4834",
+      "bytes": 3905,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "examples/baselines/diffusion_policy/train.py",
+      "sha256": "1581bfe47184940c58143957ff0a3a284b40b86dcd5c3733aa592f75b47393a1",
+      "bytes": 19799,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "examples/baselines/diffusion_policy/train_rgbd.py",
+      "sha256": "efe90391bfef8eb398f31490d33bc6f77c61c8156198b8a23ed669eac3a5ae12",
+      "bytes": 26259,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "examples/baselines/diffusion_policy/baselines.sh",
+      "sha256": "fdd043bb2d3467f1efa2620e25b5c1eba2da9d7b29be62e94cfea9e2b3b34122",
+      "bytes": 4030,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "scripts/data_generation/replay_for_il_baselines.sh",
+      "sha256": "25a53442b1a1e8314383abb022f9de41ef432cecfb9738e8c8dca339444bd0c4",
+      "bytes": 3714,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "mani_skill/envs/tasks/tabletop/push_cube.py",
+      "sha256": "9af1d9fd3f84544ce2f38a49d944e30a96a9a12f82befbe478daab9c3c019f66",
+      "bytes": 12862,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "mani_skill/agents/robots/panda/panda.py",
+      "sha256": "bf85577be75b7513802e676decb5543e3e65f2a3dfbc26175dd8b77ae57691f3",
+      "bytes": 9985,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "mani_skill/trajectory/replay_trajectory.py",
+      "sha256": "ef98ccc7c7f16161a978534be6c159bd25c9f89f12182a97aed2452ddcd34d1e",
+      "bytes": 27691,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "mani_skill/utils/download_demo.py",
+      "sha256": "1eef894a4c50a6ca0b87165e33e9b6348783881500d9832803a7091f41eb55a1",
+      "bytes": 4454,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "mani_skill/examples/demo_random_action.py",
+      "sha256": "4fd8d9116d9324e489d3e931c1614ef92c0df838d5096ff053d4eefe4f2e4e92",
+      "bytes": 5478,
+      "matches_previously_fetched_main": true
+    },
+    {
+      "path": "examples/baselines/diffusion_policy/diffusion_policy/evaluate.py",
+      "sha256": "9190ca02fa8cc022e8785267662352ecc699ffe3667a461ac972303d45cf96ee",
+      "bytes": 1679
+    },
+    {
+      "path": "examples/baselines/diffusion_policy/diffusion_policy/make_env.py",
+      "sha256": "8c00da0351d30e7cf484dfc183750e15024aaa6d30556cb22cd793651e0341f6",
+      "bytes": 3630
+    }
+  ]
+}
