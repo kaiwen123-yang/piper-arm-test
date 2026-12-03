@@ -6,6 +6,8 @@
     "sha256": "ffd141c573063f712bfb4d87d16285df5296cb4cf16e40fc5bd10bedc5d219eb",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/wrist-policy/best.pt",
     "role": "weights_only",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "wrist-policy/best.pt",
     "git_file": "reports/r3/wrist-policy/selected-weights.pt.gz",
     "compressed_sha256": "71654d30629bb81ed11e615f7c2c769510d6f56fd07c9d0592080957e052ea92"
   },
@@ -15,7 +17,9 @@
     "bytes": 754869,
     "sha256": "10bcaf43a946071590bc2a0697d4daa9a6e153ac0a4becb54450f8307915e932",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/wrist-policy/latest-training-state.pt",
-    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume"
+    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "wrist-policy/latest-training-state.pt"
   },
   {
     "run": "state-response",
@@ -24,6 +28,8 @@
     "sha256": "2844baa52d7345965a6b86e0b459fbfdaef9738455de261b1b72b97bc4a4d849",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/state-response/best.pt",
     "role": "weights_only",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "state-response/best.pt",
     "git_file": "reports/r3/state-response/selected-weights.pt.gz",
     "compressed_sha256": "689d2870c614f54a1b3d0b644383f8dfbd20c27c8f9af3c9a93c7d6e9c9b2c1e"
   },
@@ -33,7 +39,9 @@
     "bytes": 492077,
     "sha256": "576c4c30854af0725007f310ce81fda9936f02f423274f1fbe0ab5dda6bfed0e",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/state-response/latest-training-state.pt",
-    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume"
+    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "state-response/latest-training-state.pt"
   },
   {
     "run": "wrist-response",
@@ -42,6 +50,8 @@
     "sha256": "d5268e5b31821d6ccb0f8805558ec449cca1190a1977a2a8afd7158a3df67215",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/wrist-response/best.pt",
     "role": "weights_only",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "wrist-response/best.pt",
     "git_file": "reports/r3/wrist-response/selected-weights.pt.gz",
     "compressed_sha256": "19d7c1bf21ae2c6f105c03d672a0bd1ec3d7d6171e09e2c54519762f84b14855"
   },
@@ -51,7 +61,9 @@
     "bytes": 634677,
     "sha256": "6393a75ebf1aedd9d7d121b4b4956fbc505810179c9b60d9f76f87955d6dcfc1",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/wrist-response/latest-training-state.pt",
-    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume"
+    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "wrist-response/latest-training-state.pt"
   },
   {
     "run": "state-command1",
@@ -60,6 +72,8 @@
     "sha256": "11b90e92560392999c5614bd97a0759c4b75a38a4082d3bd05e62bda42039c52",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/state-command1/best.pt",
     "role": "weights_only",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "state-command1/best.pt",
     "git_file": "reports/r3/state-command1/selected-weights.pt.gz",
     "compressed_sha256": "343cb04c961432f7ef2029bf11ec2272729ad284935a6a23cc6f9fb004a29d77"
   },
@@ -69,7 +83,9 @@
     "bytes": 384557,
     "sha256": "079025df1167bd226376cb55cf68ade512ceae01bc91be5b9c8be4af1f609442",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/state-command1/latest-training-state.pt",
-    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume"
+    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "state-command1/latest-training-state.pt"
   },
   {
     "run": "wrist-command1",
@@ -78,6 +94,8 @@
     "sha256": "8b31d3d088874ae2516620e0ce2eb8bae577a2ce62f316bba7b1933a530b2ee3",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/wrist-command1/best.pt",
     "role": "weights_only",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "wrist-command1/best.pt",
     "git_file": "reports/r3/wrist-command1/selected-weights.pt.gz",
     "compressed_sha256": "e4738b9b4d1379e0ca0e2f831ebceef64f7784810f4b05261e53b4b880b3621f"
   },
@@ -87,6 +105,18 @@
     "bytes": 527157,
     "sha256": "8d9ee0fd319ca788240977a03f8fbd0669bcbc35b7417bdcac082ad6e3ba2bd1",
     "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/wrist-command1/latest-training-state.pt",
-    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume"
+    "role": "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-research-models.tar.gz",
+    "release_representation": "wrist-command1/latest-training-state.pt"
+  },
+  {
+    "run": "native-exterior",
+    "file": "best-ema.pt",
+    "bytes": 488454730,
+    "sha256": "179316c2c62fec04fdf2140003daba7d550f685ef9f594708a0941b457fb52dc",
+    "d54_path": "/root/autodl-tmp/piper-round01/runs/r3/native-exterior/best-ema.pt",
+    "role": "weights_only",
+    "release_url": "https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/r3-native-exterior.tar.zst",
+    "release_representation": "lossless_delta_against_pinned_ResNet50"
   }
 ]

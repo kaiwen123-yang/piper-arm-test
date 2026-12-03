@@ -1,8 +1,11 @@
 """Build the public R2 evidence and checkpoint archives after formal evaluation."""
 import argparse
+import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tarfile
 
 
@@ -29,6 +32,16 @@ def main():
     r2 = args.root / "runs" / "r2"
     formal = r2 / "formal"
     assert json.loads((formal / "summary.json").read_text())["n"] == 100
+    report = args.repo / "reports/r2"
+    scripts = args.repo / "scripts/r2"
+    subprocess.run([sys.executable, str(scripts / "check_initials.py"),
+                    "--official", str(args.official), "--formal", str(formal),
+                    "--output", str(report / "formal/initial_state_audit.csv")], check=True)
+    published_scripts = sorted(scripts.glob("*.py")) + sorted(scripts.glob("*.sh"))
+    post_lock = {"captured": dt.datetime.now().astimezone().isoformat(),
+                 "prior_lock_sha256": digest(report / "run_lock.json"),
+                 "script_sha256": {p.name: digest(p) for p in published_scripts}}
+    (report / "postprocess_lock.json").write_text(json.dumps(post_lock, indent=2) + "\n")
     nominal = args.official / "runs" / "dp_pushcube_nominal_rgb_s1"
     checkpoints = args.output / "r2-pushcube-checkpoints.tar"
     with tarfile.open(checkpoints, "w") as arc:
@@ -37,6 +50,13 @@ def main():
         arc.add(args.repo / "configs/r2/nominal.json", arcname="nominal.json")
     evidence = args.output / "r2-pushcube-evidence.tar.gz"
     with tarfile.open(evidence, "w:gz", compresslevel=2) as arc:
+        for script in published_scripts:
+            arc.add(script, arcname=f"implementation/{script.name}", recursive=False)
+        arc.add(report / "run_lock.json", arcname="provenance/run_lock.json")
+        arc.add(report / "postprocess_lock.json", arcname="provenance/postprocess_lock.json")
+        arc.add(report / "official_reset_probe.json", arcname="provenance/official_reset_probe.json")
+        arc.add(report / "formal/initial_state_audit.csv", arcname="formal/initial_state_audit.csv")
+        arc.add(report / "formal/initial_state_audit.json", arcname="formal/initial_state_audit.json")
         add_dir(arc, formal, "formal")
         add_dir(arc, r2 / "recorder-dev", "dev")
         add_dir(arc, args.official / "train-workload", "training")
@@ -44,6 +64,12 @@ def main():
         add_dir(arc, r2 / (args.replay.name+"-workload"), "replay-workload")
         add_dir(arc, nominal / "videos", "training-eval-videos")
         add_dir(arc, r2 / "renderer-pairs", "renderer-pairs")
+        # The official success filter discards the failed training conversion.
+        # Keep the independent replays while excluding the original-data symlink.
+        for folder in ("conversion-failure", "unfiltered-prefix"):
+            for file in sorted((r2 / folder).rglob("*")):
+                if file.is_file() and not file.is_symlink():
+                    arc.add(file, arcname=str(Path(folder) / file.relative_to(r2 / folder)), recursive=False)
         add_dir(arc, args.repo / "data_manifests/r2", "data-manifests")
         arc.add(args.official / "train_rgbd_record.py", arcname="train_rgbd_record.py")
         arc.add(args.repo / "configs/r2/nominal.json", arcname="nominal.json")
@@ -65,6 +91,8 @@ def main():
             best = "checkpoints/final_after_budget.pt"
         assert hashlib.file_digest(arc.extractfile(best), "sha256").hexdigest() == selected_hash
     with tarfile.open(evidence) as arc:
+        code = arc.extractfile("implementation/package_artifacts.py")
+        assert hashlib.file_digest(code, "sha256").hexdigest() == post_lock["script_sha256"]["package_artifacts.py"]
         assert len([m for m in arc if m.name.startswith("formal/videos/") and m.isfile()]) == 100
         first = "formal/episodes/seed-57000.npz"
         assert hashlib.file_digest(arc.extractfile(first), "sha256").hexdigest() == digest(r2/first)

@@ -6,3 +6,4 @@ reports/**/command.txt -text -whitespace
 reports/**/console*.txt -text -whitespace
 reports/**/*evaluator.txt -text -whitespace
 reports/**/*.jsonl -text
+reports/**/*.svg -text -whitespace

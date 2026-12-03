@@ -1,0 +1,17 @@
+factor,input,n_test_seed_pairs,balanced_accuracy,bootstrap_lo,bootstrap_hi,paired_order_accuracy,paired_order_lo,paired_order_hi
+mass,wrist_initial,10,0.5,0.5,0.5,0.5,0.5,0.5
+mass,wrist_history,10,0.6,0.5,0.75,0.75,0.5,1.0
+mass,proprio_history,10,0.6,0.4,0.8,0.6,0.3,0.9
+mass,wrist_plus_proprio,10,0.45,0.3,0.6,0.7,0.4,1.0
+friction,wrist_initial,10,0.5,0.5,0.5,0.5,0.5,0.5
+friction,wrist_history,10,0.5,0.5,0.5,0.35,0.1,0.65
+friction,proprio_history,10,0.5,0.35,0.65,0.6,0.3,0.9
+friction,wrist_plus_proprio,10,0.5,0.5,0.5,0.6,0.3,0.9
+stiffness,wrist_initial,10,0.5,0.5,0.5,0.5,0.5,0.5
+stiffness,wrist_history,10,0.9,0.75,1.0,1.0,1.0,1.0
+stiffness,proprio_history,10,0.95,0.85,1.0,1.0,1.0,1.0
+stiffness,wrist_plus_proprio,10,0.95,0.85,1.0,1.0,1.0,1.0
+damping,wrist_initial,10,0.5,0.5,0.5,0.5,0.5,0.5
+damping,wrist_history,10,0.95,0.85,1.0,0.9,0.7,1.0
+damping,proprio_history,10,0.95,0.85,1.0,1.0,1.0,1.0
+damping,wrist_plus_proprio,10,1.0,1.0,1.0,1.0,1.0,1.0

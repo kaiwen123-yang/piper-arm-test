@@ -1,0 +1,25 @@
+{
+  "verified": "2026-12-03T17:29:27.149722+08:00",
+  "storage": "H:/piper-arm-test/round-01-20261203",
+  "verified_public_archives": [
+    {
+      "name": "r2-pushcube-checkpoints.tar",
+      "bytes": 451215360,
+      "sha256": "8ba7f2a7738991c90d73afbce1e41724180a27415dbf4508ca0a4e7305b9bf72"
+    },
+    {
+      "name": "r2-pushcube-evidence.tar.gz",
+      "bytes": 91455970,
+      "sha256": "ce1a278da2d48b5b00dd80f82323bcb3606732ee43edcd6581e0fa3c88b88480"
+    }
+  ],
+  "checksum_index_sha256": "5bf4ecb39166d6910f18f71fab1448f235360bde521e09cc4bf3bf5eba8c424d",
+  "individual_contents_read_back": {
+    "complete_videos": 100,
+    "numerical_episodes": 100,
+    "checkpoints": 9,
+    "execution_scripts": 14
+  },
+  "frozen_model_sha256": "1fcecff64554544ab7b35d05a2cc161de6dfe81d9871dcae0cff17182f9a5b54",
+  "packaging_script_sha256": "9a3ccee458cbc0c69ecad1a58a27972dcb52cda956af85bc31db4c7045082148"
+}

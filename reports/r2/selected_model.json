@@ -1,0 +1,105 @@
+{
+  "selected_file": "best_eval_success_at_end.pt",
+  "selected_sha256": "1fcecff64554544ab7b35d05a2cc161de6dfe81d9871dcae0cff17182f9a5b54",
+  "selection_iteration_label": 25000,
+  "equal_to_archived_snapshot": "25000.pt",
+  "selected_tensors_exactly_equal": {
+    "agent": true,
+    "ema_agent": true
+  },
+  "checkpoint_top_level_keys": [
+    "agent",
+    "ema_agent"
+  ],
+  "ema_state_tensor_elements": 6250276,
+  "selection_metric": "success_at_end; earliest strict improvement",
+  "training_complete": {
+    "argv": [
+      "python",
+      "/root/autodl-tmp/piper-round01/runs/r2/official-s1/train_rgbd_record.py",
+      "--env-id",
+      "PushCube-v1",
+      "--demo-path",
+      "/root/autodl-tmp/piper-round01/data/r2/replay-v1/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5",
+      "--control-mode",
+      "pd_ee_delta_pos",
+      "--sim-backend",
+      "physx_cpu",
+      "--num-demos",
+      "100",
+      "--max_episode_steps",
+      "100",
+      "--total_iters",
+      "30000",
+      "--obs-mode",
+      "rgb",
+      "--seed",
+      "1",
+      "--exp-name",
+      "dp_pushcube_nominal_rgb_s1",
+      "--demo_type",
+      "motionplanning",
+      "--save-freq",
+      "5000"
+    ],
+    "cwd": "/root/autodl-tmp/piper-round01/runs/r2/official-s1",
+    "started": "2026-12-03T16:22:22.424752+08:00",
+    "status": "completed",
+    "exit_code": 0,
+    "sample_interval_s": 10,
+    "pid": 39946,
+    "ended": "2026-12-03T17:11:59.256249+08:00",
+    "elapsed_s": 2976.8315968997777,
+    "sampled_peaks": {
+      "processes": 14,
+      "process_rss_sum_mib": 17210.1,
+      "process_gpu_mib": 15498.0,
+      "gpu_device_mib": 30087.1,
+      "gpu_device_util_pct": 100
+    }
+  },
+  "official_validation": [
+    {
+      "iteration_label": 0,
+      "episodes": 100,
+      "success_at_end": 1,
+      "success_once": 3
+    },
+    {
+      "iteration_label": 5000,
+      "episodes": 100,
+      "success_at_end": 36,
+      "success_once": 36
+    },
+    {
+      "iteration_label": 10000,
+      "episodes": 100,
+      "success_at_end": 74,
+      "success_once": 74
+    },
+    {
+      "iteration_label": 15000,
+      "episodes": 100,
+      "success_at_end": 67,
+      "success_once": 67
+    },
+    {
+      "iteration_label": 20000,
+      "episodes": 100,
+      "success_at_end": 78,
+      "success_once": 78
+    },
+    {
+      "iteration_label": 25000,
+      "episodes": 100,
+      "success_at_end": 79,
+      "success_once": 79
+    },
+    {
+      "iteration_label": 30000,
+      "episodes": 100,
+      "success_at_end": 75,
+      "success_once": 75
+    }
+  ]
+}

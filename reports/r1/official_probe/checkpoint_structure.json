@@ -1,0 +1,78 @@
+{
+  "published": {
+    "sha256": "ab62e141700fa67230170f758a79dc15ef24ff264d8669ba61a3b0d745c30acd",
+    "bytes": 11567807,
+    "top_level_keys": [
+      "ema_params",
+      "feature_mean",
+      "feature_std",
+      "params"
+    ],
+    "trees": {
+      "params": {
+        "leaves": 85,
+        "scalar_elements": 1441838,
+        "all_finite": true
+      },
+      "feature_mean": {
+        "leaves": 1,
+        "scalar_elements": 36,
+        "all_finite": true
+      },
+      "feature_std": {
+        "leaves": 1,
+        "scalar_elements": 36,
+        "all_finite": true
+      },
+      "ema_params": {
+        "leaves": 85,
+        "scalar_elements": 1441838,
+        "all_finite": true
+      }
+    },
+    "feature_shape": [
+      36
+    ],
+    "optimizer_saved": false,
+    "prng_saved": false,
+    "iteration_saved": false
+  },
+  "scratch_epoch500": {
+    "sha256": "1adfc189a3689e39394afa54b167d71f0fb062bfbe39419036a59c25ac01af5f",
+    "bytes": 11567807,
+    "top_level_keys": [
+      "ema_params",
+      "feature_mean",
+      "feature_std",
+      "params"
+    ],
+    "trees": {
+      "params": {
+        "leaves": 85,
+        "scalar_elements": 1441838,
+        "all_finite": true
+      },
+      "feature_mean": {
+        "leaves": 1,
+        "scalar_elements": 36,
+        "all_finite": true
+      },
+      "feature_std": {
+        "leaves": 1,
+        "scalar_elements": 36,
+        "all_finite": true
+      },
+      "ema_params": {
+        "leaves": 85,
+        "scalar_elements": 1441838,
+        "all_finite": true
+      }
+    },
+    "feature_shape": [
+      36
+    ],
+    "optimizer_saved": false,
+    "prng_saved": false,
+    "iteration_saved": false
+  }
+}

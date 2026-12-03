@@ -39,8 +39,12 @@ if __name__ == "__main__":
     files.append(("https://download.pytorch.org/models/resnet50-0676ba61.pth",base/"torch/hub/checkpoints/resnet50-0676ba61.pth"))
     with ThreadPoolExecutor(4) as pool:
         result=list(pool.map(lambda pair:get(*pair),files))
-    if not result[-1]["sha256"].startswith("0676ba61"):
-        raise ValueError("unexpected torchvision checkpoint")
+    expected={"model.safetensors":"5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+              "resnet50-0676ba61.pth":"0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a"}
+    for item in result:
+        item["canonical_url"]=item["url"].replace("hf-mirror.com","huggingface.co")
+        if item["name"] in expected and item["sha256"]!=expected[item["name"]]:
+            raise ValueError("unexpected backbone checkpoint digest")
     (model/"refs").mkdir(exist_ok=True)
     (model/"refs/main").write_text(sha)
     Path(sys.argv[2]).write_text(json.dumps(result,indent=2)+"\n")

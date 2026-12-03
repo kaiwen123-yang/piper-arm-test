@@ -1,0 +1,32 @@
+{
+  "id": "R1-C-LAG",
+  "stage": "R1",
+  "protocol_kind": "research_protocol",
+  "prespecified_for_this_probe": true,
+  "question": "How sensitive are frozen causal forecasts to stale observed state and current in the absence of a bus timestamp?",
+  "observation_row_lags": [
+    1,
+    2,
+    4
+  ],
+  "eligibility": "Identical original stride-4 queries in each held-out episode, all three sensor lookbacks available with no gap beyond 0.068 s.",
+  "intervention": "Use observations ending at t-lag for both the feature window and prediction anchor q. Keep the original trained model and candidate commands t through t+h-1; no interpolation or compensation with unavailable telemetry.",
+  "locked_source": "causal_02/result/frozen_checkpoints.json",
+  "models": [
+    "fixed_ridge",
+    "history_ridge"
+  ],
+  "held_mass_g": [
+    300,
+    500
+  ],
+  "forecast_horizons": [
+    1,
+    8,
+    32
+  ],
+  "retrain": false,
+  "updated_parameters": false,
+  "seeds": "Deterministic read-only scoring. No selection based on this probe.",
+  "metrics": "Joint/finger trajectory-macro MAE and paired differences relative to lag 1; report observation age in recorded seconds. This measures frozen-interface sensitivity; actual acquisition delay unknown."
+}

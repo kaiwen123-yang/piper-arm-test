@@ -32,6 +32,9 @@ def collect(base,repo):
             copy(log,report/name/"training.txt")
         for file in sorted(d.glob("*.pt")):
             artifact={"run":name,"file":file.name,"bytes":file.stat().st_size,"sha256":digest(file),"d54_path":str(file),"role":"weights_only" if file.name.startswith("best") else "optimizer_sampler_and_rng_snapshot_no_verified_exact_resume"}
+            release_name="r3-native-exterior.tar.zst" if name=="native-exterior" else "r3-research-models.tar.gz"
+            artifact["release_url"]="https://github.com/kaiwen123-yang/piper-arm-test/releases/download/round-01-20261203/"+release_name
+            artifact["release_representation"]="lossless_delta_against_pinned_ResNet50" if name=="native-exterior" else name+"/"+file.name
             if file.name.startswith("best") and name!="native-exterior":
                 # All three small, first-party research weights together use under 800 KiB.
                 dest=report/name/"selected-weights.pt.gz"

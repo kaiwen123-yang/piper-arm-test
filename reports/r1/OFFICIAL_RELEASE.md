@@ -28,6 +28,8 @@ R1-A0，`official_reproduction`，状态 `completed`。在 d54 以原始评估�
 
 [官方权重资产](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/releases/tag/neuralactuator-weights-v1.0) · [运行环境](../../configs/r1/environment_freeze.txt) · [数据清单](../../data_manifests/r1/omx_manifest.json) · [可重建的准备步骤](../../scripts/r1/prepare.sh) · [执行入口](../../scripts/r1/run_official.sh) · [原始采样](official_release/resource_samples.csv)
 
+对校验过的发布文件与第 500 次自训练快照逐项读取，两个文件的顶层键均为 `params`、`ema_params`、`feature_mean`、`feature_std`。每套参数树有 85 个叶子、1,441,838 个标量，36 维归一化量和所有权重数值都有限。没有保存优化器状态、RNG 或 epoch。[实际检查点结构](official_probe/checkpoint_structure.json)
+
 ## 原实现的动态核验
 
 在独立进程运行原始 trainer 至 validation 函数构建，取出真实 `validate_step → loss_fn` 闭包。用原实现中的初始化和历史取值语句，在 5 条验证轨迹各选距其起点 64 帧的索引读取。q、v、history 分别绑定训练数组，五次均和对应训练索引一致。相对验证数组的最大初始位置差为 0.0476～0.4126，差值同时含原始弧度臂关节与米制单指夹爪。当前窗口的目标与当前 sensor 则按 validation 的数据读取。该实验定位了输入来源，尚无逐项修补后的官方损失对照。[闭包身份与逐索引值](official_probe/index_probe.json) · [运行日志](official_probe/console.txt)

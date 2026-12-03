@@ -1,0 +1,87 @@
+{
+  "selection": "first available original shard/record order per held-out site, chosen without model outcome; report failures to match; no optimization or checkpoint reselection",
+  "raw_data_version": "1.0.1",
+  "missing_raw_candidates": [
+    "96c63b39f816156c",
+    "9d85af6331307798",
+    "8d0937b312a41a09",
+    "e9fcafa52be8e326",
+    "949558a620cfe8c8",
+    "2428594dd7dc4e62",
+    "b49d475209442188",
+    "e96f497e88e0fd37"
+  ],
+  "episodes": [
+    {
+      "episode_id": "8d9355be554f65fb",
+      "site": "RPL",
+      "published_raw_site_directory": "RPL",
+      "raw_frames": 239,
+      "rlds_frames": 238,
+      "aligned": true,
+      "raw_offset": 0,
+      "skip_action_frames": 11,
+      "issued_sampled": 29,
+      "skipped_sampled": 1
+    },
+    {
+      "episode_id": "cd1b57b924c051ad",
+      "site": "ILIAD",
+      "published_raw_site_directory": "ILIAD",
+      "raw_frames": 130,
+      "rlds_frames": 129,
+      "aligned": true,
+      "raw_offset": 0,
+      "skip_action_frames": 5,
+      "issued_sampled": 16,
+      "skipped_sampled": 0
+    }
+  ],
+  "groups": {
+    "issued": {
+      "windows": 45,
+      "episodes": {
+        "8d9355be554f65fb": {
+          "hold_l2_m": 0.007196464566057894,
+          "command_l2_m": 0.029403835524739217,
+          "affine_l2_m": 0.0008142868173712595,
+          "state-command1_l2_m": 0.0019786681935737103,
+          "wrist-command1_l2_m": 0.0021588750271897376
+        },
+        "cd1b57b924c051ad": {
+          "hold_l2_m": 0.0048699681101425085,
+          "command_l2_m": 0.011780996384914033,
+          "affine_l2_m": 0.0010689378466688015,
+          "state-command1_l2_m": 0.0025326683608000167,
+          "wrist-command1_l2_m": 0.0023779770417604595
+        }
+      },
+      "macro": {
+        "hold_l2_m": 0.006033216338100202,
+        "command_l2_m": 0.020592415954826623,
+        "affine_l2_m": 0.0009416123320200305,
+        "state-command1_l2_m": 0.0022556682771868635,
+        "wrist-command1_l2_m": 0.0022684260344750986
+      }
+    },
+    "skipped": {
+      "windows": 1,
+      "episodes": {
+        "8d9355be554f65fb": {
+          "hold_l2_m": 1.7845874026534148e-05,
+          "command_l2_m": 1.82865846909408e-06,
+          "affine_l2_m": 0.0001039672539630716,
+          "state-command1_l2_m": 0.00045593170216307044,
+          "wrist-command1_l2_m": 0.000997257069684565
+        }
+      },
+      "macro": {
+        "hold_l2_m": 1.7845874026534148e-05,
+        "command_l2_m": 1.82865846909408e-06,
+        "affine_l2_m": 0.0001039672539630716,
+        "state-command1_l2_m": 0.00045593170216307044,
+        "wrist-command1_l2_m": 0.000997257069684565
+      }
+    }
+  }
+}

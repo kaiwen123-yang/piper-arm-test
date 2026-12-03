@@ -19,7 +19,7 @@ def useful(name,path):
         return True
     if name=="droid_octo":
         return path in ("octo/data/traj_transforms.py","octo/data/dataset.py","octo/data/utils/data_utils.py")
-    return path.startswith("droid/") and path.endswith(".py") and ("camera" in path or "franka" in path or path in ("droid/robot_env.py","droid/misc/time.py","droid/misc/parameters.py","droid/data_collection/trajectory_collector.py","droid/data_loading/trajectory_sampler.py"))
+    return path.startswith("droid/") and path.endswith(".py") and ("camera" in path or "franka" in path or path in ("droid/robot_env.py","droid/misc/time.py","droid/misc/parameters.py","droid/trajectory_utils/misc.py","droid/data_loading/trajectory_sampler.py"))
 
 
 def call(args):

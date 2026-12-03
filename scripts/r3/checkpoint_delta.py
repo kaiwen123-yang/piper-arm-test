@@ -49,7 +49,7 @@ def put(tar, name, value):
     tar.addfile(entry,io.BytesIO(value))
 
 
-def pack(model, base, archive):
+def pack(model, base, archive, evidence=()):
     state=torch.load(model,map_location="cpu",weights_only=True,mmap=True)
     backbone=official(base)
     rows=[]; storage={}
@@ -70,11 +70,13 @@ def pack(model, base, archive):
             storage[ref]=key;rows.append(record)
         if not any("xor_with_torchvision" in r for r in rows):
             raise ValueError("no pretrained backbone weights identified")
+        for path in evidence:
+            put(out,"evidence/"+path.name,path.read_bytes())
         meta={"format":1,"reference_sha256":BASE_SHA,"reference_url":PUBLIC_BASE,"source_model_file_sha256":digest(model),"state":rows}
         put(out,"index.json",(json.dumps(meta,indent=2)+"\n").encode())
 
 
-def restore(archive, base, target, original=None):
+def restore(archive, base, target, original=None, module=None):
     backbone=official(base)
     wires={}; meta=None
     with archive.open("rb") as file, zstandard.ZstdDecompressor().stream_reader(file) as stream, tarfile.open(fileobj=stream,mode="r|") as src:
@@ -82,7 +84,7 @@ def restore(archive, base, target, original=None):
             data=src.extractfile(member).read()
             if member.name=="index.json":
                 meta=json.loads(data)
-            else:
+            elif member.name.startswith("tensors/"):
                 wires[member.name]=np.frombuffer(data,dtype=np.uint8).copy()
     if meta["reference_sha256"]!=BASE_SHA:
         raise ValueError("unknown reference")
@@ -103,6 +105,8 @@ def restore(archive, base, target, original=None):
             raise ValueError("mismatch with frozen original")
     if target:
         torch.save(state,target)
+    if module is not None:
+        module.load_state_dict(state)
     return {"model_state_entries":len(state),"unique_tensors":sum("file" in r for r in meta["state"]),"lossless_backbone_deltas":sum("xor_with_torchvision" in r for r in meta["state"]),"bitwise_tensor_hash_verification":True,"original_equality_verified":original is not None,"source_model_file_sha256":meta["source_model_file_sha256"],"archive_sha256":digest(archive),"archive_bytes":archive.stat().st_size,"reference_sha256":BASE_SHA}
 
 
@@ -114,10 +118,11 @@ if __name__=="__main__":
         spec.add_argument("--archive",required=True,type=Path)
     packer.add_argument("--model",required=True,type=Path)
     packer.add_argument("--receipt",required=True,type=Path)
+    packer.add_argument("--evidence",nargs="*",type=Path,default=[])
     loader.add_argument("--out",required=True,type=Path)
     a=parser.parse_args();torch.set_num_threads(2)
     if a.operation=="pack":
-        pack(a.model,a.base,a.archive)
+        pack(a.model,a.base,a.archive,a.evidence)
         a.receipt.write_text(json.dumps(restore(a.archive,a.base,None,a.model),indent=2)+"\n")
     else:
         print(json.dumps(restore(a.archive,a.base,a.out),indent=2))

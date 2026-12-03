@@ -1,0 +1,73 @@
+{
+  "summary": {
+    "model": "native-exterior-policy",
+    "protocol_kind": "research_protocol",
+    "start": "2026-12-03T16:55:59.462177+08:00",
+    "end": "2026-12-03T17:02:11.309091+08:00",
+    "selection_step": 256,
+    "best_val": 0.4163049186046691,
+    "test_episodes": 5,
+    "test_windows": 72,
+    "updates": 256,
+    "seed": 37,
+    "metrics_macro_episode": {
+      "normalized_mse": 0.4340536476769035,
+      "translation_l2_m": 0.3554749743092773,
+      "hold_translation_l2_m": 0.04520949268875636,
+      "rotation6d_mae": 0.4807962180231954,
+      "gripper_mae": 0.38852321633580117
+    },
+    "gpu_peak_allocated_MiB": 2984.4375,
+    "gpu_peak_reserved_MiB": 3210.0,
+    "rss_peak_MiB": 2900.953125,
+    "elapsed_s": 371.84732127562165,
+    "closed_loop_success": null
+  },
+  "episodes": [
+    {
+      "episode_id": "4687acff406acad0",
+      "windows": 12,
+      "normalized_mse": 0.308256392677625,
+      "translation_l2_m": 0.3042966177066167,
+      "hold_translation_l2_m": 0.0556183917603145,
+      "rotation6d_mae": 0.3979023074110349,
+      "gripper_mae": 0.3634827025234699
+    },
+    {
+      "episode_id": "8d0937b312a41a09",
+      "windows": 15,
+      "normalized_mse": 0.5508563121159872,
+      "translation_l2_m": 0.43847441077232363,
+      "hold_translation_l2_m": 0.029619367979466914,
+      "rotation6d_mae": 0.5536215980847676,
+      "gripper_mae": 0.355964865287145
+    },
+    {
+      "episode_id": "8d9355be554f65fb",
+      "windows": 14,
+      "normalized_mse": 0.35846834549946444,
+      "translation_l2_m": 0.3524243012070656,
+      "hold_translation_l2_m": 0.06582232790866069,
+      "rotation6d_mae": 0.36366237167801174,
+      "gripper_mae": 0.45032089788998875
+    },
+    {
+      "episode_id": "9d85af6331307798",
+      "windows": 13,
+      "normalized_mse": 0.3805348781438974,
+      "translation_l2_m": 0.3437802963531934,
+      "hold_translation_l2_m": 0.04463965961566338,
+      "rotation6d_mae": 0.39768102306586045,
+      "gripper_mae": 0.3745260490820958
+    },
+    {
+      "episode_id": "eff9ce159d36cba8",
+      "windows": 18,
+      "normalized_mse": 0.5721523099475436,
+      "translation_l2_m": 0.3383992455071873,
+      "hold_translation_l2_m": 0.030347716179676354,
+      "rotation6d_mae": 0.6911137898763021,
+      "gripper_mae": 0.39832156689630616
+    }
+  ]
+}

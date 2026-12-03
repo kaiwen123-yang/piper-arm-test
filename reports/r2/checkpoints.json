@@ -1,0 +1,47 @@
+[
+  {
+    "file": "0.pt",
+    "bytes": 50121371,
+    "sha256": "257f231299087c64dd4d100fda8606d83d3ed890b3a7cbd5fd750133c0d374c0"
+  },
+  {
+    "file": "10000.pt",
+    "bytes": 50122803,
+    "sha256": "ec725e19425b4aef2fadc659e4ce4dddecacc1fb3e13983356880f0630fe9c08"
+  },
+  {
+    "file": "15000.pt",
+    "bytes": 50122803,
+    "sha256": "9ce6c652a35e0cd2902b09730163c119a205daed8b0cbe6573dd4b32e6185ba0"
+  },
+  {
+    "file": "20000.pt",
+    "bytes": 50122803,
+    "sha256": "76d27a425450db75e90ef59d6cb7dd09a59502607d170927abd157357a312441"
+  },
+  {
+    "file": "25000.pt",
+    "bytes": 50122803,
+    "sha256": "098ff1600dc55c62661680d29ef33a0d153386eaedcc624be8743c0adf69938d"
+  },
+  {
+    "file": "5000.pt",
+    "bytes": 50122477,
+    "sha256": "6694ba8618ad096d6b518e6e9aa76db5fdb12c600204aa771a37741e127f766b"
+  },
+  {
+    "file": "best_eval_success_at_end.pt",
+    "bytes": 50149413,
+    "sha256": "1fcecff64554544ab7b35d05a2cc161de6dfe81d9871dcae0cff17182f9a5b54"
+  },
+  {
+    "file": "best_eval_success_once.pt",
+    "bytes": 50148761,
+    "sha256": "d89fd902ec4f9ff2567c21cd10546b8793652215a4622e1bcdb4425918c4e65e"
+  },
+  {
+    "file": "final_after_budget.pt",
+    "bytes": 50147393,
+    "sha256": "ee8ff80bad3dc5ad50ff990a91bc8fbc9578ff0ec3c92fa640f901a5266612be"
+  }
+]

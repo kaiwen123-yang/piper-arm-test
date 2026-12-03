@@ -1,0 +1,13 @@
+{
+  "source_episode_id": 99,
+  "source_seed": 102,
+  "max_abs_command_delta_by_channel": [
+    0.023306481540203094,
+    0.013655871152877808,
+    0.0022421032190322876,
+    0.0
+  ],
+  "max_abs_cube_initial_state_delta": 0.0,
+  "max_abs_qpos_initial_delta": 0.0,
+  "end_cube_xy_separation_m": 0.003935585264116526
+}

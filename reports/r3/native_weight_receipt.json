@@ -1,0 +1,11 @@
+{
+  "model_state_entries": 794,
+  "unique_tensors": 315,
+  "lossless_backbone_deltas": 159,
+  "bitwise_tensor_hash_verification": true,
+  "original_equality_verified": true,
+  "source_model_file_sha256": "179316c2c62fec04fdf2140003daba7d550f685ef9f594708a0941b457fb52dc",
+  "archive_sha256": "97667bbc44d6430a7f0c463057a7de01573e2e735e0a8841e0b78c3a5be37c38",
+  "archive_bytes": 438999156,
+  "reference_sha256": "0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a"
+}

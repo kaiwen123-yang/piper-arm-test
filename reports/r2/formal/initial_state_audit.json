@@ -1,0 +1,10 @@
+{
+  "train_episodes": 100,
+  "formal_episodes": 100,
+  "distinct_formal_qpos": 100,
+  "distinct_formal_cube_xy": 100,
+  "shared_integer_seeds": 0,
+  "cross_split_pose_matches": 0,
+  "minimum_of_nearest_xy_m": 0.00016716340905986726,
+  "median_of_nearest_xy_m": 0.009874577168375254
+}

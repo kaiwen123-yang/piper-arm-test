@@ -1,0 +1,26 @@
+{
+  "first_overall": {
+    "seed": 57000,
+    "file": "seed-57000.mp4",
+    "sha256": "18ad516098afaaef0d5571b21ff49c9aaa00bd177f1626ada0abc00940a352f7",
+    "outcome": "terminal_success"
+  },
+  "terminal_success": {
+    "seed": 57000,
+    "file": "seed-57000.mp4",
+    "sha256": "18ad516098afaaef0d5571b21ff49c9aaa00bd177f1626ada0abc00940a352f7",
+    "outcome": "terminal_success"
+  },
+  "short_push": {
+    "seed": 57017,
+    "file": "seed-57017.mp4",
+    "sha256": "41171983e4769add877e1e39ca54ecbfadac2deda55b0e787b2e456217e04b6a",
+    "outcome": "short_push"
+  },
+  "minimal_cube_motion": {
+    "seed": 57019,
+    "file": "seed-57019.mp4",
+    "sha256": "3c1725ab6b4acaf4677c22bc11f1ccce863c28af4d83b1058626c87dac760156",
+    "outcome": "minimal_cube_motion"
+  }
+}

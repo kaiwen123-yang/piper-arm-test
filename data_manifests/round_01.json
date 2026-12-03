@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scope": "round 01 public recordings, expert simulation demonstrations, replayed observations and separately generated policy/perturbation episodes",
+  "source_code_manifest": "p0/upstream.json",
+  "r1": {
+    "source": "public_recording",
+    "robot": "OpenManipulator-X",
+    "fixed_repository": "541a93aac4368e73883e86a51f31a7add6bde059",
+    "episodes": 50,
+    "original_protocol": "five payload levels; the published split is 40/5/5",
+    "recording_manifest": "r1/omx_manifest.json",
+    "research_splits": "r1/causal_splits.json",
+    "time": "Recorded row-relative timestamps. Actual bus issue and sensor availability times were not separately logged."
+  },
+  "r2": {
+    "source": "public_sim_demo",
+    "task": "PushCube-v1",
+    "asset_revision": "d674485bbffdd533914e52d272fdda34c0515608",
+    "original_episodes": 1000,
+    "original_manifest": "r2/motionplanning_raw.json",
+    "image_generation": "replayed_render; only the expert initial state was restored, then natural physics and controller conversion",
+    "rendered_manifest": "r2/rgb_replay.json",
+    "attempted": 108,
+    "kept": 107,
+    "training_prefix": 100,
+    "training_actions": 6869,
+    "training_windows": 6769,
+    "formal_seed_range": [
+      57000,
+      57099
+    ],
+    "formal_source": "new_sim_interaction"
+  },
+  "r3": {
+    "source": "public_recording",
+    "dataset": "r2d2_faceblur",
+    "version": "1.0.0",
+    "public_storage": "gs://gresearch/robotics/droid_100/1.0.0",
+    "objects": "r3/objects.json",
+    "actual_episodes": 100,
+    "actual_frames": 32212,
+    "episode_and_split": "r3/episodes.json",
+    "raw_object_manifests": [
+      "r3/raw_objects.json",
+      "r3/matched_raw_objects.json"
+    ],
+    "split": "whole collection institutions; train/validation/test episode counts 70/14/16, of which success and language labeled 33/8/5",
+    "camera_and_window_probe": "../reports/r3/official_transform.json"
+  },
+  "e1": {
+    "source": "new_sim_interaction",
+    "unseen_initial_conditions_for_reader_and_control_candidates": [
+      57010,
+      57019
+    ],
+    "paired_preregistration": "../configs/e1/paired_pushcube.json",
+    "reference_commands": "frozen R2 formal bank, complete 100-step sequences, first 20 registered seeds"
+  }
+}

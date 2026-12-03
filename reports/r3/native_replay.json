@@ -1,0 +1,35 @@
+{
+  "origin": "fresh model process, restore from backbone delta and repeat the same frozen test episodes; separately repeat evaluation from the original EMA in the same process, no training or reselection",
+  "test_episodes": 5,
+  "test_windows": 72,
+  "archive_macro": {
+    "normalized_mse": 0.43404934321958866,
+    "translation_l2_m": 0.35547123017619675,
+    "hold_translation_l2_m": 0.04520949268875636,
+    "rotation6d_mae": 0.48079476880139344,
+    "gripper_mae": 0.3885288139278926
+  },
+  "original_weight_macro_in_same_process": {
+    "normalized_mse": 0.43404934321958866,
+    "translation_l2_m": 0.35547123017619675,
+    "hold_translation_l2_m": 0.04520949268875636,
+    "rotation6d_mae": 0.48079476880139344,
+    "gripper_mae": 0.3885288139278926
+  },
+  "cross_process_max_absolute_difference_by_metric": {
+    "normalized_mse": 6.234416594863568e-06,
+    "translation_l2_m": 8.644660313972263e-06,
+    "hold_translation_l2_m": 0.0,
+    "rotation6d_mae": 4.477798938751221e-06,
+    "gripper_mae": 1.4153442212505585e-05
+  },
+  "within_process_max_absolute_difference_by_metric": {
+    "normalized_mse": 0.0,
+    "translation_l2_m": 0.0,
+    "hold_translation_l2_m": 0.0,
+    "rotation6d_mae": 0.0,
+    "gripper_mae": 0.0
+  },
+  "cross_process_all_within_initial_1e-6_tolerance": false,
+  "archive_sha256": "97667bbc44d6430a7f0c463057a7de01573e2e735e0a8841e0b78c3a5be37c38"
+}

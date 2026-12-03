@@ -1,0 +1,23 @@
+{
+  "left_range_before_model_postprocess": [
+    0.0,
+    1.0
+  ],
+  "left_range_after_model_postprocess": [
+    0.0,
+    0.003921568859368563
+  ],
+  "model_rgb_shape": [
+    4,
+    2,
+    3,
+    128,
+    128
+  ],
+  "model_declared_inputs": [
+    "camera/image/varied_camera_1_left_image",
+    "camera/image/varied_camera_2_left_image",
+    "robot_state/cartesian_position",
+    "robot_state/gripper_position"
+  ]
+}

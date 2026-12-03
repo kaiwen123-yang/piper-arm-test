@@ -19,6 +19,7 @@
     "droid/misc/parameters.py": "6d0e02f4f7a17ceeb89de0b246c6200a0a9a26bd",
     "droid/misc/time.py": "6cdd10b25292b54601428e0ca7a8800984857ade",
     "droid/robot_env.py": "f555b501b5b91fb53f82d54c43684078cef15892",
+    "droid/trajectory_utils/misc.py": "c52124edfd76849bc3b51bd3642561e188da3806",
     "setup.py": "80dc3d5778beb5bb77ad400ba629b54b3005188d"
   }
 }

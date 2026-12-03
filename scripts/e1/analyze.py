@@ -188,7 +188,7 @@ def analyze(cases, output):
         "selected_execution_cost_steps_per_test_case": 100,
         "physical_median_of_max_cube_delta_mm_over_test_seeds":
             {name: float(np.median([curves[s,name].max() for s in test])) for name,_,_ in cfg["conditions"]},
-        "physical_max_nominal_repeat_delta_mm": max(curves[s,"repeat"].max() for s in seeds),
+        "physical_max_nominal_repeat_delta_mm": float(max(curves[s,"repeat"].max() for s in seeds)),
         "formal_reference_vs_e1_nominal_max_cube_delta_mm": max(
             r["source_replay_peak_delta_mm"] for r in effects if r["condition"] == "nominal"),
         "videos_index": "files.csv", "n_videos": len(rows), "physical_arm_episodes": 0,

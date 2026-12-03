@@ -27,7 +27,7 @@ def figure(folder):
         ax.scatter(np.full(len(values),i),values[:,i],s=15,c=palette[i],marker=mark,alpha=.82,edgecolor="white",linewidth=.3)
         ax.plot([i-.18,i+.18],[values[:,i].mean()]*2,color="black",linewidth=1.9)
     ax.set_xticks(x,labels)
-    ax.set_title("(a) Eight recorded future setpoints",loc="left",fontsize=10)
+    ax.set_title("(a) Eight recorded setpoints",loc="left",fontsize=10)
     ax.set_ylabel("Mean 3D end-effector error (mm)")
     ax.set_ylim(bottom=0)
     ax.grid(axis="y",color="#e3e7e9",linewidth=.5)

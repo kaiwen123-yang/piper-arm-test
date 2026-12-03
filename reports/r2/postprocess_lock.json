@@ -1,0 +1,20 @@
+{
+  "captured": "2026-12-03T17:18:44.885309+08:00",
+  "prior_lock_sha256": "28debeecd3bd6d13d75332ed4719488447dfaa739a2c405d226aac9c4452d037",
+  "script_sha256": {
+    "check_initials.py": "ff020fd694b6687fc8fb111c19a65c1d4dc64bcef84252840ec94768f26ba014",
+    "describe_failures.py": "e302b2f63ba82daa2cf19776e3aba55f7efa5c639ab30fabea59927fe8cd8a25",
+    "finish_demo_download.py": "6472a854054295ff35e8ded6e22c2576ebc48a05cba84dcd81c0bd2c42a5ddc2",
+    "formal_eval.py": "942c389c5992749a2fd3cb6034e92ad641dc588c2e79dc362fd66e19c5244deb",
+    "inspect_conversion_failure.py": "04f423cc7652de5569716cf331b0f3269c27b674342da66192e9d8c043fd58f0",
+    "package_artifacts.py": "9a3ccee458cbc0c69ecad1a58a27972dcb52cda956af85bc31db4c7045082148",
+    "prepare_demo.py": "9046e4cb926c091de8f3cadbae795f9c9879b853d78a38550962dcc18be508a6",
+    "probe_official_resets.py": "714850b62d2015827f712153dc6d3904487a00d618a7f1daba75418fb64a370a",
+    "record_unfiltered_prefix.py": "16f979891d8cfbbda597e9748c53f9b5e7f168257e4a4179a14c82163d6210cb",
+    "renderer_diagnostic.py": "9062034d14e5882d151465b327efd51ae8dde9604f2d981ed73bed29fbd68272",
+    "run_recorded.py": "1559e162797c033ed6155894ef15f29cfb85244dab465183f91e0ca4b9942e24",
+    "summarize.py": "93e49551ef460d20a9009104e70940decc28315c158c7f03a390d6f96dd62a33",
+    "environment.sh": "f9905d26f38d0182754bccd4d4e29e0740887b54f4eeeeb261bd8b631a2ab8ca",
+    "train_and_evaluate.sh": "baf78695e63fdc91f6d5c3d5a18f0a9aba92a6d2ded4f156de34180fed45a73d"
+  }
+}

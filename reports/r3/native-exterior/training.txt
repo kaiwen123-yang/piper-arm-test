@@ -1,0 +1,55 @@
+ROBOMIMIC WARNING(
+    No private macro file found!
+    It is recommended to use a private macro file
+    To setup, run: python /root/autodl-tmp/piper-round01/upstream/droid_policy/robomimic/scripts/setup_macros.py
+)
+You are offline and the cache for model files in Transformers v4.22.0 has been updated while your local cache seems to be the one of a previous version. It is very likely that all your calls to any `from_pretrained()` method will fail. Remove the offline mode and enable internet connection to have your cache be updated automatically, then you can go back to offline mode.
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+
+============= Initialized Observation Utils with Obs Spec =============
+
+using obs modality: low_dim with keys: ['robot_state/gripper_position', 'robot_state/cartesian_position']
+using obs modality: rgb with keys: ['camera/image/varied_camera_2_left_image', 'camera/image/varied_camera_1_left_image']
+using obs modality: depth with keys: []
+using obs modality: scan with keys: []
+/root/miniconda3/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/root/miniconda3/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=ResNet50_Weights.IMAGENET1K_V1`. You can also use `weights=ResNet50_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+number of parameters: 7.990427e+07
+ObservationKeyToModalityDict: pad_mask not found, adding pad_mask to mapping with assumed low_dim modality!
+ObservationKeyToModalityDict: lang_fixed/language_distilbert not found, adding lang_fixed/language_distilbert to mapping with assumed low_dim modality!
+{'step': 1, 'loss': 1.1414762735366821, 'elapsed_s': 2.388931065797806}
+{'step': 8, 'loss': 0.9972904324531555, 'elapsed_s': 8.780846890062094}
+{'step': 16, 'loss': 1.0050134658813477, 'elapsed_s': 18.570589639246464}
+{'step': 24, 'loss': 0.9646388292312622, 'elapsed_s': 30.217025980353355}
+{'step': 32, 'loss': 0.9604957699775696, 'elapsed_s': 41.70022041723132}
+{'step': 40, 'loss': 0.7071599960327148, 'elapsed_s': 52.71386403590441}
+{'step': 48, 'loss': 0.5905140042304993, 'elapsed_s': 64.01381095126271}
+{'step': 56, 'loss': 0.4714265763759613, 'elapsed_s': 75.0783086232841}
+{'step': 64, 'loss': 0.4869473874568939, 'elapsed_s': 86.17503304034472}
+{'step': 72, 'loss': 0.4522068202495575, 'elapsed_s': 100.65060110762715}
+{'step': 80, 'loss': 0.33274194598197937, 'elapsed_s': 111.22525164857507}
+{'step': 88, 'loss': 0.3778124749660492, 'elapsed_s': 123.23032672703266}
+{'step': 96, 'loss': 0.24139896035194397, 'elapsed_s': 134.79554145783186}
+{'step': 104, 'loss': 0.3181917369365692, 'elapsed_s': 145.97557655721903}
+{'step': 112, 'loss': 0.2384176105260849, 'elapsed_s': 157.0767194442451}
+{'step': 120, 'loss': 0.2029697448015213, 'elapsed_s': 168.51751836016774}
+{'step': 128, 'loss': 0.18768146634101868, 'elapsed_s': 179.70601374655962}
+{'step': 136, 'loss': 0.37335482239723206, 'elapsed_s': 194.50659564882517}
+{'step': 144, 'loss': 0.34005483984947205, 'elapsed_s': 206.0507127121091}
+{'step': 152, 'loss': 0.4051983952522278, 'elapsed_s': 217.73578410595655}
+{'step': 160, 'loss': 0.1727379411458969, 'elapsed_s': 228.94680213928223}
+{'step': 168, 'loss': 0.2997419536113739, 'elapsed_s': 239.8291843906045}
+{'step': 176, 'loss': 0.21254542469978333, 'elapsed_s': 251.34120700880885}
+{'step': 184, 'loss': 0.5150005221366882, 'elapsed_s': 262.42615668848157}
+{'step': 192, 'loss': 0.14174889028072357, 'elapsed_s': 274.0611836500466}
+{'step': 200, 'loss': 0.1810164898633957, 'elapsed_s': 289.19863322377205}
+{'step': 208, 'loss': 0.12611024081707, 'elapsed_s': 300.19708182290196}
+{'step': 216, 'loss': 0.17763257026672363, 'elapsed_s': 310.94092079252005}
+{'step': 224, 'loss': 0.13913507759571075, 'elapsed_s': 322.2278761640191}
+{'step': 232, 'loss': 0.1399192363023758, 'elapsed_s': 333.52677138894796}
+{'step': 240, 'loss': 0.17830215394496918, 'elapsed_s': 344.60177171230316}
+{'step': 248, 'loss': 0.3384236991405487, 'elapsed_s': 355.76372707635164}
+{'step': 256, 'loss': 0.16397230327129364, 'elapsed_s': 366.28289732337}
+{"model": "native-exterior-policy", "protocol_kind": "research_protocol", "start": "2026-12-03T16:55:59.462177+08:00", "end": "2026-12-03T17:02:11.309091+08:00", "selection_step": 256, "best_val": 0.4163049186046691, "test_episodes": 5, "test_windows": 72, "updates": 256, "seed": 37, "metrics_macro_episode": {"normalized_mse": 0.4340536476769035, "translation_l2_m": 0.3554749743092773, "hold_translation_l2_m": 0.04520949268875636, "rotation6d_mae": 0.4807962180231954, "gripper_mae": 0.38852321633580117}, "gpu_peak_allocated_MiB": 2984.4375, "gpu_peak_reserved_MiB": 3210.0, "rss_peak_MiB": 2900.953125, "elapsed_s": 371.84732127562165, "closed_loop_success": null}

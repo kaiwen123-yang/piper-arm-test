@@ -1,0 +1,2402 @@
+[
+  {
+    "seed": 0,
+    "dropped_in_original_conversion": false,
+    "steps": 71,
+    "cube_xyz_at_reset": [
+      -0.000749054248444736,
+      0.05364367365837097,
+      0.019999917596578598
+    ],
+    "goal_xyz_at_reset": [
+      0.19925132393836975,
+      0.053644366562366486,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.11251462996006012,
+      0.05255626142024994,
+      0.022730305790901184
+    ],
+    "final_xy_distance_m": 0.08674351871013641,
+    "min_xy_distance_m": 0.08662519603967667,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 1,
+    "dropped_in_original_conversion": false,
+    "steps": 72,
+    "cube_xyz_at_reset": [
+      0.05152594670653343,
+      -0.04413853958249092,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.2515263259410858,
+      -0.044137824326753616,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1643253117799759,
+      -0.04488004744052887,
+      0.01999991200864315
+    ],
+    "final_xy_distance_m": 0.08720417320728302,
+    "min_xy_distance_m": 0.08720417320728302,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 2,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      0.02293865568935871,
+      -0.023798134177923203,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.22293901443481445,
+      -0.023797430098056793,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.13429999351501465,
+      -0.026801491156220436,
+      0.02215762250125408
+    ],
+    "final_xy_distance_m": 0.0886899083852768,
+    "min_xy_distance_m": 0.0886899083852768,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 3,
+    "dropped_in_original_conversion": false,
+    "steps": 74,
+    "cube_xyz_at_reset": [
+      -0.09914769977331161,
+      -0.07888685166835785,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.10085270553827286,
+      -0.07888612896203995,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.01676129177212715,
+      -0.08594552427530289,
+      0.019999925047159195
+    ],
+    "final_xy_distance_m": 0.08438720554113388,
+    "min_xy_distance_m": 0.08438699692487717,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 4,
+    "dropped_in_original_conversion": false,
+    "steps": 66,
+    "cube_xyz_at_reset": [
+      0.01192734856158495,
+      0.011817789636552334,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.21192772686481476,
+      0.011818483471870422,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.12361319363117218,
+      0.009458943270146847,
+      0.02178081125020981
+    ],
+    "final_xy_distance_m": 0.08834604918956757,
+    "min_xy_distance_m": 0.08834604918956757,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 5,
+    "dropped_in_original_conversion": false,
+    "steps": 77,
+    "cube_xyz_at_reset": [
+      0.06605002284049988,
+      -0.07477854192256927,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.2660503685474396,
+      -0.07477781921625137,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.17540420591831207,
+      -0.07025863230228424,
+      0.020000284537672997
+    ],
+    "final_xy_distance_m": 0.09075874090194702,
+    "min_xy_distance_m": 0.09075874090194702,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 6,
+    "dropped_in_original_conversion": false,
+    "steps": 62,
+    "cube_xyz_at_reset": [
+      0.01443915069103241,
+      0.010774410329759121,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.2144395112991333,
+      0.01077510416507721,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1263178437948227,
+      0.009385032579302788,
+      0.021750546991825104
+    ],
+    "final_xy_distance_m": 0.08813263475894928,
+    "min_xy_distance_m": 0.08813263475894928,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 7,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      0.006984133739024401,
+      -0.060240089893341064,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.2069845199584961,
+      -0.060239363461732864,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.11894696205854416,
+      -0.06071405112743378,
+      0.0223480686545372
+    ],
+    "final_xy_distance_m": 0.0880388393998146,
+    "min_xy_distance_m": 0.0880388393998146,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 8,
+    "dropped_in_original_conversion": false,
+    "steps": 63,
+    "cube_xyz_at_reset": [
+      0.019585084170103073,
+      0.06905854493379593,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.21958544850349426,
+      0.06905923038721085,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1258845031261444,
+      0.06412889063358307,
+      0.020034927874803543
+    ],
+    "final_xy_distance_m": 0.09383057057857513,
+    "min_xy_distance_m": 0.09383057057857513,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 10,
+    "dropped_in_original_conversion": false,
+    "steps": 68,
+    "cube_xyz_at_reset": [
+      -0.008383456617593765,
+      -0.003429381176829338,
+      0.019999917596578598
+    ],
+    "goal_xyz_at_reset": [
+      0.19161692261695862,
+      -0.0034286826848983765,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.10547396540641785,
+      -0.004060899373143911,
+      0.022184401750564575
+    ],
+    "final_xy_distance_m": 0.08614527434110641,
+    "min_xy_distance_m": 0.08587998896837234,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 11,
+    "dropped_in_original_conversion": false,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      -0.07019205391407013,
+      -0.0026900731027126312,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.12980833649635315,
+      -0.002689376473426819,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.04469806328415871,
+      -0.003828713670372963,
+      0.021449750289320946
+    ],
+    "final_xy_distance_m": 0.08511790633201599,
+    "min_xy_distance_m": 0.08511790633201599,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 12,
+    "dropped_in_original_conversion": false,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      -0.006862889975309372,
+      -0.05344735085964203,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.1931374967098236,
+      -0.05344663932919502,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.106107696890831,
+      -0.05438018962740898,
+      0.021604033187031746
+    ],
+    "final_xy_distance_m": 0.08703480660915375,
+    "min_xy_distance_m": 0.08703480660915375,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 13,
+    "dropped_in_original_conversion": false,
+    "steps": 74,
+    "cube_xyz_at_reset": [
+      -0.08163698762655258,
+      -0.004124579019844532,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.1183634102344513,
+      -0.004123881459236145,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.03388948366045952,
+      -0.00568741001188755,
+      0.022814996540546417
+    ],
+    "final_xy_distance_m": 0.0844883918762207,
+    "min_xy_distance_m": 0.08431562036275864,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 14,
+    "dropped_in_original_conversion": false,
+    "steps": 68,
+    "cube_xyz_at_reset": [
+      0.013898603618144989,
+      -0.0990566834807396,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.21389898657798767,
+      -0.09905596077442169,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.12201005965471268,
+      -0.10008098185062408,
+      0.020000331103801727
+    ],
+    "final_xy_distance_m": 0.09189464896917343,
+    "min_xy_distance_m": 0.09189464896917343,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 15,
+    "dropped_in_original_conversion": false,
+    "steps": 67,
+    "cube_xyz_at_reset": [
+      -0.040534500032663345,
+      -0.04468162730336189,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.15946587920188904,
+      -0.044680919498205185,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.072304368019104,
+      -0.04657261073589325,
+      0.021259717643260956
+    ],
+    "final_xy_distance_m": 0.08718203753232956,
+    "min_xy_distance_m": 0.08718203753232956,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 16,
+    "dropped_in_original_conversion": false,
+    "steps": 73,
+    "cube_xyz_at_reset": [
+      -0.06749715656042099,
+      0.024794628843665123,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.13250324130058289,
+      0.02479531615972519,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.045556701719760895,
+      0.02514594793319702,
+      0.019999926909804344
+    ],
+    "final_xy_distance_m": 0.0869472473859787,
+    "min_xy_distance_m": 0.08694722503423691,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 17,
+    "dropped_in_original_conversion": false,
+    "steps": 67,
+    "cube_xyz_at_reset": [
+      -0.01315213367342949,
+      0.007021225523203611,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.1868482530117035,
+      0.007021918892860413,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.09090224653482437,
+      0.015421840362250805,
+      0.02000078558921814
+    ],
+    "final_xy_distance_m": 0.0963130071759224,
+    "min_xy_distance_m": 0.0963130071759224,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 18,
+    "dropped_in_original_conversion": false,
+    "steps": 63,
+    "cube_xyz_at_reset": [
+      -0.0008391149458475411,
+      -0.008249370381236076,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.19916126132011414,
+      -0.008248671889305115,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.11233896017074585,
+      -0.0088054733350873,
+      0.02182396873831749
+    ],
+    "final_xy_distance_m": 0.08682408928871155,
+    "min_xy_distance_m": 0.08682408928871155,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 19,
+    "dropped_in_original_conversion": false,
+    "steps": 77,
+    "cube_xyz_at_reset": [
+      0.09372024983167648,
+      -0.06002747640013695,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.2937206029891968,
+      -0.06002676486968994,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.20111224055290222,
+      -0.0626208558678627,
+      0.020001228898763657
+    ],
+    "final_xy_distance_m": 0.09264468401670456,
+    "min_xy_distance_m": 0.09264468401670456,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 20,
+    "dropped_in_original_conversion": false,
+    "steps": 66,
+    "cube_xyz_at_reset": [
+      0.012296336703002453,
+      -0.0645214393734932,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.212296724319458,
+      -0.06452071666717529,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.12115158885717392,
+      -0.07173289358615875,
+      0.019999511539936066
+    ],
+    "final_xy_distance_m": 0.09143003076314926,
+    "min_xy_distance_m": 0.09143003076314926,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 21,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      -0.005286675877869129,
+      0.022719062864780426,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.19471371173858643,
+      0.02271975576877594,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1076478436589241,
+      0.02122846432030201,
+      0.02153491973876953
+    ],
+    "final_xy_distance_m": 0.08707863837480545,
+    "min_xy_distance_m": 0.08707863837480545,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 22,
+    "dropped_in_original_conversion": false,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      -0.026820892468094826,
+      0.04050381854176521,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.1731795072555542,
+      0.04050450772047043,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.0855068787932396,
+      0.03989308327436447,
+      0.022020697593688965
+    ],
+    "final_xy_distance_m": 0.08767475932836533,
+    "min_xy_distance_m": 0.08767475932836533,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 23,
+    "dropped_in_original_conversion": false,
+    "steps": 72,
+    "cube_xyz_at_reset": [
+      -0.014348750934004784,
+      -0.04222819581627846,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.18565163016319275,
+      -0.04222748428583145,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.0998116061091423,
+      -0.04497429355978966,
+      0.02319839783012867
+    ],
+    "final_xy_distance_m": 0.0858839601278305,
+    "min_xy_distance_m": 0.08483187854290009,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 24,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      0.05288545787334442,
+      -0.024989990517497063,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.2528858482837677,
+      -0.024989284574985504,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.16259385645389557,
+      -0.028001682832837105,
+      0.020013805478811264
+    ],
+    "final_xy_distance_m": 0.09034223109483719,
+    "min_xy_distance_m": 0.09034223109483719,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 25,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      0.050355214625597,
+      -0.06142270565032959,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.2503555715084076,
+      -0.061421990394592285,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1606006771326065,
+      -0.06421996653079987,
+      0.02208515629172325
+    ],
+    "final_xy_distance_m": 0.08979849517345428,
+    "min_xy_distance_m": 0.08979849517345428,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 26,
+    "dropped_in_original_conversion": false,
+    "steps": 67,
+    "cube_xyz_at_reset": [
+      0.06626920402050018,
+      0.01129460334777832,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.2662695646286011,
+      0.011295296251773834,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.17096319794654846,
+      0.011033750139176846,
+      0.019999729469418526
+    ],
+    "final_xy_distance_m": 0.09530672430992126,
+    "min_xy_distance_m": 0.09530672430992126,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 27,
+    "dropped_in_original_conversion": false,
+    "steps": 74,
+    "cube_xyz_at_reset": [
+      0.09693592041730881,
+      -0.08296362310647964,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.2969362735748291,
+      -0.08296289294958115,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.20317941904067993,
+      -0.08690549433231354,
+      0.02000008523464203
+    ],
+    "final_xy_distance_m": 0.09383971244096756,
+    "min_xy_distance_m": 0.09383971244096756,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 28,
+    "dropped_in_original_conversion": false,
+    "steps": 61,
+    "cube_xyz_at_reset": [
+      0.02550317533314228,
+      0.04614180698990822,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.2255035638809204,
+      0.046142496168613434,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.13650603592395782,
+      0.046856243163347244,
+      0.02181846648454666
+    ],
+    "final_xy_distance_m": 0.0890003889799118,
+    "min_xy_distance_m": 0.0890003889799118,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 29,
+    "dropped_in_original_conversion": false,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      -0.07548918575048447,
+      0.08710090816020966,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.12451121211051941,
+      0.08710158616304398,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.03960901126265526,
+      0.08986563235521317,
+      0.021627938374876976
+    ],
+    "final_xy_distance_m": 0.08494717627763748,
+    "min_xy_distance_m": 0.08494717627763748,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 30,
+    "dropped_in_original_conversion": false,
+    "steps": 70,
+    "cube_xyz_at_reset": [
+      0.08014841377735138,
+      0.049271922558546066,
+      0.019999928772449493
+    ],
+    "goal_xyz_at_reset": [
+      0.28014877438545227,
+      0.049272604286670685,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1876818835735321,
+      0.04866515472531319,
+      0.01999926194548607
+    ],
+    "final_xy_distance_m": 0.09246888756752014,
+    "min_xy_distance_m": 0.09246888756752014,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 31,
+    "dropped_in_original_conversion": false,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      -0.05404451861977577,
+      -0.01563076674938202,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.1459558755159378,
+      -0.015630066394805908,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.05940497666597366,
+      -0.017248444259166718,
+      0.021428681910037994
+    ],
+    "final_xy_distance_m": 0.0865660309791565,
+    "min_xy_distance_m": 0.0865660309791565,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 32,
+    "dropped_in_original_conversion": false,
+    "steps": 70,
+    "cube_xyz_at_reset": [
+      0.07513037323951721,
+      -0.04558735713362694,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.2751307487487793,
+      -0.04558664560317993,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.18306951224803925,
+      -0.046452637761831284,
+      0.019999096170067787
+    ],
+    "final_xy_distance_m": 0.09206530451774597,
+    "min_xy_distance_m": 0.09206530451774597,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 33,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      0.023718146607279778,
+      0.011747126467525959,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.22371849417686462,
+      0.011747822165489197,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.13568373024463654,
+      0.00932038202881813,
+      0.02209147997200489
+    ],
+    "final_xy_distance_m": 0.08806822448968887,
+    "min_xy_distance_m": 0.08806822448968887,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 34,
+    "dropped_in_original_conversion": false,
+    "steps": 74,
+    "cube_xyz_at_reset": [
+      0.07435762137174606,
+      -0.07689135521650314,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.27435800433158875,
+      -0.07689063251018524,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.18253207206726074,
+      -0.08189631998538971,
+      0.020000040531158447
+    ],
+    "final_xy_distance_m": 0.09196227043867111,
+    "min_xy_distance_m": 0.09196227043867111,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 35,
+    "dropped_in_original_conversion": false,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      -0.04758710041642189,
+      -0.07049309462308884,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.1524132788181305,
+      -0.07049237191677094,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.06498672813177109,
+      -0.07720160484313965,
+      0.02221672236919403
+    ],
+    "final_xy_distance_m": 0.08768361061811447,
+    "min_xy_distance_m": 0.08768361061811447,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 36,
+    "dropped_in_original_conversion": false,
+    "steps": 66,
+    "cube_xyz_at_reset": [
+      -0.0004321366432122886,
+      -0.012884048745036125,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.1995682418346405,
+      -0.012883350253105164,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.11248922348022461,
+      -0.01322544738650322,
+      0.022165128961205482
+    ],
+    "final_xy_distance_m": 0.08707968890666962,
+    "min_xy_distance_m": 0.08707968890666962,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 37,
+    "dropped_in_original_conversion": false,
+    "steps": 70,
+    "cube_xyz_at_reset": [
+      0.058225810527801514,
+      0.028372783213853836,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.2582261860370636,
+      0.02837347239255905,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.16951841115951538,
+      0.027094105258584023,
+      0.023133117705583572
+    ],
+    "final_xy_distance_m": 0.08871699869632721,
+    "min_xy_distance_m": 0.08787216991186142,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 38,
+    "dropped_in_original_conversion": false,
+    "steps": 74,
+    "cube_xyz_at_reset": [
+      0.0003830167115665972,
+      0.026901457458734512,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.20038339495658875,
+      0.026902146637439728,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.10942687839269638,
+      0.03459556773304939,
+      0.020000034943223
+    ],
+    "final_xy_distance_m": 0.09128130227327347,
+    "min_xy_distance_m": 0.09128130227327347,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 40,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      -0.026424720883369446,
+      0.07321968674659729,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.17357566952705383,
+      0.0732203796505928,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.08592037856578827,
+      0.07060571759939194,
+      0.021991750225424767
+    ],
+    "final_xy_distance_m": 0.08769427984952927,
+    "min_xy_distance_m": 0.08769427984952927,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 41,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      -0.05271110683679581,
+      -0.05467711389064789,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.14728927612304688,
+      -0.05467640236020088,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.0606328621506691,
+      -0.05674368143081665,
+      0.021371454000473022
+    ],
+    "final_xy_distance_m": 0.086681067943573,
+    "min_xy_distance_m": 0.086681067943573,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 42,
+    "dropped_in_original_conversion": false,
+    "steps": 68,
+    "cube_xyz_at_reset": [
+      0.07645350694656372,
+      0.08300010859966278,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.2764538526535034,
+      0.0830007866024971,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.18579234182834625,
+      0.08155162632465363,
+      0.022335316985845566
+    ],
+    "final_xy_distance_m": 0.09067308902740479,
+    "min_xy_distance_m": 0.09067308902740479,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 43,
+    "dropped_in_original_conversion": false,
+    "steps": 72,
+    "cube_xyz_at_reset": [
+      -0.00920671597123146,
+      -0.06070246919989586,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.19079366326332092,
+      -0.060701753944158554,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.10407932102680206,
+      -0.06239410117268562,
+      0.022874681279063225
+    ],
+    "final_xy_distance_m": 0.08673085272312164,
+    "min_xy_distance_m": 0.08625928312540054,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 44,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      0.043917715549468994,
+      0.046134673058986664,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.24391809105873108,
+      0.046135373413562775,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.15660803020000458,
+      0.04362170770764351,
+      0.021292779594659805
+    ],
+    "final_xy_distance_m": 0.08734624087810516,
+    "min_xy_distance_m": 0.0867791697382927,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 45,
+    "dropped_in_original_conversion": false,
+    "steps": 68,
+    "cube_xyz_at_reset": [
+      -0.06261088699102402,
+      0.09226499497890472,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.13738951086997986,
+      0.09226567298173904,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.05066419392824173,
+      0.09475070238113403,
+      0.021241869777441025
+    ],
+    "final_xy_distance_m": 0.08676091581583023,
+    "min_xy_distance_m": 0.08676091581583023,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 46,
+    "dropped_in_original_conversion": false,
+    "steps": 67,
+    "cube_xyz_at_reset": [
+      0.03221623972058296,
+      -0.08800344169139862,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.23221662640571594,
+      -0.08800271898508072,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1420728713274002,
+      -0.08597499132156372,
+      0.020000752061605453
+    ],
+    "final_xy_distance_m": 0.09016656130552292,
+    "min_xy_distance_m": 0.09016656130552292,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 47,
+    "dropped_in_original_conversion": false,
+    "steps": 72,
+    "cube_xyz_at_reset": [
+      -0.08939088135957718,
+      -0.09001683443784714,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.1106095239520073,
+      -0.09001610428094864,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.017027199268341064,
+      -0.09639661759138107,
+      0.019999494776129723
+    ],
+    "final_xy_distance_m": 0.09379959106445312,
+    "min_xy_distance_m": 0.09379959106445312,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 48,
+    "dropped_in_original_conversion": false,
+    "steps": 71,
+    "cube_xyz_at_reset": [
+      -0.004498666618019342,
+      -0.06403210014104843,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.19550171494483948,
+      -0.06403137743473053,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.10568642616271973,
+      -0.07420646399259567,
+      0.01999988593161106
+    ],
+    "final_xy_distance_m": 0.09038981795310974,
+    "min_xy_distance_m": 0.09038981795310974,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 49,
+    "dropped_in_original_conversion": false,
+    "steps": 76,
+    "cube_xyz_at_reset": [
+      -0.09062031656503677,
+      -0.04465807229280472,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.1093800812959671,
+      -0.04465736076235771,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.018580056726932526,
+      -0.05793743580579758,
+      0.02000010758638382
+    ],
+    "final_xy_distance_m": 0.09176603704690933,
+    "min_xy_distance_m": 0.09176603704690933,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 50,
+    "dropped_in_original_conversion": false,
+    "steps": 73,
+    "cube_xyz_at_reset": [
+      0.023604033514857292,
+      -0.08626209944486618,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.22360439598560333,
+      -0.08626136928796768,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.13673831522464752,
+      -0.09034943580627441,
+      0.019999921321868896
+    ],
+    "final_xy_distance_m": 0.08696222305297852,
+    "min_xy_distance_m": 0.08696215599775314,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 51,
+    "dropped_in_original_conversion": false,
+    "steps": 78,
+    "cube_xyz_at_reset": [
+      0.09744838625192642,
+      0.04807128384709358,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.2974487245082855,
+      0.0480719730257988,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.20485225319862366,
+      0.04912811517715454,
+      0.019999850541353226
+    ],
+    "final_xy_distance_m": 0.09260249882936478,
+    "min_xy_distance_m": 0.09260249882936478,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 52,
+    "dropped_in_original_conversion": false,
+    "steps": 68,
+    "cube_xyz_at_reset": [
+      0.04324901103973389,
+      0.05675777047872543,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.24324938654899597,
+      0.05675845593214035,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.15451548993587494,
+      0.05667445436120033,
+      0.02264605090022087
+    ],
+    "final_xy_distance_m": 0.08873394131660461,
+    "min_xy_distance_m": 0.08873394131660461,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 53,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      0.04911494255065918,
+      0.05225490778684616,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.24911528825759888,
+      0.05225559324026108,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1573924422264099,
+      0.0568016842007637,
+      0.020016279071569443
+    ],
+    "final_xy_distance_m": 0.09183543175458908,
+    "min_xy_distance_m": 0.09183543175458908,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 54,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      0.013367664068937302,
+      0.029385512694716454,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.2133680284023285,
+      0.02938620001077652,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.12487121671438217,
+      0.029298782348632812,
+      0.02219945564866066
+    ],
+    "final_xy_distance_m": 0.0884968489408493,
+    "min_xy_distance_m": 0.0884968489408493,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 55,
+    "dropped_in_original_conversion": false,
+    "steps": 71,
+    "cube_xyz_at_reset": [
+      0.06714382767677307,
+      0.08755609393119812,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.26714417338371277,
+      0.08755677193403244,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.17468377947807312,
+      0.09114637225866318,
+      0.020000366494059563
+    ],
+    "final_xy_distance_m": 0.09253004938364029,
+    "min_xy_distance_m": 0.09253004938364029,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 56,
+    "dropped_in_original_conversion": false,
+    "steps": 78,
+    "cube_xyz_at_reset": [
+      0.09062260389328003,
+      0.01213886495679617,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.2906229794025421,
+      0.012139558792114258,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.19977080821990967,
+      0.014172402210533619,
+      0.02000010944902897
+    ],
+    "final_xy_distance_m": 0.09087491035461426,
+    "min_xy_distance_m": 0.09087491035461426,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 57,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      -0.027698727324604988,
+      0.03139224648475647,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.17230166494846344,
+      0.031392939388751984,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.0796259343624115,
+      0.030862823128700256,
+      0.019999757409095764
+    ],
+    "final_xy_distance_m": 0.09267725050449371,
+    "min_xy_distance_m": 0.09267725050449371,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 58,
+    "dropped_in_original_conversion": false,
+    "steps": 71,
+    "cube_xyz_at_reset": [
+      -0.006594818085432053,
+      -0.028827223926782608,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.19340556859970093,
+      -0.0288265198469162,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.10363900661468506,
+      -0.03749723359942436,
+      0.019999923184514046
+    ],
+    "final_xy_distance_m": 0.09018434584140778,
+    "min_xy_distance_m": 0.09018315374851227,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 59,
+    "dropped_in_original_conversion": false,
+    "steps": 62,
+    "cube_xyz_at_reset": [
+      0.010597426444292068,
+      0.09637893736362457,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.21059781312942505,
+      0.09637961536645889,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1221865639090538,
+      0.09587432444095612,
+      0.021164175122976303
+    ],
+    "final_xy_distance_m": 0.08841269463300705,
+    "min_xy_distance_m": 0.08841269463300705,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 60,
+    "dropped_in_original_conversion": false,
+    "steps": 73,
+    "cube_xyz_at_reset": [
+      -0.0952860414981842,
+      -0.037853945046663284,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.10471435636281967,
+      -0.03785322979092598,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.01758396252989769,
+      -0.04122685268521309,
+      0.019999930635094643
+    ],
+    "final_xy_distance_m": 0.08719568699598312,
+    "min_xy_distance_m": 0.08719568699598312,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 61,
+    "dropped_in_original_conversion": false,
+    "steps": 72,
+    "cube_xyz_at_reset": [
+      -0.0871635228395462,
+      0.0564875565469265,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.11283687502145767,
+      0.05648825317621231,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.02034442313015461,
+      0.056657575070858,
+      0.019999897107481956
+    ],
+    "final_xy_distance_m": 0.09249261021614075,
+    "min_xy_distance_m": 0.09249259531497955,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 62,
+    "dropped_in_original_conversion": false,
+    "steps": 68,
+    "cube_xyz_at_reset": [
+      0.028240814805030823,
+      0.06580770760774612,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.2282411754131317,
+      0.06580839306116104,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1342211663722992,
+      0.061598680913448334,
+      0.020000701770186424
+    ],
+    "final_xy_distance_m": 0.09411420673131943,
+    "min_xy_distance_m": 0.09411420673131943,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 63,
+    "dropped_in_original_conversion": false,
+    "steps": 66,
+    "cube_xyz_at_reset": [
+      0.06177994981408119,
+      -0.015490042977035046,
+      0.019999928772449493
+    ],
+    "goal_xyz_at_reset": [
+      0.261780321598053,
+      -0.015489339828491211,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.17069359123706818,
+      -0.01847047545015812,
+      0.019999897107481956
+    ],
+    "final_xy_distance_m": 0.09113550186157227,
+    "min_xy_distance_m": 0.09113546460866928,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 64,
+    "dropped_in_original_conversion": false,
+    "steps": 79,
+    "cube_xyz_at_reset": [
+      -0.09015614539384842,
+      0.019786598160862923,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.10984425991773605,
+      0.019787289202213287,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.01918404921889305,
+      0.015227225609123707,
+      0.020043006166815758
+    ],
+    "final_xy_distance_m": 0.09077482670545578,
+    "min_xy_distance_m": 0.09077482670545578,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 65,
+    "dropped_in_original_conversion": false,
+    "steps": 71,
+    "cube_xyz_at_reset": [
+      0.0946260392665863,
+      0.003247772343456745,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.2946264147758484,
+      0.003248468041419983,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.20076771080493927,
+      0.005267666652798653,
+      0.020004577934741974
+    ],
+    "final_xy_distance_m": 0.09388042241334915,
+    "min_xy_distance_m": 0.09388042241334915,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 66,
+    "dropped_in_original_conversion": false,
+    "steps": 67,
+    "cube_xyz_at_reset": [
+      -0.0004762199241667986,
+      -0.09540101885795593,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.1995241641998291,
+      -0.09540028870105743,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.10742728412151337,
+      -0.09987795352935791,
+      0.019999146461486816
+    ],
+    "final_xy_distance_m": 0.09220566600561142,
+    "min_xy_distance_m": 0.09220566600561142,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 67,
+    "dropped_in_original_conversion": false,
+    "steps": 67,
+    "cube_xyz_at_reset": [
+      0.047592584043741226,
+      -0.027090521529316902,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.247592955827713,
+      -0.027089819312095642,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1580992043018341,
+      -0.029385026544332504,
+      0.022441573441028595
+    ],
+    "final_xy_distance_m": 0.08952318131923676,
+    "min_xy_distance_m": 0.08952318131923676,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 68,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      -0.020180895924568176,
+      0.01041784044355154,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.1798194795846939,
+      0.010418534278869629,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.09209264814853668,
+      0.007087002042680979,
+      0.022036463022232056
+    ],
+    "final_xy_distance_m": 0.08779007196426392,
+    "min_xy_distance_m": 0.08779007196426392,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 69,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      0.06795684248209,
+      0.06082938611507416,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.2679571807384491,
+      0.06083006411790848,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1782374233007431,
+      0.06030287221074104,
+      0.022544603794813156
+    ],
+    "final_xy_distance_m": 0.08972130715847015,
+    "min_xy_distance_m": 0.08972130715847015,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 70,
+    "dropped_in_original_conversion": false,
+    "steps": 63,
+    "cube_xyz_at_reset": [
+      -0.012996886856853962,
+      -0.02817198447883129,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.187003493309021,
+      -0.028171278536319733,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.09887894243001938,
+      -0.02847978100180626,
+      0.022001994773745537
+    ],
+    "final_xy_distance_m": 0.0881250873208046,
+    "min_xy_distance_m": 0.0881250873208046,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 71,
+    "dropped_in_original_conversion": false,
+    "steps": 71,
+    "cube_xyz_at_reset": [
+      0.0014535400550812483,
+      -0.03305834159255028,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.20145392417907715,
+      -0.03305763006210327,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.11001957952976227,
+      -0.03669362515211105,
+      0.020014343783259392
+    ],
+    "final_xy_distance_m": 0.09150660783052444,
+    "min_xy_distance_m": 0.09150660783052444,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 72,
+    "dropped_in_original_conversion": false,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      -0.03500452637672424,
+      -0.02737169712781906,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.16499586403369904,
+      -0.027370989322662354,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.07754667848348618,
+      -0.028804322704672813,
+      0.02185368537902832
+    ],
+    "final_xy_distance_m": 0.08746093511581421,
+    "min_xy_distance_m": 0.08746093511581421,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 73,
+    "dropped_in_original_conversion": false,
+    "steps": 63,
+    "cube_xyz_at_reset": [
+      0.0057234689593315125,
+      -0.06767476350069046,
+      0.019999928772449493
+    ],
+    "goal_xyz_at_reset": [
+      0.205723837018013,
+      -0.06767404079437256,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.11748209595680237,
+      -0.06885544210672379,
+      0.02155393734574318
+    ],
+    "final_xy_distance_m": 0.08824964612722397,
+    "min_xy_distance_m": 0.08824964612722397,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 74,
+    "dropped_in_original_conversion": false,
+    "steps": 66,
+    "cube_xyz_at_reset": [
+      0.05275726690888405,
+      0.03453102335333824,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.25275763869285583,
+      0.034531719982624054,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.16306330263614655,
+      0.033945921808481216,
+      0.022348007187247276
+    ],
+    "final_xy_distance_m": 0.0896962434053421,
+    "min_xy_distance_m": 0.0896962434053421,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 75,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      0.02973892167210579,
+      -0.03407834842801094,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.22973927855491638,
+      -0.03407764434814453,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.14055459201335907,
+      -0.03578891605138779,
+      0.022146444767713547
+    ],
+    "final_xy_distance_m": 0.08920110017061234,
+    "min_xy_distance_m": 0.08920110017061234,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 76,
+    "dropped_in_original_conversion": false,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      0.01448518130928278,
+      0.021239442750811577,
+      0.019999928772449493
+    ],
+    "goal_xyz_at_reset": [
+      0.2144855558872223,
+      0.021240130066871643,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.12590263783931732,
+      0.019626036286354065,
+      0.022157369181513786
+    ],
+    "final_xy_distance_m": 0.0885976254940033,
+    "min_xy_distance_m": 0.0885976254940033,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 77,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      -0.04161769896745682,
+      -0.04286457225680351,
+      0.019999917596578598
+    ],
+    "goal_xyz_at_reset": [
+      0.15838268399238586,
+      -0.04286385700106621,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.07138267159461975,
+      -0.04431231692433357,
+      0.021289141848683357
+    ],
+    "final_xy_distance_m": 0.08701206743717194,
+    "min_xy_distance_m": 0.08701206743717194,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 78,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      -0.03312181308865547,
+      -0.06854980438947678,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.1668785810470581,
+      -0.06854908168315887,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.07983577251434326,
+      -0.07017425447702408,
+      0.022116925567388535
+    ],
+    "final_xy_distance_m": 0.08705797791481018,
+    "min_xy_distance_m": 0.08705797791481018,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 79,
+    "dropped_in_original_conversion": false,
+    "steps": 68,
+    "cube_xyz_at_reset": [
+      -0.06579221040010452,
+      -0.049546804279088974,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.13420818746089935,
+      -0.04954608902335167,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.04074220359325409,
+      -0.05456472560763359,
+      0.019999433308839798
+    ],
+    "final_xy_distance_m": 0.09360062330961227,
+    "min_xy_distance_m": 0.09360062330961227,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 80,
+    "dropped_in_original_conversion": false,
+    "steps": 62,
+    "cube_xyz_at_reset": [
+      0.022084232419729233,
+      -0.08079682290554047,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.22208461165428162,
+      -0.08079610019922256,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.13290123641490936,
+      -0.08294928818941116,
+      0.02187170833349228
+    ],
+    "final_xy_distance_m": 0.08920936286449432,
+    "min_xy_distance_m": 0.08920936286449432,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 81,
+    "dropped_in_original_conversion": false,
+    "steps": 80,
+    "cube_xyz_at_reset": [
+      0.09745834767818451,
+      0.054658595472574234,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.297458678483963,
+      0.05465928465127945,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.20492348074913025,
+      0.05818863958120346,
+      0.019999921321868896
+    ],
+    "final_xy_distance_m": 0.09260248392820358,
+    "min_xy_distance_m": 0.09259974211454391,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 82,
+    "dropped_in_original_conversion": false,
+    "steps": 71,
+    "cube_xyz_at_reset": [
+      -0.00844608061015606,
+      0.006303495727479458,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.19155430793762207,
+      0.006304189562797546,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.10184609144926071,
+      0.012638294138014317,
+      0.020000971853733063
+    ],
+    "final_xy_distance_m": 0.08993155509233475,
+    "min_xy_distance_m": 0.08993155509233475,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 83,
+    "dropped_in_original_conversion": false,
+    "steps": 66,
+    "cube_xyz_at_reset": [
+      0.06057189777493477,
+      0.06166341155767441,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.26057228446006775,
+      0.061664097011089325,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.16639018058776855,
+      0.06852249056100845,
+      0.020000098273158073
+    ],
+    "final_xy_distance_m": 0.09443148970603943,
+    "min_xy_distance_m": 0.09443148970603943,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 84,
+    "dropped_in_original_conversion": false,
+    "steps": 75,
+    "cube_xyz_at_reset": [
+      0.057298414409160614,
+      -0.023880885913968086,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.2572987973690033,
+      -0.023880183696746826,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.16974639892578125,
+      -0.02459409274160862,
+      0.01999991573393345
+    ],
+    "final_xy_distance_m": 0.08755530416965485,
+    "min_xy_distance_m": 0.08755530416965485,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 85,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      0.06313873082399368,
+      -0.01839478872716427,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.26313909888267517,
+      -0.018394090235233307,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1751321256160736,
+      -0.01622787117958069,
+      0.019998999312520027
+    ],
+    "final_xy_distance_m": 0.08803363144397736,
+    "min_xy_distance_m": 0.08803363144397736,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 87,
+    "dropped_in_original_conversion": false,
+    "steps": 73,
+    "cube_xyz_at_reset": [
+      -0.0992743968963623,
+      0.07861657440662384,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.10072600841522217,
+      0.07861725240945816,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.017842063680291176,
+      0.08197707682847977,
+      0.023586081340909004
+    ],
+    "final_xy_distance_m": 0.08295201510190964,
+    "min_xy_distance_m": 0.08157897740602493,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 88,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      0.05461341142654419,
+      0.03874786198139191,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.2546137869358063,
+      0.03874855488538742,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1647055745124817,
+      0.0377364307641983,
+      0.022107288241386414
+    ],
+    "final_xy_distance_m": 0.08991391211748123,
+    "min_xy_distance_m": 0.08991391211748123,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 89,
+    "dropped_in_original_conversion": false,
+    "steps": 71,
+    "cube_xyz_at_reset": [
+      0.08434893935918808,
+      -0.043063707649707794,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.2843492925167084,
+      -0.04306299611926079,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.19188988208770752,
+      -0.046186380088329315,
+      0.020009422674775124
+    ],
+    "final_xy_distance_m": 0.09251214563846588,
+    "min_xy_distance_m": 0.09251214563846588,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 90,
+    "dropped_in_original_conversion": false,
+    "steps": 70,
+    "cube_xyz_at_reset": [
+      -0.06362541019916534,
+      0.045734819024801254,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.13637498021125793,
+      0.04573551565408707,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.04996320232748985,
+      0.04593431577086449,
+      0.02150527387857437
+    ],
+    "final_xy_distance_m": 0.08641200512647629,
+    "min_xy_distance_m": 0.08641200512647629,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 91,
+    "dropped_in_original_conversion": false,
+    "steps": 73,
+    "cube_xyz_at_reset": [
+      -0.008616416715085506,
+      0.02814469113945961,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.191383957862854,
+      0.028145380318164825,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1051027774810791,
+      0.02665622904896736,
+      0.022871682420372963
+    ],
+    "final_xy_distance_m": 0.0862940326333046,
+    "min_xy_distance_m": 0.08584035933017731,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 92,
+    "dropped_in_original_conversion": false,
+    "steps": 72,
+    "cube_xyz_at_reset": [
+      0.05708114802837372,
+      0.09799788147211075,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.257081538438797,
+      0.09799855202436447,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.16860216856002808,
+      0.10409916192293167,
+      0.019999539479613304
+    ],
+    "final_xy_distance_m": 0.08868943899869919,
+    "min_xy_distance_m": 0.08868943899869919,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 93,
+    "dropped_in_original_conversion": false,
+    "steps": 66,
+    "cube_xyz_at_reset": [
+      -0.05465845763683319,
+      -0.03968163952231407,
+      0.019999917596578598
+    ],
+    "goal_xyz_at_reset": [
+      0.1453419327735901,
+      -0.03968092426657677,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.05921395123004913,
+      -0.04383479431271553,
+      0.02149134874343872
+    ],
+    "final_xy_distance_m": 0.08622808754444122,
+    "min_xy_distance_m": 0.08622808754444122,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 94,
+    "dropped_in_original_conversion": false,
+    "steps": 67,
+    "cube_xyz_at_reset": [
+      -0.06744811683893204,
+      -0.09992346167564392,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.13255228102207184,
+      -0.09992273151874542,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.04039127752184868,
+      -0.10476063936948776,
+      0.02000001259148121
+    ],
+    "final_xy_distance_m": 0.09228789061307907,
+    "min_xy_distance_m": 0.09228789061307907,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 95,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      0.014738352037966251,
+      -0.07178673148155212,
+      0.019999923184514046
+    ],
+    "goal_xyz_at_reset": [
+      0.21473872661590576,
+      -0.07178600877523422,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.1263691782951355,
+      -0.07507935166358948,
+      0.02200596034526825
+    ],
+    "final_xy_distance_m": 0.08843089640140533,
+    "min_xy_distance_m": 0.08843089640140533,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 96,
+    "dropped_in_original_conversion": false,
+    "steps": 75,
+    "cube_xyz_at_reset": [
+      0.09196842461824417,
+      0.031602855771780014,
+      0.019999925047159195
+    ],
+    "goal_xyz_at_reset": [
+      0.29196879267692566,
+      0.031603552401065826,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.20006141066551208,
+      0.03254331275820732,
+      0.019999910145998
+    ],
+    "final_xy_distance_m": 0.09191218763589859,
+    "min_xy_distance_m": 0.09191218763589859,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 97,
+    "dropped_in_original_conversion": false,
+    "steps": 68,
+    "cube_xyz_at_reset": [
+      -0.04846123605966568,
+      -0.02721739374101162,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.1515391618013382,
+      -0.02721668779850006,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.06454603374004364,
+      -0.03149104490876198,
+      0.0219387449324131
+    ],
+    "final_xy_distance_m": 0.08709807693958282,
+    "min_xy_distance_m": 0.08709807693958282,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 98,
+    "dropped_in_original_conversion": false,
+    "steps": 64,
+    "cube_xyz_at_reset": [
+      -0.007917085662484169,
+      -0.07977928221225739,
+      0.019999926909804344
+    ],
+    "goal_xyz_at_reset": [
+      0.19208329916000366,
+      -0.07977855205535889,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.10510160028934479,
+      -0.08134014904499054,
+      0.021712491288781166
+    ],
+    "final_xy_distance_m": 0.08699571341276169,
+    "min_xy_distance_m": 0.08699571341276169,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 99,
+    "dropped_in_original_conversion": false,
+    "steps": 72,
+    "cube_xyz_at_reset": [
+      -0.0793384462594986,
+      0.09403049945831299,
+      0.01999993808567524
+    ],
+    "goal_xyz_at_reset": [
+      0.12066194415092468,
+      0.09403117746114731,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.0356283001601696,
+      0.09702768921852112,
+      0.022210102528333664
+    ],
+    "final_xy_distance_m": 0.08508642017841339,
+    "min_xy_distance_m": 0.08508642017841339,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 100,
+    "dropped_in_original_conversion": false,
+    "steps": 69,
+    "cube_xyz_at_reset": [
+      -0.07766753435134888,
+      0.06316792964935303,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.122332863509655,
+      0.06316862255334854,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.037857744842767715,
+      0.06439591944217682,
+      0.022565096616744995
+    ],
+    "final_xy_distance_m": 0.0844840332865715,
+    "min_xy_distance_m": 0.08435540646314621,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 101,
+    "dropped_in_original_conversion": false,
+    "steps": 66,
+    "cube_xyz_at_reset": [
+      -0.060390498489141464,
+      -0.009943194687366486,
+      0.019999921321868896
+    ],
+    "goal_xyz_at_reset": [
+      0.1396099030971527,
+      -0.009942494332790375,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.049957532435655594,
+      -0.012253612279891968,
+      0.019999925047159195
+    ],
+    "final_xy_distance_m": 0.08968216180801392,
+    "min_xy_distance_m": 0.08968214690685272,
+    "ever_official_success": true,
+    "final_official_success": true
+  },
+  {
+    "seed": 102,
+    "dropped_in_original_conversion": true,
+    "steps": 65,
+    "cube_xyz_at_reset": [
+      -0.09870339930057526,
+      0.05493995547294617,
+      0.019999919459223747
+    ],
+    "goal_xyz_at_reset": [
+      0.10129699856042862,
+      0.05494064837694168,
+      0.0010000000474974513
+    ],
+    "cube_xyz_final": [
+      0.0006629815907217562,
+      0.06239991635084152,
+      0.0200006365776062
+    ],
+    "final_xy_distance_m": 0.10091008991003036,
+    "min_xy_distance_m": 0.10091008991003036,
+    "ever_official_success": false,
+    "final_official_success": false
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "description": "Post hoc geometry readout from the frozen episodes. The target radius is 0.1 m.",
+  "all": {
+    "n": 100,
+    "median": {
+      "terminal_xy_m": 0.08322621509432793,
+      "goal_minus_cube_x_m": 0.08304691687226295,
+      "abs_goal_minus_cube_y_m": 0.003213728778064251,
+      "max_forward_progress_m": 0.11695308983325958,
+      "max_xy_motion_m": 0.11703178659081459,
+      "min_tcp_to_cube_center_m": 0.03349332697689533
+    }
+  },
+  "terminal_success": {
+    "n": 81,
+    "median": {
+      "terminal_xy_m": 0.07860951125621796,
+      "goal_minus_cube_x_m": 0.07859368622303009,
+      "abs_goal_minus_cube_y_m": 0.0032388847321271896,
+      "max_forward_progress_m": 0.12140631675720215,
+      "max_xy_motion_m": 0.12157672643661499,
+      "min_tcp_to_cube_center_m": 0.03194587677717209
+    }
+  },
+  "terminal_failure": {
+    "n": 19,
+    "median": {
+      "terminal_xy_m": 0.17260627448558807,
+      "goal_minus_cube_x_m": 0.1722322702407837,
+      "abs_goal_minus_cube_y_m": 0.002230048179626465,
+      "max_forward_progress_m": 0.027767740190029144,
+      "max_xy_motion_m": 0.030506957322359085,
+      "min_tcp_to_cube_center_m": 0.04817231744527817
+    }
+  },
+  "by_preregistered_outcome": {
+    "minimal_cube_motion": {
+      "n": 8,
+      "median": {
+        "terminal_xy_m": 0.19991588592529297,
+        "goal_minus_cube_x_m": 0.19991577416658401,
+        "abs_goal_minus_cube_y_m": 0.00020876899361610413,
+        "max_forward_progress_m": 0.00012389756739139557,
+        "max_xy_motion_m": 0.00029675307450816035,
+        "min_tcp_to_cube_center_m": 0.04848088137805462
+      }
+    },
+    "short_push": {
+      "n": 11,
+      "median": {
+        "terminal_xy_m": 0.14390568435192108,
+        "goal_minus_cube_x_m": 0.14304152131080627,
+        "abs_goal_minus_cube_y_m": 0.012136362493038177,
+        "max_forward_progress_m": 0.05695910006761551,
+        "max_xy_motion_m": 0.05998804047703743,
+        "min_tcp_to_cube_center_m": 0.04534326493740082
+      }
+    },
+    "terminal_success": {
+      "n": 81,
+      "median": {
+        "terminal_xy_m": 0.07860951125621796,
+        "goal_minus_cube_x_m": 0.07859368622303009,
+        "abs_goal_minus_cube_y_m": 0.0032388847321271896,
+        "max_forward_progress_m": 0.12140631675720215,
+        "max_xy_motion_m": 0.12157672643661499,
+        "min_tcp_to_cube_center_m": 0.03194587677717209
+      }
+    }
+  },
+  "failures_not_reaching_near_x_edge": 19,
+  "failures_final_forward_shortfall_at_least_radius": 19,
+  "failures_final_lateral_error_at_least_radius": 0,
+  "minimum_validity": "TCP-to-center distance and cube mobility describe motion. Contact forces are not recorded."
+}

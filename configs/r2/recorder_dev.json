@@ -1,0 +1,69 @@
+{
+  "experiment_id": "R2-RECORDER-DEV",
+  "registered_bjt": "2026-12-03T15:59:00+08:00",
+  "protocol_kind": "official_reproduction",
+  "upstream_sha": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "repository_base": "79105ea",
+  "training_seed": 1,
+  "training_demo_count": 100,
+  "dataset_revision": "d674485bbffdd533914e52d272fdda34c0515608",
+  "source_collection": "demos/PushCube-v1/motionplanning",
+  "demo_selection": "First 100 successful RGB replays in ascending source episode order. If any of first 100 fail conversion, extend the source prefix in versioned outputs and use the first 100 kept; record all attempted episode IDs.",
+  "training": {
+    "iterations": 30000,
+    "batch_size": 256,
+    "lr": 0.0001,
+    "obs_horizon": 2,
+    "act_horizon": 8,
+    "pred_horizon": 16,
+    "noise_schedule": "100-step DDPM squaredcos_cap_v2",
+    "eval_frequency": 5000,
+    "official_eval_episodes": 100,
+    "best_metric": "success_at_end",
+    "tie_rule": "earliest strict improvement (upstream)",
+    "fallback": "last update if all terminal success rates are zero",
+    "extra_save_interval": 5000
+  },
+  "formal_evaluation": {
+    "seeds": [
+      53500,
+      53501,
+      53502,
+      53503,
+      53504
+    ],
+    "diagnostic_seed_prefix": 20,
+    "batch_envs": 5,
+    "policy_rng_seed_base": 430000,
+    "policy_rng": "torch.manual_seed(base + first seed of batch), all other simulation seeds set by individual reset",
+    "env_id": "PushCube-v1",
+    "robot": "panda",
+    "sim_backend": "physx_cpu",
+    "control_mode": "pd_ee_delta_pos",
+    "reward_mode": "sparse",
+    "obs_mode": "rgb",
+    "max_episode_steps": 100,
+    "ignore_terminations": true,
+    "reconfiguration_freq": 1,
+    "evaluation_model": "ema_agent",
+    "software_reset_only": true,
+    "visual_input": "base_camera, 128x128 RGB plus official robot state and TCP pose",
+    "full_video": "record every reset and all 100 steps, publish first overall, first terminal success and first case per failure type plus indexed archive of all episodes",
+    "primary_metric": "fraction successful at control step 100",
+    "secondary_metrics": [
+      "at least one successful step",
+      "xy distance to goal at step 100 (m)",
+      "step of first success",
+      "reach-to-cube distance (m)"
+    ],
+    "failure_classification_hierarchy": [
+      "transient_success: success_once with failure at step 100",
+      "cube_left_table: cube z outside [-0.03,0.08] m at end",
+      "minimal_cube_motion: maximum XY displacement <0.01 m",
+      "short_push: final x < goal_x and final XY outside 0.1 m",
+      "missed_target: residual terminal failure"
+    ],
+    "interval": "Wilson 95% for binary proportions, episode is sampling unit; single training seed"
+  },
+  "purpose": "Five independent development resets at iteration label 0 to verify recording, reset and time boundaries before holding out the 100 frozen test resets."
+}

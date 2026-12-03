@@ -1,0 +1,78 @@
+[
+  {
+    "source_episode_id": 99,
+    "source_seed": 102,
+    "public_recording": {
+      "steps": 65,
+      "cube_xyz_at_reset": [
+        -0.09870300441980362,
+        0.05494064837694168,
+        0.019999999552965164
+      ],
+      "goal_xyz_at_reset": [
+        0.10129699856042862,
+        0.05494064837694168,
+        0.0010000000474974513
+      ],
+      "cube_xyz_final": [
+        0.01674056239426136,
+        0.05601424351334572,
+        0.020027412101626396
+      ],
+      "final_xy_distance_m": 0.0845632553100586,
+      "min_xy_distance_m": 0.0845632553100586,
+      "ever_official_success": true,
+      "final_official_success": true
+    },
+    "native": {
+      "steps": 65,
+      "cube_xyz_at_reset": [
+        -0.09870339930057526,
+        0.05493995547294617,
+        0.019999919459223747
+      ],
+      "goal_xyz_at_reset": [
+        0.10129699856042862,
+        0.05494064837694168,
+        0.0010000000474974513
+      ],
+      "cube_xyz_final": [
+        0.01679404079914093,
+        0.05572384595870972,
+        0.020016394555568695
+      ],
+      "final_xy_distance_m": 0.08450658619403839,
+      "min_xy_distance_m": 0.08450658619403839,
+      "ever_official_success": true,
+      "final_official_success": true,
+      "video": "102-native/0.mp4",
+      "video_sha256": "77ce687ec8753f884ce27139d7a9787f68027e15b4a7d71c28b942cb8aaa92ce",
+      "trajectory_sha256": "61277e1da1253627c915d7b44ee4263973fcb8a520101b931ac7c87d27f210ab"
+    },
+    "converted": {
+      "steps": 65,
+      "cube_xyz_at_reset": [
+        -0.09870339930057526,
+        0.05493995547294617,
+        0.019999919459223747
+      ],
+      "goal_xyz_at_reset": [
+        0.10129699856042862,
+        0.05494064837694168,
+        0.0010000000474974513
+      ],
+      "cube_xyz_final": [
+        0.0035956588108092546,
+        0.059775371104478836,
+        0.020064864307641983
+      ],
+      "final_xy_distance_m": 0.09782088547945023,
+      "min_xy_distance_m": 0.09782088547945023,
+      "ever_official_success": true,
+      "final_official_success": true,
+      "video": "102-converted/0.mp4",
+      "video_sha256": "bd5a2af35318f53e04963dc545cc0d764736702275efd04e5c16ff2965d56d41",
+      "trajectory_sha256": "2b1b41675978aa649509726dd9c4abbd807e8b8c968df1e030b2f48427977d28"
+    }
+  }
+]

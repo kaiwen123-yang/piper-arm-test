@@ -1,0 +1,21 @@
+{
+  "asset": "e1-paired-episodes.tar.gz",
+  "bytes": 65441954,
+  "sha256": "833cf01c74f727da77b1d7ed90fd8b536095bb080296c96f09ef7f2c83e9f239",
+  "cases": 560,
+  "steps": 56000,
+  "frames_per_video": 101,
+  "examples": {
+    "terminal_failure": {
+      "case": "s57010-damping_high-a1.00",
+      "file": "examples/terminal_failure-s57010-damping_high-a1.00.mp4",
+      "sha256": "5fb4b5352fd0ecd81891ba6d2c8cc1a94afcaf7df778bed45f45ffb7c93ab4ef"
+    },
+    "terminal_success": {
+      "case": "s57010-friction_high-a1.00",
+      "file": "examples/terminal_success-s57010-friction_high-a1.00.mp4",
+      "sha256": "26dc51f8b4301254419375b3ea708751d64cce6b135ae92a0e3e100279989f2a"
+    }
+  },
+  "example_rule": "lexicographic first held-out seed/condition for each terminal outcome at unit action scale; nominal repeats excluded"
+}

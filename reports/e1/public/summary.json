@@ -1,0 +1,59 @@
+{
+  "cases": 560,
+  "steps": 56000,
+  "reference_checkpoint_sha256": "1fcecff64554544ab7b35d05a2cc161de6dfe81d9871dcae0cff17182f9a5b54",
+  "test_seeds": [
+    57010,
+    57011,
+    57012,
+    57013,
+    57014,
+    57015,
+    57016,
+    57017,
+    57018,
+    57019
+  ],
+  "choices_development_only": {
+    "nominal": 1.3,
+    "mass_low": 1.3,
+    "mass_high": 1.3,
+    "friction_low": 1.3,
+    "friction_high": 1.3,
+    "stiffness_low": 0.7,
+    "stiffness_high": 1.3,
+    "damping_low": 1.3,
+    "damping_high": 1
+  },
+  "pooled_choice": 1.3,
+  "mean_condition_benefit_mm_ci95": [
+    2.560046811898549,
+    0.3451435330013435,
+    5.110863163653346
+  ],
+  "heldout_base_pooled_known_success_counts": [
+    51,
+    59,
+    58
+  ],
+  "num_seed_condition_test_pairs": 90,
+  "candidate_execution_cost_steps_per_development_condition": 3000,
+  "selected_execution_cost_steps_per_test_case": 100,
+  "physical_median_of_max_cube_delta_mm_over_test_seeds": {
+    "nominal": 0.0,
+    "repeat": 0.0,
+    "mass_low": 6.057762145996094,
+    "mass_high": 3.436077833175659,
+    "friction_low": 3.037882089614868,
+    "friction_high": 3.977910041809082,
+    "stiffness_low": 107.67376708984375,
+    "stiffness_high": 27.962106704711914,
+    "damping_low": 57.63896942138672,
+    "damping_high": 60.1929931640625
+  },
+  "physical_max_nominal_repeat_delta_mm": 0.0,
+  "formal_reference_vs_e1_nominal_max_cube_delta_mm": 0.0,
+  "videos_index": "files.csv",
+  "n_videos": 560,
+  "physical_arm_episodes": 0
+}
