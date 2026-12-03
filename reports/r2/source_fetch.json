@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/mani-skill/ManiSkill",
+  "commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "archive_pax_git_commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "github_archive_sha256": "2f304fb4337fd44cf055c18e3ab30f9fe9a6bdd7149a8720770fa16ff464b3ae",
+  "filtered_transfer_sha256": "e86b0ee9651a31d59fa4806e38dbde8c0544609d3c77339b54300b2064f7022c",
+  "verified_git_blobs": 476,
+  "acquisition": "Initial AutoDL-accelerated full git fetch failed with early EOF. GitHub authenticated archive read using gh api, checked pax commit, confirmed selected blob IDs against upstream Git tree and again after transfer. AutoDL academic acceleration fetched commit and tree using --filter=blob:none. Detached checkout was verified by git status.",
+  "subset": "ManiSkill Python implementation, Panda bundled assets, common packaged assets, table scene, DP baseline and data conversion scripts; unrelated robot and scene-builder media omitted. Third-party notices and main license preserved."
+}

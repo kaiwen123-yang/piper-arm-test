@@ -1,0 +1,31 @@
+{
+  "n": 5,
+  "model_sha256": "257f231299087c64dd4d100fda8606d83d3ed890b3a7cbd5fd750133c0d374c0",
+  "protocol_sha256": "479e86586ab8fbbab9be733a9e6a15749e20b92ae5ffa02f72fba0f76616add7",
+  "script_sha256": "942c389c5992749a2fd3cb6034e92ad641dc588c2e79dc362fd66e19c5244deb",
+  "upstream_sha": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "control_hz": 20,
+  "policy_noise_independent_of_test_selection": true,
+  "success_at_end": {
+    "count": 1,
+    "fraction": 0.2,
+    "wilson95": [
+      0.03622410863243014,
+      0.6244653702374747
+    ]
+  },
+  "success_once": {
+    "count": 1,
+    "fraction": 0.2,
+    "wilson95": [
+      0.03622410863243014,
+      0.6244653702374747
+    ]
+  },
+  "median_final_xy_error_m": 0.25468581914901733,
+  "outcomes": {
+    "minimal_cube_motion": 1,
+    "short_push": 3,
+    "terminal_success": 1
+  }
+}
